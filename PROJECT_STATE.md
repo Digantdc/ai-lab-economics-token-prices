@@ -54,3 +54,17 @@ Gemini 4 Neon 62, Opus 5.5 59; open-weight gap 18; Epoch: fixed capability ~13x 
   DOSSIER_SPEC.md, DOSSIER_STATE.md; one case date end-2027). Sent it: put 'dossier' right after 'overview'; ANT data paths
   (state/case/ANT.json, state/labs/labs.json) to merge into its lenses; offered to write ANT's lens file in its schema.
 - Memory: ai-lab-economics.md (project) added; owner feedback lives in company-dossier-standard.md (the 360° session's note).
+
+## 2026-11-30 ~02:15 SGT — SHIPPED
+- LIVE on markets.digantdc.com: #company=ANT&sec=case (CASE_LIVE) and &sec=ai for 11 lab tickers (AIM_LIVE) + All-companies
+  boards Token prices / AI plans. Deploy a70c7773 (exit 0); live check: verdict + both tabs render; only console error is the
+  pre-existing /api/paper 404 (localhost-only API).
+- sp500-dashboard commit ba14036 (pushed): modules, build_case.py, build_labs.py, tests (73 pytest + 3 node suites green),
+  state/case/ANT.json, state/labs/labs.json, LANE reports, company.js v61 hooks, run_close_refresh.sh (+ 360° line).
+  state/briefs/ is git-ignored by design (local only).
+- ai-lab-economics: local git (commit 342bbc8 + this state); no GitHub remote yet (owner to decide).
+- 360° session reads web/data/case/<SYM>.json + state/labs/labs.json by field name: keep case-v1 / labs-v1 names stable.
+- Follow-up card proposed: SPCX compute ledger -> Anthropic contract $3.1B/mo at full delivery (424B4).
+- Refresh: after ANT's Q4-26 print (2027-02-24) re-extract the 10-K/10-Q, update research/ant_s1.json, re-run model_case.py,
+  copy to sp500-dashboard/state/case/ANT.json; prices/plans: re-run lanes L2a-L6 from briefs (fresh agents), model_labs.py,
+  copy labs.json; nightly build_case/build_labs keep the live price read current.
