@@ -1,0 +1,658 @@
+{
+  "lane": "L5",
+  "as_of": "2026-11-29",
+  "conventions": {
+    "money": "USD bn unless unit says otherwise; cash_burn is a positive number = cash consumed",
+    "periods": "Calendar periods (FY2025 = calendar 2025; 2026-Q1 = Jan-Mar 2026). Microsoft fiscal quarters are mapped to calendar quarters in the note.",
+    "ranges": "Guidance ranges: v = midpoint, lo/hi = guided range (midpoint is arithmetic, range is as reported)",
+    "floors": "Values stated as 'more than X' are recorded as X with the note saying it is a floor",
+    "projections": "Forward figures carry an 'E' suffix in period (e.g. FY2030E); the tag still says who reported them",
+    "verification": "Every value in labs/usage_share/token_statements was read on the cited page during this run (VERIFIED). Items seen only in search snippets or behind paywalls are listed in gaps as UNVERIFIED leads and are never used as values.",
+    "extra_metric_keys": {
+      "tokens_min_api": "tokens per minute through the lab's first-party API, bn",
+      "compute_gw": "compute capacity, GW (definition per note)",
+      "enterprise_share_pct": "share of revenue from enterprise/business customers, %",
+      "ads_run_rate": "advertising annualized revenue run rate, USD bn",
+      "codex_wau": "weekly active users of the coding-agent product, m",
+      "revenue_share_paid_to_msft": "revenue-share payments OpenAI made to Microsoft, USD bn",
+      "adj_ebitda": "segment adjusted EBITDA (company non-GAAP), USD bn",
+      "segment_rev_si": "SpaceX SI segment 'SI solutions & infrastructure' revenue (compute/cloud services, Grok, Cursor), USD bn",
+      "segment_rev_ads": "SpaceX SI segment advertising revenue (X platform), USD bn",
+      "grok_feature_mau": "monthly users of Grok AI features, m",
+      "cloud_revenue": "cloud segment revenue, USD bn",
+      "cloud_backlog": "cloud backlog / remaining performance obligations, USD bn",
+      "cloud_op_income": "cloud segment operating income, USD bn",
+      "cloud_run_rate": "cloud annualized revenue run rate, USD bn",
+      "openai_impact_net_income": "Microsoft's disclosed after-tax impact of its OpenAI investments on net income, USD bn (negative = loss)",
+      "msft_rev_from_openai": "revenue Microsoft recognized from OpenAI, USD bn",
+      "anthropic_gain_pretax": "pre-tax gains on Anthropic investments in non-operating income, USD bn",
+      "muse_users": "people who set up Meta's Muse personal agent, m",
+      "total_expenses_guidance": "full-year total expenses guidance, USD bn",
+      "reality_labs_loss": "Reality Labs operating loss, USD bn",
+      "other_income_net": "other income (expense), net, USD bn"
+    }
+  },
+  "labs": [
+    {
+      "lab": "OpenAI",
+      "listed": null,
+      "parent": "OpenAI Foundation (nonprofit) controls OpenAI Group PBC since 2025-10-28",
+      "series": {
+        "revenue": [
+          {"period": "FY2023", "v": 1.0, "unit": "USD bn", "tag": "R", "src": [10], "note": "Approximate: '$1 billion in revenue within a year of ChatGPT's launch' = first 12 months after the Nov-2022 launch, not calendar 2023"},
+          {"period": "2024-08", "v": 0.3, "unit": "USD bn/month", "tag": "P", "src": [30], "note": "Monthly revenue Aug-2024 (NYT figures confirmed by a CNBC source)"},
+          {"period": "2024-Q4", "v": 1.0, "unit": "USD bn", "tag": "R", "src": [10], "note": "'$1 billion per quarter by end of 2024' (approximate)"},
+          {"period": "FY2024", "v": 3.7, "unit": "USD bn", "tag": "P", "src": [30], "note": "Expected 2024 revenue as of 2024-09-27 (NYT, confirmed by CNBC source). Leaked revenue-share documents imply a floor of >=2.5 [32]"},
+          {"period": "FY2025", "v": 13.1, "unit": "USD bn", "tag": "P", "src": [17], "note": "Above a $10B internal target (CNBC sources, 2026-02-20)"},
+          {"period": "2026-Q1", "v": 5.7, "unit": "USD bn", "tag": "P", "src": [29], "note": "The Information (documents shared with shareholders) via The Decoder; about 3x YoY"},
+          {"period": "2026-Q2", "v": 6.7, "unit": "USD bn", "tag": "P", "src": [19], "note": "WSJ report cited by CNBC; +18% q/q"},
+          {"period": "2026-H1", "v": 12.4, "unit": "USD bn", "tag": "E", "src": [29, 19], "note": "= Q1 5.7 + Q2 6.7"},
+          {"period": "2026-03", "v": 2.0, "unit": "USD bn/month", "tag": "R", "src": [10], "note": "'We are now generating $2B in revenue per month'"},
+          {"period": "FY2025E (as of 2024-09)", "v": 11.6, "unit": "USD bn", "tag": "P", "src": [30], "note": "Old projection; actual 13.1"},
+          {"period": "FY2026E (as of 2026-09)", "v": 36, "unit": "USD bn", "tag": "P", "src": [23], "note": "OpenAI investor presentation reviewed by FT (Reuters, 2026-09-18)"},
+          {"period": "FY2030E (as of 2026-02)", "v": 280, "unit": "USD bn", "tag": "P", "src": [17], "note": "'more than $280 billion', consumer and enterprise nearly equal; floor"},
+          {"period": "FY2030E (as of 2026-09)", "v": 350, "unit": "USD bn", "tag": "P", "src": [23], "note": "FT-reviewed presentation; supersedes the Feb-2026 figure"},
+          {"period": "2026-2030E cumulative", "v": 840, "unit": "USD bn", "tag": "P", "src": [23], "note": "Cumulative revenue through end of decade"}
+        ],
+        "run_rate": [
+          {"period": "2023-12", "v": 2, "unit": "USD bn ARR", "tag": "R", "src": [11], "note": "CFO post: ARR $2B for 2023"},
+          {"period": "2024-08", "v": 3.6, "unit": "USD bn", "tag": "E", "src": [30], "note": "= Aug-2024 monthly revenue 0.3 x 12"},
+          {"period": "2024-12", "v": 6, "unit": "USD bn ARR", "tag": "R", "src": [11], "note": "CFO post: $6B for 2024"},
+          {"period": "2025-12", "v": 20, "unit": "USD bn ARR", "tag": "R", "src": [11], "note": "CFO post: '$20B+' for 2025; floor"},
+          {"period": "2026-03", "v": 24, "unit": "USD bn", "tag": "E", "src": [10], "note": "= $2B/month (R) x 12"},
+          {"period": "2026-08", "v": 40, "unit": "USD bn", "tag": "P", "src": [19, 20], "note": "Bloomberg first, CNBC confirmed; run rate +35% QTD, enterprise +50% QTD; July +20% m/m"},
+          {"period": "2026-09", "v": 50, "unit": "USD bn", "tag": "P", "src": [18], "note": "OpenAI told investors ~$50B at end-Sep (FT first, CNBC confirmed). Q3 run-rate growth 77%, enterprise 107%"},
+          {"period": "2026-09 (gross incl. partners)", "v": 68, "unit": "USD bn", "tag": "P", "src": [18, 22], "note": "Widely reported late Sep; per a CNBC source it included partners' gross revenue. Not comparable with 50"}
+        ],
+        "gross_margin": [
+          {"period": "2025-Q1", "v": 33, "unit": "%", "tag": "P", "src": [29], "note": "Year-ago comparison in the Q1-2026 report"},
+          {"period": "2026-Q1", "v": 39, "unit": "%", "tag": "P", "src": [29], "note": "The Information via The Decoder"}
+        ],
+        "compute_margin": [],
+        "inference_cost": [
+          {"period": "FY2024", "v": 3.8, "unit": "USD bn", "tag": "P", "src": [32], "note": "Rough estimate derived from leaked Microsoft revenue-share documents (TechCrunch)"},
+          {"period": "2025-9M", "v": 8.65, "unit": "USD bn", "tag": "P", "src": [32], "note": "Jan-Sep 2025, same basis"}
+        ],
+        "training_cost": [],
+        "sbc": [
+          {"period": "2026-Q1", "v": 2.3, "unit": "USD bn", "tag": "P", "src": [29], "note": "'over $2.3 billion' (floor); more than double the year-ago level"}
+        ],
+        "op_income": [
+          {"period": "2026-Q1", "v": -9.3, "unit": "USD bn", "tag": "P", "src": [29], "note": "Operating loss"}
+        ],
+        "net_income": [
+          {"period": "FY2024", "v": -5.0, "unit": "USD bn", "tag": "P", "src": [30], "note": "Expected ~$5B loss; NYT said equity compensation excluded"},
+          {"period": "2024-Q3", "v": -1.6, "unit": "USD bn", "tag": "E", "src": [1, 8], "note": "Derived: MSFT after-tax OpenAI impact -0.523 (MSFT FY25 Q1) / 32.5% stake. After-tax basis understates the pre-tax loss share"},
+          {"period": "2024-Q4", "v": -2.9, "unit": "USD bn", "tag": "E", "src": [2, 8], "note": "Derived: -0.939 / 0.325 (MSFT FY25 Q2)"},
+          {"period": "2025-Q1", "v": -1.8, "unit": "USD bn", "tag": "E", "src": [3, 8], "note": "Derived: -0.583 / 0.325 (MSFT FY25 Q3)"},
+          {"period": "2025-Q2", "v": -5.8, "unit": "USD bn", "tag": "E", "src": [4, 8], "note": "Derived: -1.575 / 0.27 (MSFT FY25 Q4; stake after the $300B round taken as the 27% post-recap figure)"},
+          {"period": "2025-Q3", "v": -11.4, "unit": "USD bn", "tag": "E", "src": [6, 8], "note": "Derived: -3.086 / 0.27 (MSFT FY26 Q1). At 32.5% = -9.5; grossed up for 21% tax at 27% = -14.5. Post-recap quarters cannot be derived (see conflicts)"},
+          {"period": "2026-Q1", "v": -21.3, "unit": "USD bn", "tag": "P", "src": [29], "note": "Includes ~$12.4B non-cash revaluation of investor rights (The Information via The Decoder)"}
+        ],
+        "fcf": [
+          {"period": "2026-2030E cumulative", "v": -278, "unit": "USD bn", "tag": "P", "src": [23], "note": "Negative FCF in FT-reviewed presentation; compute+infrastructure spend ~856 over the same span"}
+        ],
+        "cash_burn": [
+          {"period": "FY2025", "v": 8, "unit": "USD bn", "tag": "P", "src": [17], "note": "Below a $9B target"},
+          {"period": "2026-Q1", "v": 3.7, "unit": "USD bn", "tag": "P", "src": [29], "note": "About 3x YoY; more than half of revenue"},
+          {"period": "2026-2030E cumulative", "v": 278, "unit": "USD bn", "tag": "P", "src": [23], "note": "FT: on track to exhaust the March-2026 raise by 2028"}
+        ],
+        "cash": [
+          {"period": "2024-10-03", "v": 10, "unit": "USD bn liquidity", "tag": "P", "src": [33], "note": "'over $10 billion in liquidity' incl. the $4B revolver (OpenAI statement quoted by CNBC); floor"},
+          {"period": "2026-03-31", "v": 73, "unit": "USD bn", "tag": "P", "src": [29], "note": "Cash and marketable securities 'more than $73bn' (floor); revolver ~$4.7B undrawn [10]"}
+        ],
+        "capex": [],
+        "users_wau": [
+          {"period": "2024-10", "v": 250, "unit": "users m", "tag": "R", "src": [12], "note": "'over 250 million' weekly ChatGPT users; floor"},
+          {"period": "2025-03", "v": 500, "unit": "users m", "tag": "R", "src": [13], "note": "'500 million people who use ChatGPT every week'"},
+          {"period": "2025-10", "v": 800, "unit": "users m", "tag": "P", "src": [16, 17], "note": "CEO figure from Oct-2025 as cited"},
+          {"period": "2026-02", "v": 900, "unit": "users m", "tag": "R", "src": [16, 10], "note": "OpenAI post 2026-02-27 (via TechCrunch); '>900M' restated 2026-03-31"},
+          {"period": "2026-08", "v": 1000, "unit": "users m", "tag": "P", "src": [21], "note": "CNBC 2026-08-31: 1 billion weekly active users, mostly free tier"}
+        ],
+        "users_mau": [],
+        "paid_subs": [
+          {"period": "2026-02", "v": 50, "unit": "subs m", "tag": "R", "src": [16, 10], "note": "'over 50 million paying subscribers' (consumer and business not split); floor"}
+        ],
+        "business_seats": [],
+        "tokens_month": [
+          {"period": "2026-03", "v": 648, "unit": "tokens T/mo", "tag": "E", "src": [10], "note": "= '>15 billion tokens per minute' API (R) x 43,200 min per 30-day month; floor; API only"}
+        ],
+        "tokens_min_api": [
+          {"period": "2026-03", "v": 15, "unit": "tokens bn/min", "tag": "R", "src": [10], "note": "'More than 15 billion tokens per minute'; floor"}
+        ],
+        "compute_gw": [
+          {"period": "FY2023", "v": 0.2, "unit": "GW", "tag": "R", "src": [11], "note": "CFO post"},
+          {"period": "FY2024", "v": 0.6, "unit": "GW", "tag": "R", "src": [11], "note": "CFO post"},
+          {"period": "FY2025", "v": 1.9, "unit": "GW", "tag": "R", "src": [11], "note": "CFO post: ~1.9 GW; 9.5x 2023-2025"}
+        ],
+        "enterprise_share_pct": [
+          {"period": "2026-03", "v": 40, "unit": "%", "tag": "R", "src": [10], "note": "'more than 40% of revenue'; parity with consumer expected by end-2026; floor"},
+          {"period": "2026-08", "v": 50, "unit": "%", "tag": "P", "src": [20], "note": "CFO to investors: majority of revenue now enterprise (entered 2026 at 60-40); floor"}
+        ],
+        "ads_run_rate": [
+          {"period": "2026-03", "v": 0.1, "unit": "USD bn", "tag": "R", "src": [10], "note": "Ads pilot passed $100M ARR in under six weeks; testing began Feb-2026"},
+          {"period": "2026-08", "v": 1.0, "unit": "USD bn", "tag": "R", "src": [21], "note": "OpenAI statement reported by CNBC 2026-08-31; ads in 40+ countries; shown to free and Go tiers"}
+        ],
+        "codex_wau": [
+          {"period": "2026-02", "v": 1.5, "unit": "users m", "tag": "P", "src": [17], "note": "'more than 1.5 million'; floor"},
+          {"period": "2026-03", "v": 2, "unit": "users m", "tag": "R", "src": [10], "note": "'over 2 million weekly users, up 5x in three months'"},
+          {"period": "2026-08", "v": 20, "unit": "users m", "tag": "P", "src": [19], "note": "'AI coding and work product' WAU; product scope may be wider than Codex"}
+        ],
+        "revenue_share_paid_to_msft": [
+          {"period": "FY2024", "v": 0.4938, "unit": "USD bn", "tag": "P", "src": [32], "note": "Leaked documents; 20% share rate widely reported but unconfirmed"},
+          {"period": "2025-9M", "v": 0.8658, "unit": "USD bn", "tag": "P", "src": [32], "note": "Jan-Sep 2025"}
+        ]
+      },
+      "commitments": [
+        {"counterparty": "Microsoft Azure", "ticker": "MSFT", "what": "Incremental Azure services purchase (recapitalization agreement); Microsoft gave up its right of first refusal on compute", "usd_bn": 250, "gw": null, "start": "2025-10-28", "end": null, "cancellable": "unknown", "status": "Contracted Oct-2025; no 2026 change reported", "tag": "R", "src": [8, 25], "note": "'contracted to purchase an incremental $250B of Azure services' (paraphrase of MSFT post)"},
+        {"counterparty": "Oracle (Stargate)", "ticker": "ORCL", "what": "Up to 4.5 GW additional US capacity; partnership exceeding $300B over five years (July-2025 agreement)", "usd_bn": 300, "gw": 4.5, "start": null, "end": null, "cancellable": "unknown", "status": "Abilene running on OCI (GB200 racks from Jun-2025). 2026: OpenAI shifted to buying partner cloud capacity and owns no data centers; Abilene expansion cut was reported but not verified here", "tag": "R", "src": [14, 24, 25], "note": "Start year (2027 per WSJ) not verified"},
+        {"counterparty": "SoftBank / SB Energy (Stargate)", "ticker": "9984.T", "what": "Lordstown OH and Milam County TX (with SB Energy) sites", "usd_bn": null, "gw": 1.5, "start": "2025-09", "end": "2027-03", "cancellable": "unknown", "status": "1.5 GW combined 'over 18 months' from 2025-09-23 (end date E); no 2026 change found", "tag": "R", "src": [14, 25], "note": ""},
+        {"counterparty": "Stargate program total", "ticker": null, "what": "US buildout incl. Abilene, Oracle and SoftBank sites, CoreWeave projects", "usd_bn": 400, "gw": 7, "start": "2025-09", "end": "2028-09", "cancellable": "unknown", "status": "As of 2025-09-23: ~7 GW planned and >$400B over three years toward the $500B/10 GW pledge of Jan-2025. 2026: OpenAI calls Stargate an umbrella term and prefers leasing (P)", "tag": "R", "src": [14, 25], "note": "Overlaps the Oracle/SoftBank rows; do not add"},
+        {"counterparty": "Amazon Web Services", "ticker": "AMZN", "what": "Cloud capacity deal (Nov-2025) plus ~2 GW Trainium capacity agreed with the Feb-2026 financing", "usd_bn": 38, "gw": 2, "start": "2025-11", "end": null, "cancellable": "unknown", "status": "Expanded Feb-2026: ~2 GW Trainium with ramp from 2027 (Amazon, R); Amazon put $50B into the round (P)", "tag": "P", "src": [26, 25, 53], "note": "$38B is press; the 2 GW Trainium line is in Amazon's Q1-2026 release"},
+        {"counterparty": "CoreWeave", "ticker": "CRWV", "what": "Use of CoreWeave data centers", "usd_bn": 22, "gw": null, "start": null, "end": null, "cancellable": "unknown", "status": "~$22B as of Oct-2025; no 2026 change found", "tag": "P", "src": [24], "note": "Exact total (~22.4 lead) not verified"},
+        {"counterparty": "NVIDIA (Sep-2025 LOI)", "ticker": "NVDA", "what": "Letter of intent: >=10 GW of NVIDIA systems; NVIDIA to invest up to $100B progressively as each GW deploys; first GW 2H-2026 on Vera Rubin", "usd_bn": 100, "gw": 10, "start": "2026-07", "end": null, "cancellable": "yes", "status": "Never finalized; NVIDIA filings said no assurance of a deal; NVIDIA CEO said $100B is 'not in the cards' (Mar-2026)", "tag": "R", "src": [15, 25], "note": "Superseded by the next row"},
+        {"counterparty": "NVIDIA (Feb-2026 restructure)", "ticker": "NVDA", "what": "3 GW dedicated inference plus 2 GW training capacity on Vera Rubin; NVIDIA invested $30B equity not tied to deployment", "usd_bn": null, "gw": 5, "start": "2026", "end": null, "cancellable": "unknown", "status": "Agreed with the Feb-2026 financing", "tag": "P", "src": [25], "note": ""},
+        {"counterparty": "AMD", "ticker": "AMD", "what": "Up to 6 GW AMD Instinct GPUs across generations; AMD warrant for up to 160M shares (~10%) vesting on deployment and share-price milestones", "usd_bn": null, "gw": 6, "start": "2026-07", "end": null, "cancellable": "unknown", "status": "First 1 GW planned 2H-2026; no 2026 status update found", "tag": "P", "src": [26], "note": "Value described only as billions of dollars"},
+        {"counterparty": "Broadcom", "ticker": "AVGO", "what": "10 GW of OpenAI-designed custom accelerators", "usd_bn": null, "gw": 10, "start": "2026-07", "end": "2029-12", "cancellable": "unknown", "status": "Racks from 2H-2026, completion end-2029; Broadcom CEO expects little 2026 revenue from it", "tag": "P", "src": [26], "note": "Terms undisclosed"},
+        {"counterparty": "Cerebras", "ticker": null, "what": "750 MW of Cerebras systems in tranches through 2028", "usd_bn": 10, "gw": 0.75, "start": "2026-01", "end": "2028-12", "cancellable": "unknown", "status": "Announced 2026-01-14; 'more than $10 billion' (floor)", "tag": "P", "src": [26], "note": ""},
+        {"counterparty": "Google Cloud", "ticker": "GOOGL", "what": "Cloud capacity under a deal finalized in 2025; no TPU use planned as of Jun-2025", "usd_bn": null, "gw": null, "start": "2025", "end": null, "cancellable": "unknown", "status": "Terms undisclosed", "tag": "P", "src": [26], "note": ""},
+        {"counterparty": "Reported total (2025 deals)", "ticker": null, "what": "Around $1T of deals made in 2025 (FT, cited by CNBC)", "usd_bn": 1000, "gw": null, "start": "2025", "end": null, "cancellable": "unknown", "status": "Superseded", "tag": "P", "src": [24], "note": "Not itemized"},
+        {"counterparty": "Reported total (Nov-2025)", "ticker": null, "what": "About $1.4T of infrastructure commitments over ~8 years (OpenAI CEO post)", "usd_bn": 1400, "gw": null, "start": "2025-11", "end": "2033", "cancellable": "unknown", "status": "Reset Feb-2026", "tag": "P", "src": [25, 26], "note": ""},
+        {"counterparty": "Reported total (Feb-2026 reset)", "ticker": null, "what": "Roughly $600B total compute spend by 2030, told to investors", "usd_bn": 600, "gw": null, "start": "2026", "end": "2030", "cancellable": "unknown", "status": "Tied to expected revenue growth", "tag": "P", "src": [17, 25], "note": ""},
+        {"counterparty": "Reported total (Sep-2026 plan)", "ticker": null, "what": "About $856B on computing power and infrastructure through 2030 (FT-reviewed presentation)", "usd_bn": 856, "gw": null, "start": "2026", "end": "2030", "cancellable": "unknown", "status": "Latest reported plan", "tag": "P", "src": [23], "note": "Scope includes infrastructure; not comparable 1:1 with the $600B compute figure"}
+      ],
+      "rounds": [
+        {"date": "2024-10-02", "type": "primary", "raised_usd_bn": 6.6, "post_money_usd_bn": 157, "lead": "Thrive Capital (planned $1B per CNBC); Microsoft, NVIDIA, SoftBank participated", "tag": "R", "src": [12, 33]},
+        {"date": "2024-10-03", "type": "debt", "raised_usd_bn": 4.0, "post_money_usd_bn": null, "lead": "Bank group incl. JPMorgan Chase, Citi, Goldman Sachs, Morgan Stanley; unsecured revolver, +$2B accordion, 3 years, SOFR+100bp", "tag": "P", "src": [33]},
+        {"date": "2024-11", "type": "tender", "raised_usd_bn": 1.5, "post_money_usd_bn": null, "lead": "SoftBank", "tag": "P", "src": [31]},
+        {"date": "2025-03-31", "type": "primary", "raised_usd_bn": 40, "post_money_usd_bn": 300, "lead": "SoftBank named as partner (page does not say lead)", "tag": "R", "src": [13]},
+        {"date": "2025-10-02", "type": "secondary", "raised_usd_bn": 6.6, "post_money_usd_bn": 500, "lead": "Buyers incl. Thrive, SoftBank, Dragoneer, MGX, T. Rowe Price; $10.3B authorized, ~two-thirds sold", "tag": "P", "src": [31]},
+        {"date": "2026-02-27", "type": "primary", "raised_usd_bn": 110, "post_money_usd_bn": null, "pre_money_usd_bn": 730, "lead": "Amazon $50B, NVIDIA $30B, SoftBank $30B (commitments; round closed 2026-03-31)", "tag": "P", "src": [16, 17]},
+        {"date": "2026-03-31", "type": "primary", "raised_usd_bn": 122, "post_money_usd_bn": 852, "lead": "Co-leads SoftBank and a16z; anchors Amazon, NVIDIA, SoftBank; Microsoft participated; over $3B from individuals via bank channels", "tag": "R", "src": [10]},
+        {"date": "2026-03-31", "type": "debt", "raised_usd_bn": 4.7, "post_money_usd_bn": null, "lead": "Revolver expanded to about $4.7B, undrawn at close; 11-bank syndicate", "tag": "R", "src": [10]},
+        {"date": "2026-11-06", "type": "primary", "raised_usd_bn": 11, "post_money_usd_bn": 1250, "lead": "Not named in the fetched report (Bloomberg sources)", "tag": "P", "src": [27], "note": "Valuation basis (pre vs post) not stated; round may reach ~$20B; earlier target was $30B at $1.4T"}
+      ],
+      "ownership": [
+        {"holder": "Microsoft", "pct": 32.5, "as_of": "before the 2025 funding rounds", "src": [8], "note": "As-converted stake in the for-profit"},
+        {"holder": "Microsoft", "pct": 27, "as_of": "2025-10-28", "src": [8], "note": "'roughly 27 percent on an as-converted diluted basis', ~$135B"},
+        {"holder": "Microsoft", "pct": 25, "as_of": "2026-06", "src": [28], "note": "Per TechCrunch reading of MSFT filings (P)"},
+        {"holder": "Microsoft", "pct": 24, "as_of": "2026-09", "src": [28], "note": "Per TechCrunch reading of MSFT 10-Q (P); cause of dilution not stated"},
+        {"holder": "OpenAI Foundation", "pct": 26, "as_of": "2025-10-28", "src": [9, 31], "note": "E: equity valued ~$130B (R) / $500B Oct-2025 valuation; plus a warrant for more equity at a valuation milestone (R)"},
+        {"holder": "Employees and other investors", "pct": 47, "as_of": "2025-10-28", "src": [8, 9], "note": "E: 100 - 27 - 26"}
+      ],
+      "notes": [
+        {"date": "2025-10-28", "what": "Recapitalization: nonprofit renamed OpenAI Foundation, controls OpenAI Group PBC; Foundation's initial focus is a $25B commitment (R)", "src": [9]},
+        {"date": "2025-10-28", "what": "Microsoft terms: IP rights through 2032 incl. post-AGI models; Azure API exclusivity until AGI verified by an expert panel; revenue share continues until then (R)", "src": [8]},
+        {"date": "2026-03-22", "what": "OpenAI does not currently own any data centers; moved from self-built campuses to partner cloud capacity (P)", "src": [25]},
+        {"date": "2026-06", "what": "IPO prospectus submitted to the SEC confidentially (P)", "src": [19]},
+        {"date": "2026-08-19", "what": "CFO told staff OpenAI will be public in 2027 or sooner (P); 2026-09-29 CEO: no particular IPO timeline (P); 2026-11-06 report: IPO plans delayed, possibly 2027 (P)", "src": [19, 22, 27]},
+        {"date": "2026-09-29", "what": "DevDay: CFO cited 70% q/q revenue growth in Q3; GPT-6.1 Sol price cut; new Pro 500 tier and Ultrafast speed tier (up to 8x faster in Codex, 6x in API); figures for prices not given (P)", "src": [22]},
+        {"date": "2026-10", "what": "Early talks on a ~$30B round (P), later cut to a ~$20B target with $11B first close at $1.25T (P)", "src": [18, 27]},
+        {"date": "2026-11-29", "what": "Model names seen on openai.com navigation: GPT-6.2, GPT-6.1 Sol, GPT-6 Astra, GPT-5.6 (official site chrome); Menlo: GPT-5.6 Sol/Terra/Luna in July 2026, GPT-6 in September 2026", "src": [12, 13, 56]},
+        {"date": "2026-10-28", "what": "Microsoft recognized $10B revenue from OpenAI in Jul-Sep 2026 and $24.1B in its FY2026; OpenAI receivables $7.2B at end-Sep (P)", "src": [28]}
+      ]
+    },
+    {
+      "lab": "SpaceXAI (formerly xAI; SpaceX 'Super Intelligence' segment)",
+      "listed": "SPCX",
+      "parent": "Space Exploration Technologies Corp. (Nasdaq: SPCX)",
+      "series": {
+        "revenue": [
+          {"period": "FY2025", "v": 3.201, "unit": "USD bn", "tag": "R", "src": [37], "note": "AI segment revenue, SpaceX FWP/S-1 data"},
+          {"period": "2025-Q3", "v": 0.813, "unit": "USD bn", "tag": "R", "src": [36], "note": ""},
+          {"period": "2025-Q4", "v": 0.923, "unit": "USD bn", "tag": "E", "src": [37, 36], "note": "= FY2025 3.201 - 9M-2025 2.278"},
+          {"period": "2025-9M", "v": 2.278, "unit": "USD bn", "tag": "R", "src": [36], "note": ""},
+          {"period": "2026-Q1", "v": 0.818, "unit": "USD bn", "tag": "R", "src": [37], "note": ""},
+          {"period": "2026-Q2", "v": 2.561, "unit": "USD bn", "tag": "R", "src": [36], "note": ""},
+          {"period": "2026-Q3", "v": 7.560, "unit": "USD bn", "tag": "R", "src": [36], "note": "'up 195% sequentially and 830% year-over-year'; drivers: new cloud services agreements, Cursor, Grok"},
+          {"period": "2026-9M", "v": 10.939, "unit": "USD bn", "tag": "R", "src": [36], "note": ""}
+        ],
+        "segment_rev_si": [
+          {"period": "2025-Q3", "v": 0.359, "unit": "USD bn", "tag": "R", "src": [36], "note": ""},
+          {"period": "2025-9M", "v": 0.955, "unit": "USD bn", "tag": "R", "src": [36], "note": ""},
+          {"period": "2026-Q2", "v": 2.194, "unit": "USD bn", "tag": "R", "src": [36], "note": ""},
+          {"period": "2026-Q3", "v": 7.022, "unit": "USD bn", "tag": "R", "src": [36], "note": "Includes $0.608B from Cursor (2026-08-14 to 09-30)"},
+          {"period": "2026-9M", "v": 9.691, "unit": "USD bn", "tag": "R", "src": [36], "note": ""}
+        ],
+        "segment_rev_ads": [
+          {"period": "2025-Q3", "v": 0.454, "unit": "USD bn", "tag": "R", "src": [36], "note": ""},
+          {"period": "2025-9M", "v": 1.323, "unit": "USD bn", "tag": "R", "src": [36], "note": ""},
+          {"period": "2026-Q2", "v": 0.367, "unit": "USD bn", "tag": "R", "src": [36], "note": ""},
+          {"period": "2026-Q3", "v": 0.538, "unit": "USD bn", "tag": "R", "src": [36], "note": ""},
+          {"period": "2026-9M", "v": 1.248, "unit": "USD bn", "tag": "R", "src": [36], "note": ""}
+        ],
+        "op_income": [
+          {"period": "FY2025", "v": -6.355, "unit": "USD bn", "tag": "R", "src": [37], "note": "Segment loss from operations"},
+          {"period": "2025-Q3", "v": -1.722, "unit": "USD bn", "tag": "R", "src": [36], "note": ""},
+          {"period": "2025-Q4", "v": -2.173, "unit": "USD bn", "tag": "E", "src": [37, 36], "note": "= -6.355 - (-4.182)"},
+          {"period": "2025-9M", "v": -4.182, "unit": "USD bn", "tag": "R", "src": [36], "note": ""},
+          {"period": "2026-Q1", "v": -2.469, "unit": "USD bn", "tag": "R", "src": [37], "note": ""},
+          {"period": "2026-Q2", "v": -1.257, "unit": "USD bn", "tag": "R", "src": [36], "note": ""},
+          {"period": "2026-Q3", "v": 0.431, "unit": "USD bn", "tag": "R", "src": [36], "note": "First positive quarter; includes $1.217B Cursor-related share-based compensation"},
+          {"period": "2026-9M", "v": -3.295, "unit": "USD bn", "tag": "R", "src": [36], "note": ""}
+        ],
+        "adj_ebitda": [
+          {"period": "FY2025", "v": -1.237, "unit": "USD bn", "tag": "R", "src": [37], "note": ""},
+          {"period": "2025-Q3", "v": -0.428, "unit": "USD bn", "tag": "R", "src": [36], "note": ""},
+          {"period": "2025-9M", "v": -0.813, "unit": "USD bn", "tag": "R", "src": [36], "note": ""},
+          {"period": "2026-Q1", "v": -0.609, "unit": "USD bn", "tag": "R", "src": [37], "note": ""},
+          {"period": "2026-Q2", "v": 1.146, "unit": "USD bn", "tag": "R", "src": [36], "note": ""},
+          {"period": "2026-Q3", "v": 4.953, "unit": "USD bn", "tag": "R", "src": [36], "note": ""},
+          {"period": "2026-9M", "v": 5.490, "unit": "USD bn", "tag": "R", "src": [36], "note": ""}
+        ],
+        "capex": [
+          {"period": "FY2025", "v": 12.727, "unit": "USD bn", "tag": "R", "src": [37], "note": "AI segment capex"},
+          {"period": "2025-Q3", "v": 4.760, "unit": "USD bn", "tag": "R", "src": [36], "note": ""},
+          {"period": "2025-Q4", "v": 4.650, "unit": "USD bn", "tag": "E", "src": [37, 36], "note": "= 12.727 - 8.077"},
+          {"period": "2025-9M", "v": 8.077, "unit": "USD bn", "tag": "R", "src": [36], "note": ""},
+          {"period": "2026-Q1", "v": 7.723, "unit": "USD bn", "tag": "R", "src": [37], "note": "Of ~$10.1B company capex [38, 39]"},
+          {"period": "2026-Q2", "v": 15.828, "unit": "USD bn", "tag": "R", "src": [36], "note": ""},
+          {"period": "2026-Q3", "v": 16.444, "unit": "USD bn", "tag": "R", "src": [36], "note": "Company capex $19.6B in Q3"},
+          {"period": "2026-9M", "v": 39.995, "unit": "USD bn", "tag": "R", "src": [36], "note": "Company capex $48.1B YTD"}
+        ],
+        "users_mau": [
+          {"period": "2025-12-31", "v": 520, "unit": "users m", "tag": "R", "src": [37], "note": "Grok and X combined MAU, approximate"},
+          {"period": "2026-03-31", "v": 550, "unit": "users m", "tag": "R", "src": [37], "note": "Grok and X combined MAU, approximate"}
+        ],
+        "grok_feature_mau": [
+          {"period": "2025-12-31", "v": 89, "unit": "users m", "tag": "R", "src": [37], "note": "Users of Grok AI features, approximate"},
+          {"period": "2026-03-31", "v": 117, "unit": "users m", "tag": "R", "src": [37], "note": "Approximate"}
+        ],
+        "paid_subs": [],
+        "compute_gw": [
+          {"period": "2025-09-30", "v": 0.6, "unit": "GW", "tag": "R", "src": [36], "note": "Nameplate compute"},
+          {"period": "FY2025", "v": 0.8, "unit": "GW", "tag": "R", "src": [37], "note": "AI nameplate compute draw (installed GPU capacity, not utilization)"},
+          {"period": "2026-Q1", "v": 1.0, "unit": "GW", "tag": "R", "src": [37], "note": "COLOSSUS + COLOSSUS II ~1.0 GW"},
+          {"period": "2026-06-30", "v": 1.4, "unit": "GW", "tag": "R", "src": [36], "note": ""},
+          {"period": "2026-09-30", "v": 1.7, "unit": "GW", "tag": "R", "src": [36], "note": "'Expanded nameplate compute to 1.7 GW'"}
+        ],
+        "customer_b_revenue": [
+          {"period": "2026-Q3", "v": 5.04, "unit": "USD bn", "tag": "E", "src": [35, 36], "note": "= 34.5% (10-Q: Customer B, SI segment) x $14.6B consolidated revenue; customer not named"}
+        ]
+      },
+      "commitments": [
+        {"counterparty": "Anthropic", "ticker": "ANT", "direction": "SpaceXAI provides compute (revenue contract)", "what": "Cloud Services Agreements across COLOSSUS and COLOSSUS II, ~325,000 NVIDIA GPUs", "usd_bn": 45, "gw": null, "start": "2026-05", "end": "2029-05", "cancellable": "partly", "status": "$1.25B per month through May-2029, reduced fee during May-Jun 2026 ramp; after an initial three months either party may end on 90 days' notice", "tag": "R", "src": [37, 39], "note": "usd_bn = E: 36 months x 1.25 (ceiling). Earlier press said all of Colossus 1 (>300 MW) [39]; the Jun-2026 filing text says Colossus and Colossus II"},
+        {"counterparty": "Google", "ticker": "GOOGL", "direction": "SpaceXAI provides compute (revenue contract)", "what": "About 110,000 NVIDIA GPUs plus CPUs/memory in SpaceX data centers", "usd_bn": 29.4, "gw": null, "start": "2026-10", "end": "2029-06", "cancellable": "partly", "status": "$920M per month for 32 months; reduced-fee ramp through Sep-2026; Google may exit if GPUs not delivered by 2026-09-30; after 2026 either party 90 days' notice. Alphabet: 'third-party bridging capacity' came online end of Q3-2026", "tag": "P", "src": [38, 48], "note": "usd_bn = E: 32 x 0.92; CNBC citing a SpaceX filing"}
+      ],
+      "rounds": [
+        {"date": "2025-03-28", "type": "merger", "raised_usd_bn": null, "post_money_usd_bn": null, "lead": "xAI acquired X Holdings Corp. (effective date per SpaceX filing)", "tag": "R", "src": [37]},
+        {"date": "2026-01", "type": "primary", "raised_usd_bn": 20, "post_money_usd_bn": 230, "lead": "Not named in fetched page", "tag": "P", "src": [41], "note": "xAI 'last valued at about $230 billion'; basis not stated"},
+        {"date": "2026-02-02", "type": "merger", "raised_usd_bn": null, "post_money_usd_bn": 1250, "lead": "SpaceX acquired X.AI Holdings: 0.1433 SpaceX share per xAI share; xAI $250B ($75.46/sh), SpaceX $1T ($526.59/sh)", "tag": "P", "src": [41, 37], "note": "Effective date R [37]; values per documents seen by CNBC; bank ranges xAI $219-294B"},
+        {"date": "2026-03", "type": "debt", "raised_usd_bn": 20, "post_money_usd_bn": null, "lead": "Unsecured bridge term loan, matures 2027-09-02 (extendable to Mar-2028); repaid X and xAI debt; must be repaid from IPO proceeds", "tag": "R", "src": [37]},
+        {"date": "2026-06-12", "type": "primary", "raised_usd_bn": 75, "post_money_usd_bn": null, "lead": "SpaceX IPO on Nasdaq at $135/share, 555.6M shares; first-day close $160.95", "tag": "P", "src": [40, 34], "note": "Later reported as $85.7B raised (unexplained)"}
+      ],
+      "ownership": [],
+      "notes": [
+        {"date": "2026-10-22", "what": "Segment renamed Super Intelligence (SI), 'formerly known as the AI segment'; SI goodwill $47.9B at 2026-09-30 (R)", "src": [35]},
+        {"date": "2026-08-14", "what": "Cursor acquisition closed at an implied equity value of $60B; reported in SI (R)", "src": [36, 35]},
+        {"date": "2026-06-04", "what": "Grok 5 being trained at COLOSSUS II; orbital AI compute satellites as early as 2028; $5B SpaceX credit facility undrawn and $29B principal debt at 2026-03-31 (R)", "src": [37]},
+        {"date": "2026-05-20", "what": "S-1 coverage: 2025 AI cost of revenue $2.18B (+29%); R&D $5.06B incl. $1.67B higher GPU depreciation; contractual commitments $25.45B incl. cloud capacity, ~95% in 2026-27 (P)", "src": [39]},
+        {"date": "2026-10-20", "what": "Company-wide Q3-2026: revenue $14.6B, net income $4.4B, adj. EBITDA $8.8B, cash $51.3B + $38.6B securities, debt and finance leases ~$38.8B (R)", "src": [36]},
+        {"date": "2026-06-04", "what": "Valor equipment leases guaranteed by SpaceX: lifetime payment figures of $6,986M, $6,633M and $6,587M; paid $885M in 2025 and $1,917M Jan-Apr 2026 (R; whether these are three leases is unclear)", "src": [37]}
+      ]
+    },
+    {
+      "lab": "Google (Gemini)",
+      "listed": "GOOGL",
+      "parent": "Alphabet",
+      "series": {
+        "tokens_month": [
+          {"period": "2024-05", "v": 9.7, "unit": "tokens T/mo", "tag": "R", "src": [47], "note": "All surfaces; year-ago figure cited at I/O 2025"},
+          {"period": "2025-05", "v": 480, "unit": "tokens T/mo", "tag": "R", "src": [47], "note": "'over 480 trillion'"},
+          {"period": "2025-07", "v": 980, "unit": "tokens T/mo", "tag": "R", "src": [46], "note": "Announced July 2025"},
+          {"period": "2025-10", "v": 1300, "unit": "tokens T/mo", "tag": "R", "src": [46], "note": "'over 1.3 quadrillion monthly tokens', >20x in a year"},
+          {"period": "2026-Q3 (API only)", "v": 1382, "unit": "tokens T/mo", "tag": "E", "src": [42], "note": "= 32bn/min x 43,200; API only, not comparable with the all-surface series (Google stopped giving it)"}
+        ],
+        "tokens_min_api": [
+          {"period": "2025-Q3", "v": 7, "unit": "tokens bn/min", "tag": "R", "src": [46], "note": "Direct API use of first-party models"},
+          {"period": "2025-Q4", "v": 10, "unit": "tokens bn/min", "tag": "R", "src": [45], "note": "'over 10 billion'"},
+          {"period": "2026-Q1", "v": 16, "unit": "tokens bn/min", "tag": "R", "src": [44], "note": "'more than 16 billion'"},
+          {"period": "2026-Q2", "v": 22, "unit": "tokens bn/min", "tag": "R", "src": [43], "note": "'approximately 22 billion'"},
+          {"period": "2026-Q3", "v": 32, "unit": "tokens bn/min", "tag": "R", "src": [42], "note": "'nearly 32 billion tokens per minute'; +40% q/q, >4x YoY"}
+        ],
+        "users_mau": [
+          {"period": "2025-05", "v": 400, "unit": "users m", "tag": "R", "src": [47], "note": "Gemini app; floor"},
+          {"period": "2025-Q3", "v": 650, "unit": "users m", "tag": "R", "src": [46], "note": "Gemini app; floor"},
+          {"period": "2025-Q4", "v": 750, "unit": "users m", "tag": "R", "src": [45], "note": "Gemini app; floor"},
+          {"period": "2026-Q2", "v": 950, "unit": "users m", "tag": "R", "src": [43], "note": "Gemini app; DAU tripled YoY"},
+          {"period": "2026-Q3", "v": 1000, "unit": "users m", "tag": "R", "src": [42], "note": "'The Gemini app is now at one billion users' (1B+ MAU)"}
+        ],
+        "cloud_revenue": [
+          {"period": "2025-Q4 (annual run rate)", "v": 70, "unit": "USD bn", "tag": "R", "src": [45], "note": "'over $70 billion' run rate, growing 48%"},
+          {"period": "2026-Q1", "v": 20, "unit": "USD bn", "tag": "R", "src": [44], "note": "Exceeded $20B for the first time; +63% YoY; floor"},
+          {"period": "2026-Q3", "v": 30.7, "unit": "USD bn", "tag": "R", "src": [48], "note": "+103% YoY; TPU system sales a meaningful contributor. Q2-2026 growth was 82% (no $ given) [43]"}
+        ],
+        "cloud_backlog": [
+          {"period": "2025-Q3", "v": 155, "unit": "USD bn", "tag": "R", "src": [46], "note": "+46% q/q"},
+          {"period": "2025-Q4", "v": 240, "unit": "USD bn", "tag": "R", "src": [45], "note": "+55% q/q"},
+          {"period": "2026-Q1", "v": 460, "unit": "USD bn", "tag": "R", "src": [44], "note": "'over $460 billion', nearly doubled q/q; floor"},
+          {"period": "2026-Q2", "v": 514, "unit": "USD bn", "tag": "R", "src": [43], "note": ""},
+          {"period": "2026-Q3", "v": 561, "unit": "USD bn", "tag": "R", "src": [48], "note": "Just over 55% expected to be recognized within 24 months"}
+        ],
+        "cloud_op_income": [
+          {"period": "2026-Q3", "v": 11.1, "unit": "USD bn", "tag": "R", "src": [48], "note": "Margin 36.2% vs 23.7% a year earlier"}
+        ],
+        "capex": [
+          {"period": "2026-Q3", "v": 51.4, "unit": "USD bn", "tag": "R", "src": [48], "note": "~65% servers/networking, 35% data centers"},
+          {"period": "FY2026E (as of 2026-02-04)", "v": 180, "lo": 175, "hi": 185, "unit": "USD bn", "tag": "R", "src": [45], "note": "Initial 2026 guidance"},
+          {"period": "FY2026E (as of 2026-10-28)", "v": 200, "lo": 195, "hi": 205, "unit": "USD bn", "tag": "R", "src": [48], "note": "Stated as unchanged from the prior quarter"},
+          {"period": "FY2027E", "v": null, "unit": "USD bn", "tag": "R", "src": [48], "note": "'expect our CapEx to increase significantly in 2027'; details on Q4 call"}
+        ],
+        "paid_subs": [
+          {"period": "2025-Q3", "v": 300, "unit": "subs m", "tag": "R", "src": [46], "note": "All Google consumer subscriptions (Google One incl. AI plans, YouTube)"},
+          {"period": "2025-Q4", "v": 325, "unit": "subs m", "tag": "R", "src": [45], "note": "Floor"},
+          {"period": "2026-Q1", "v": 350, "unit": "subs m", "tag": "R", "src": [44], "note": "Strongest quarter ever for consumer AI plans"}
+        ],
+        "business_seats": [
+          {"period": "2025-Q4", "v": 8, "unit": "seats m", "tag": "R", "src": [45], "note": "Paid Gemini Enterprise seats; floor"},
+          {"period": "2026-Q3", "v": 100, "unit": "seats m", "tag": "R", "src": [48], "note": "'more than 100 million seats for knowledge work' across all AI services; wider scope"}
+        ],
+        "revenue": [
+          {"period": "2026-Q3", "v": 127.6, "unit": "USD bn", "tag": "R", "src": [48], "note": "Alphabet consolidated, +25%"}
+        ],
+        "op_income": [
+          {"period": "2026-Q3", "v": 40.6, "unit": "USD bn", "tag": "R", "src": [48], "note": "Alphabet consolidated; Alphabet-level AI R&D loss $7.7B"}
+        ],
+        "fcf": [
+          {"period": "2026-Q3", "v": -9.1, "unit": "USD bn", "tag": "R", "src": [48], "note": "TTM FCF $19.7B"}
+        ],
+        "cash": [
+          {"period": "2026-09-30", "v": 265.1, "unit": "USD bn", "tag": "R", "src": [48], "note": "Cash and marketable securities incl. $90.4B marketable equity securities; long-term debt $125.1B"}
+        ]
+      },
+      "commitments": [
+        {"counterparty": "SpaceX (SpaceXAI)", "ticker": "SPCX", "direction": "Google buys compute", "what": "~110,000 NVIDIA GPUs of 'bridge capacity' for Gemini Enterprise demand", "usd_bn": 29.4, "gw": null, "start": "2026-10", "end": "2029-06", "cancellable": "partly", "status": "Online at the very end of Q3-2026; margin headwind expected near term", "tag": "P", "src": [38, 48], "note": "Same contract as the SpaceXAI row (do not double count); usd_bn = E 32 x 0.92"},
+        {"counterparty": "Various (all suppliers)", "ticker": null, "direction": "Google buys", "what": "Future purchase commitments for technical infrastructure, inventory, leases and energy", "usd_bn": 924, "gw": null, "start": "2026-09-30", "end": null, "cancellable": "partly", "status": "Plus $152B of pre-commencement leases and other obligations; maximum contractual amounts, some variable", "tag": "R", "src": [48], "note": ""}
+      ],
+      "rounds": [],
+      "ownership": [],
+      "notes": [
+        {"date": "2025-10-29", "what": "Anthropic shared plans to access up to 1 million TPUs (R)", "src": [46]},
+        {"date": "2026-10-28", "what": "Google Cloud works with Anthropic on TPUs 'both directly and via Broadcom'; TPU system partnerships with Crux AI and Oracle; ~100 TPU customers (R)", "src": [48]},
+        {"date": "2026-10-28", "what": "Q3-2026 other income and expense was -$8.2B, mainly an unrealized loss on Alphabet's SpaceX investment (R)", "src": [48]},
+        {"date": "2026-04-30", "what": "Fortune: Alphabet's Q1-2026 profit included ~$28.7B Anthropic-related gain (a $36.9B equity-gain figure is also cited); stake estimated ~14% before an additional $40B commitment (estimate from press, not filings) (P)", "src": [55]},
+        {"date": "2026-02-04", "what": "Gemini serving unit costs fell 78% over 2025 (R)", "src": [45]},
+        {"date": "2026-10-28", "what": "Google model names: Argon and Carbon; Carbon ranked #1 on the Artificial Analysis Intelligence Index at 59 (R)", "src": [42]}
+      ]
+    },
+    {
+      "lab": "Meta (Meta Superintelligence Labs)",
+      "listed": "META",
+      "parent": "Meta Platforms",
+      "series": {
+        "revenue": [
+          {"period": "2026-Q3", "v": 64.60, "unit": "USD bn", "tag": "R", "src": [49], "note": "+26% YoY"}
+        ],
+        "op_income": [
+          {"period": "2026-Q3", "v": 12.99, "unit": "USD bn", "tag": "R", "src": [49], "note": "Includes $9.89B legal charge; 20% margin"}
+        ],
+        "net_income": [
+          {"period": "2026-Q3", "v": 9.86, "unit": "USD bn", "tag": "R", "src": [49], "note": ""}
+        ],
+        "capex": [
+          {"period": "2026-Q3", "v": 34.91, "unit": "USD bn", "tag": "R", "src": [49], "note": "Incl. principal payments on finance leases"},
+          {"period": "FY2026E (as of 2026-10-21)", "v": 140, "lo": 135, "hi": 145, "unit": "USD bn", "tag": "R", "src": [49], "note": "'narrowed from our prior outlook of $130-145 billion'"},
+          {"period": "FY2027E", "v": null, "unit": "USD bn", "tag": "R", "src": [49], "note": "Still developing 2027 budget and capacity plans"}
+        ],
+        "total_expenses_guidance": [
+          {"period": "FY2026E (as of 2026-10-21)", "v": 177, "lo": 175, "hi": 179, "unit": "USD bn", "tag": "R", "src": [49], "note": "Raised for the legal charge"}
+        ],
+        "reality_labs_loss": [
+          {"period": "FY2026E", "v": 18.5, "lo": 18, "hi": 19, "unit": "USD bn", "tag": "R", "src": [49], "note": ""},
+          {"period": "FY2027E", "v": 15, "unit": "USD bn", "tag": "R", "src": [49, 50], "note": "'around $15 billion'"}
+        ],
+        "fcf": [
+          {"period": "2026-Q3", "v": -2.12, "unit": "USD bn", "tag": "R", "src": [49], "note": "Operating cash flow $32.79B"}
+        ],
+        "cash": [
+          {"period": "2026-09-30", "v": 82.45, "unit": "USD bn", "tag": "R", "src": [49], "note": "Long-term debt $80.92B vs $58.74B at 2025-12-31"}
+        ],
+        "users_mau": [],
+        "muse_users": [
+          {"period": "2026-10", "v": 10, "unit": "users m", "tag": "R", "src": [50], "note": "More than 10M in US and Canada set up Muse in ~1.5 months; ~25% use it on a given day; floor"}
+        ]
+      },
+      "commitments": [],
+      "rounds": [],
+      "ownership": [],
+      "notes": [
+        {"date": "2026-10-21", "what": "Model line-up: Muse Wonder is the first frontier model; also Muse Spark 1.2/1.3, Muse Code, open-weights Muse Glimmer and Muse Spark Open, Muse Voice; first MSL model Muse Spark launched Apr-2026 (R)", "src": [50]},
+        {"date": "2026-10-21", "what": "Strategy: serve high-margin inference via a Meta Enterprise Platform (API, Muse Code); target >10x Muse cost efficiency next year; capacity to serve 1B+ people over the next few years (R)", "src": [50]},
+        {"date": "2026-10-21", "what": "Meta AI engagement per person more than doubled since April 2026; no Meta AI MAU disclosed (R)", "src": [50]},
+        {"date": "2026-10-21", "what": "Q3 expense growth driven by legal costs, infrastructure (third-party cloud, depreciation) and third-party AI token costs; headcount >66,000, down 12% after the May-2026 reduction (R)", "src": [50]},
+        {"date": "2026-10-21", "what": "Content-understanding models moved to first-party Muse models, cutting per-unit processing cost by more than 80% (R)", "src": [50]},
+        {"date": "2026-10-21", "what": "Release: MSL investments are building technology for new revenue; spending on MSL not quantified (R)", "src": [49]}
+      ]
+    },
+    {
+      "lab": "Microsoft (OpenAI stake holder)",
+      "listed": "MSFT",
+      "parent": null,
+      "series": {
+        "openai_impact_net_income": [
+          {"period": "2024-Q3", "v": -0.523, "unit": "USD bn", "tag": "R", "src": [1], "note": "MSFT FY25 Q1; EPS -0.07"},
+          {"period": "2024-Q4", "v": -0.939, "unit": "USD bn", "tag": "R", "src": [2], "note": "MSFT FY25 Q2; EPS -0.12"},
+          {"period": "2025-Q1", "v": -0.583, "unit": "USD bn", "tag": "R", "src": [3], "note": "MSFT FY25 Q3; EPS -0.08"},
+          {"period": "2025-Q2", "v": -1.575, "unit": "USD bn", "tag": "R", "src": [4], "note": "MSFT FY25 Q4; EPS -0.21; FY25 total -3.620 (EPS -0.49)"},
+          {"period": "2025-Q3", "v": -3.086, "unit": "USD bn", "tag": "R", "src": [6, 1], "note": "MSFT FY26 Q1; EPS -0.41; 'net losses from investments in OpenAI'"},
+          {"period": "2025-Q4", "v": 7.583, "unit": "USD bn", "tag": "R", "src": [7, 2], "note": "MSFT FY26 Q2; EPS +1.02; 'net gains from investments in OpenAI' (cause not stated; quarter of the recapitalization)"},
+          {"period": "2026-Q1", "v": -0.014, "unit": "USD bn", "tag": "R", "src": [3], "note": "MSFT FY26 Q3"},
+          {"period": "2026-Q2", "v": 0.480, "unit": "USD bn", "tag": "R", "src": [4], "note": "MSFT FY26 Q4; EPS +0.07; FY26 total +4.963 (EPS +0.67)"},
+          {"period": "2026-Q3", "v": 0.207, "unit": "USD bn", "tag": "R", "src": [5], "note": "MSFT FY27 Q1; EPS +0.03"}
+        ],
+        "other_income_net": [
+          {"period": "2025-Q3", "v": -3.660, "unit": "USD bn", "tag": "R", "src": [6, 5], "note": "MSFT FY26 Q1, total line (not OpenAI-only)"},
+          {"period": "2025-Q4", "v": 9.971, "unit": "USD bn", "tag": "R", "src": [7], "note": "MSFT FY26 Q2"},
+          {"period": "2026-Q2", "v": 3.444, "unit": "USD bn", "tag": "R", "src": [4], "note": "MSFT FY26 Q4; FY26 total 10.697"},
+          {"period": "2026-Q3", "v": 0.038, "unit": "USD bn", "tag": "R", "src": [5], "note": "MSFT FY27 Q1"}
+        ],
+        "msft_rev_from_openai": [
+          {"period": "FY2026 (MSFT fiscal, Jul-2025 to Jun-2026)", "v": 24.1, "unit": "USD bn", "tag": "P", "src": [28], "note": "TechCrunch reading of MSFT filings"},
+          {"period": "2026-Q3", "v": 10, "unit": "USD bn", "tag": "P", "src": [28], "note": "Incl. revenue-share payments; ~11% of MSFT quarterly revenue"}
+        ],
+        "tokens_month": []
+      },
+      "commitments": [],
+      "rounds": [],
+      "ownership": [],
+      "notes": [
+        {"date": "2025-10-28", "what": "Stake ~27% as-converted diluted (~$135B), from 32.5% before 2025 rounds; OpenAI committed an incremental $250B of Azure (R). Later ~25% (Jun-2026) and ~24% (Sep-2026) (P)", "src": [8, 28]},
+        {"date": "2025-10-15", "what": "Microsoft has invested about $14B in OpenAI since 2019 (P)", "src": [24]},
+        {"date": "2026-01", "what": "Commercial remaining performance obligation $625B, +110%; OpenAI share not stated in the release (R)", "src": [7]},
+        {"date": "2026-07-29", "what": "FY26 Q4 release cites a $3.2B gain from Microsoft's Anthropic investment in other income (R; quarter vs year attribution not clear from extraction)", "src": [4]},
+        {"date": "2026-10-28", "what": "Non-GAAP results now exclude the 'Impact from OpenAI' (R)", "src": [5]}
+      ]
+    },
+    {
+      "lab": "Amazon (Anthropic stake holder)",
+      "listed": "AMZN",
+      "parent": null,
+      "series": {
+        "anthropic_gain_pretax": [
+          {"period": "2025-Q3", "v": 9.5, "unit": "USD bn", "tag": "R", "src": [51], "note": "Pre-tax gains in non-operating income from Anthropic investments"},
+          {"period": "2025-Q4", "v": null, "unit": "USD bn", "tag": "R", "src": [54], "note": "No Anthropic gain mentioned in the Q4-2025 release"},
+          {"period": "2026-Q1", "v": 16.8, "unit": "USD bn", "tag": "R", "src": [53], "note": "'pre-tax gains of $16.8 billion ... from our investments in Anthropic'; markup tied to Anthropic's Series G [55]"},
+          {"period": "2026-Q2", "v": 53.4, "unit": "USD bn", "tag": "R", "src": [52], "note": "'non-operating pre-tax other income of $53.4 billion, primarily from' Anthropic"},
+          {"period": "2026-Q3", "v": null, "unit": "USD bn", "tag": "R", "src": [51], "note": "No Anthropic gain cited; YoY net income decline attributed to the Q3-2025 gain"}
+        ],
+        "capex": [
+          {"period": "FY2026E (as of 2026-02)", "v": 200, "unit": "USD bn", "tag": "R", "src": [54], "note": "'about $200 billion'"},
+          {"period": "FY2026E (as of 2026-10-29)", "v": 220, "unit": "USD bn", "tag": "R", "src": [51], "note": "'approximately $220 billion' cash capex"}
+        ],
+        "cloud_revenue": [
+          {"period": "FY2025", "v": 128.7, "unit": "USD bn", "tag": "R", "src": [54], "note": "AWS +20%"},
+          {"period": "2025-Q4", "v": 35.6, "unit": "USD bn", "tag": "R", "src": [54], "note": "+24%"},
+          {"period": "2026-Q1", "v": 37.6, "unit": "USD bn", "tag": "R", "src": [53], "note": "+28%"},
+          {"period": "2026-Q2", "v": 42.2, "unit": "USD bn", "tag": "R", "src": [52], "note": "+37%; extraction flagged a possible typo, but consistent with the $169B run rate (42.25 x 4)"},
+          {"period": "2026-Q3", "v": 46.0, "unit": "USD bn", "tag": "R", "src": [51], "note": "+39%"}
+        ],
+        "cloud_op_income": [
+          {"period": "2025-Q4", "v": 12.5, "unit": "USD bn", "tag": "R", "src": [54], "note": ""},
+          {"period": "2026-Q1", "v": 14.2, "unit": "USD bn", "tag": "R", "src": [53], "note": ""},
+          {"period": "2026-Q2", "v": 16.6, "unit": "USD bn", "tag": "R", "src": [52], "note": ""},
+          {"period": "2026-Q3", "v": 17.8, "unit": "USD bn", "tag": "R", "src": [51], "note": ""}
+        ],
+        "cloud_run_rate": [
+          {"period": "2026-Q2", "v": 169, "unit": "USD bn", "tag": "R", "src": [52], "note": "AWS AI business and chips business each above a $25B run rate"},
+          {"period": "2026-Q3", "v": 184, "unit": "USD bn", "tag": "R", "src": [51], "note": "CEO expects AWS growth over 40% in both 2027 and 2028"}
+        ]
+      },
+      "commitments": [],
+      "rounds": [],
+      "ownership": [],
+      "notes": [
+        {"date": "2026-02", "what": "Project Rainier (500,000+ Trainium2 chips) is used by Anthropic to train Claude; Trainium2 runs most Bedrock inference (R)", "src": [54]},
+        {"date": "2026-04", "what": "Anthropic to secure up to 5 GW of current and future Trainium; OpenAI ~2 GW Trainium via AWS from 2027; Bedrock processed more tokens in Q1-2026 than all prior years combined, customer spend +170% q/q (R)", "src": [53]},
+        {"date": "2026-07-30", "what": "Anthropic and OpenAI making multi-year, multi-gigawatt Trainium commitments; Claude Opus 5 and GPT-5.6 added to Bedrock (R)", "src": [52]},
+        {"date": "2026-04-30", "what": "Amazon told Fortune its $8B Anthropic investment is worth more than $70B (company statement to press, P)", "src": [55]},
+        {"date": "2026-02-27", "what": "Amazon committed $50B to OpenAI's round (P)", "src": [16, 25]}
+      ]
+    },
+    {
+      "lab": "Anthropic (press cross-check only; main session uses the S-1)",
+      "listed": "ANT",
+      "parent": null,
+      "series": {
+        "run_rate": [
+          {"period": "2026-07", "v": 65, "unit": "USD bn", "tag": "P", "src": [18, 19], "note": "Disclosed to investors in August; ~7x YoY"}
+        ],
+        "revenue": [
+          {"period": "FY2025", "v": 4.6, "unit": "USD bn", "tag": "P", "src": [18], "note": "Reuters citing a leaked prospectus (via CNBC); check vs S-1"},
+          {"period": "2026-Q2", "v": 11.5, "unit": "USD bn", "tag": "P", "src": [19], "note": "Preliminary"}
+        ],
+        "net_income": [
+          {"period": "FY2025", "v": -42, "unit": "USD bn", "tag": "P", "src": [18], "note": "Reuters citing a leaked prospectus (via CNBC); check vs S-1"}
+        ]
+      },
+      "commitments": [],
+      "rounds": [],
+      "ownership": [],
+      "notes": [
+        {"date": "2026-11-06", "what": "Bloomberg (via TechCrunch): potential IPO buyers may value Anthropic as low as $1.1T vs ~$2T expected a month earlier (P)", "src": [27]},
+        {"date": "2026-11-03", "what": "Menlo: Anthropic 55% of enterprise LLM API spend in 2026 (data publisher; Menlo is an Anthropic investor)", "src": [56]}
+      ]
+    }
+  ],
+  "usage_share": [
+    {"source": "Menlo", "period": "2023", "metric": "enterprise LLM API spend share", "shares": {"Anthropic": 0.12, "OpenAI": 0.50, "Google": 0.07, "Meta": 0.16, "Other": 0.15}, "tag": "R", "src": [56, 57], "note": "Series as restated in the 2026 report chart"},
+    {"source": "Menlo", "period": "2024", "metric": "enterprise LLM API spend share", "shares": {"Anthropic": 0.24, "OpenAI": 0.34, "Google": 0.12, "Meta": 0.16, "Other": 0.14}, "tag": "R", "src": [56], "note": ""},
+    {"source": "Menlo", "period": "2025-H1", "metric": "share of production AI usage (not spend)", "shares": {"Anthropic": 0.32, "OpenAI": 0.25, "Google": 0.20, "Meta": 0.09, "DeepSeek": 0.01}, "tag": "R", "src": [58], "note": "Mid-year update 2025-07-31; different metric"},
+    {"source": "Menlo", "period": "2025", "metric": "enterprise LLM API spend share", "shares": {"Anthropic": 0.40, "OpenAI": 0.27, "Google": 0.21, "Meta": 0.08, "Other": 0.04}, "tag": "R", "src": [56, 57], "note": "Other = remainder (E)"},
+    {"source": "Menlo", "period": "2026 (to Sep)", "metric": "enterprise LLM API spend share", "shares": {"Anthropic": 0.55, "OpenAI": 0.31, "Google": 0.09, "Other": 0.05}, "tag": "R", "src": [56], "note": "Other = remainder (E): xAI plus open-source together 'just under 5%'; Anthropic+OpenAI 86% vs 67% last year"},
+    {"source": "Menlo", "period": "2025-H1", "metric": "code generation share", "shares": {"Anthropic": 0.42, "OpenAI": 0.21}, "tag": "R", "src": [58], "note": ""},
+    {"source": "Menlo", "period": "2025", "metric": "coding share", "shares": {"Anthropic": 0.54, "OpenAI": 0.21}, "tag": "R", "src": [57], "note": ""},
+    {"source": "OpenRouter", "period": "2025-Q1", "metric": "OpenAI share of combined OpenAI+Anthropic spend", "shares": {"OpenAI": 0.10, "Anthropic": 0.90}, "tag": "R", "src": [59], "note": "'near 10%'"},
+    {"source": "OpenRouter", "period": "2025-05", "metric": "OpenAI share of combined OpenAI+Anthropic tokens", "shares": {"OpenAI": 0.60, "Anthropic": 0.40}, "tag": "R", "src": [59], "note": "Peak 'nearly 60%'"},
+    {"source": "OpenRouter", "period": "2025-07", "metric": "OpenAI share of combined OpenAI+Anthropic tokens", "shares": {"OpenAI": 0.20, "Anthropic": 0.80}, "tag": "R", "src": [59], "note": "OpenAI 'below 20%' (ceiling)"},
+    {"source": "OpenRouter", "period": "2025-08 to 2026-06", "metric": "OpenAI share of combined OpenAI+Anthropic tokens", "shares": {"OpenAI": 0.45, "Anthropic": 0.55}, "tag": "E", "src": [59], "note": "Reported as a 40-50% band; midpoint shown"},
+    {"source": "OpenRouter", "period": "2026-H1", "metric": "OpenAI share of combined OpenAI+Anthropic spend", "shares": {"OpenAI": 0.24, "Anthropic": 0.76}, "tag": "E", "src": [59], "note": "Reported as 'low-to-mid 20s'"},
+    {"source": "OpenRouter", "period": "2026-09-07 week", "metric": "OpenAI share of combined OpenAI+Anthropic spend", "shares": {"OpenAI": 0.50, "Anthropic": 0.50}, "tag": "R", "src": [59], "note": "OpenAI 'just over 50%'"},
+    {"source": "OpenRouter", "period": "2026-09-14 week", "metric": "OpenAI share of combined OpenAI+Anthropic tokens", "shares": {"OpenAI": 0.78, "Anthropic": 0.22}, "tag": "R", "src": [59], "note": "GPT 5.6 Luna alone 47% of combined tokens"},
+    {"source": "OpenRouter", "period": "2026-09 (week before 2026-09-22)", "metric": "share of all OpenRouter tokens by origin", "shares": {"Chinese labs": 0.69, "Open-weight models (all)": 0.72}, "tag": "R", "src": [59], "note": "Open-weight token share peaked 79% in early Jul-2026; closed-weight share of spend 73% (Sep-2026) vs 89% (Jan-2026)"},
+    {"source": "OpenRouter", "period": "2026-11 (latest week, accessed 2026-11-29)", "metric": "share of the top-10 models' weekly tokens (not all usage)", "shares": {"DeepSeek": 0.582, "Tencent": 0.172, "Z.ai": 0.092, "OpenAI": 0.041, "Anthropic": 0.036, "MiniMax": 0.027, "Moonshot": 0.026, "NVIDIA": 0.024}, "tag": "E", "src": [60], "note": "Computed from top-10 weekly token counts (total 179.3T/week); Google, xAI, Qwen, Meta not in top 10"}
+  ],
+  "token_statements": [
+    {"lab": "Google", "date": "2025-05-20", "metric": "tokens per month, all surfaces", "v": 480, "unit": "T/mo", "tag": "R", "src": [47], "note": "Up from 9.7T a year earlier"},
+    {"lab": "Google", "date": "2025-07", "metric": "tokens per month, all surfaces", "v": 980, "unit": "T/mo", "tag": "R", "src": [46], "note": ""},
+    {"lab": "Google", "date": "2025-10-29", "metric": "tokens per month, all surfaces", "v": 1300, "unit": "T/mo", "tag": "R", "src": [46], "note": "Last all-surface figure; later Google reports API tokens per minute"},
+    {"lab": "Google", "date": "2026-10-28", "metric": "API tokens per minute", "v": 32, "unit": "bn/min", "tag": "R", "src": [42], "note": "Series 7 / 10 / 16 / 22 / 32 bn per minute for Q3-25..Q3-26"},
+    {"lab": "OpenAI", "date": "2026-03-31", "metric": "API tokens per minute", "v": 15, "unit": "bn/min", "tag": "R", "src": [10], "note": "Floor"},
+    {"lab": "Amazon Bedrock", "date": "2026-04", "metric": "qualitative", "v": null, "unit": null, "tag": "R", "src": [53], "note": "Q1-2026 tokens exceeded all prior years combined"},
+    {"lab": "OpenRouter (all labs)", "date": "2026-09-14", "metric": "tokens per week", "v": 128.4, "unit": "T/week", "tag": "R", "src": [59], "note": "vs ~0.5T/week in Jan-2025"},
+    {"lab": "OpenRouter (agent traffic)", "date": "2026-09", "metric": "agentic tokens per week", "v": 130.9, "unit": "T/week", "tag": "R", "src": [56], "note": "Menlo chart from OpenRouter data; agents ~80% of tokens; later date than the 128.4 total"}
+  ],
+  "sources": [
+    {"id": 1, "t": "Microsoft FY26 Q1 earnings - performance", "u": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q1/performance", "d": "2025-10-29", "kind": "official"},
+    {"id": 2, "t": "Microsoft FY26 Q2 earnings - performance", "u": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q2/performance", "d": "2026-01", "kind": "official"},
+    {"id": 3, "t": "Microsoft FY26 Q3 earnings - performance", "u": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q3/performance", "d": "2026-04", "kind": "official"},
+    {"id": 4, "t": "Microsoft FY26 Q4 earnings press release", "u": "https://www.microsoft.com/en-us/investor/earnings/fy-2026-q4/press-release-webcast", "d": "2026-07-29", "kind": "official"},
+    {"id": 5, "t": "Microsoft FY27 Q1 earnings press release", "u": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast", "d": "2026-10-28", "kind": "official"},
+    {"id": 6, "t": "Microsoft FY26 Q1 earnings press release", "u": "https://www.microsoft.com/en-us/investor/earnings/fy-2026-q1/press-release-webcast", "d": "2025-10-29", "kind": "official"},
+    {"id": 7, "t": "Microsoft FY26 Q2 earnings press release", "u": "https://www.microsoft.com/en-us/investor/earnings/fy-2026-q2/press-release-webcast", "d": "2026-01", "kind": "official"},
+    {"id": 8, "t": "The next chapter of the Microsoft-OpenAI partnership (Microsoft blog)", "u": "https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/", "d": "2025-10-28", "kind": "official"},
+    {"id": 9, "t": "Built to benefit everyone (OpenAI)", "u": "https://openai.com/index/built-to-benefit-everyone/", "d": "2025-10-28", "kind": "official"},
+    {"id": 10, "t": "OpenAI raises $122 billion to accelerate the next phase of AI (OpenAI)", "u": "https://openai.com/index/accelerating-the-next-phase-ai/", "d": "2026-03-31", "kind": "official"},
+    {"id": 11, "t": "A business that scales with the value of intelligence (OpenAI CFO post)", "u": "https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/", "d": "2026-01-18", "kind": "official"},
+    {"id": 12, "t": "New funding to scale the benefits of AI (OpenAI)", "u": "https://openai.com/index/scale-the-benefits-of-ai/", "d": "2024-10-02", "kind": "official"},
+    {"id": 13, "t": "New funding to build towards AGI (OpenAI, March funding update)", "u": "https://openai.com/index/march-funding-updates/", "d": "2025-03-31", "kind": "official"},
+    {"id": 14, "t": "OpenAI, Oracle and SoftBank expand Stargate with five new AI data center sites (OpenAI)", "u": "https://openai.com/index/five-new-stargate-sites/", "d": "2025-09-23", "kind": "official"},
+    {"id": 15, "t": "OpenAI and NVIDIA announce strategic partnership to deploy 10GW of NVIDIA systems (NVIDIA newsroom)", "u": "https://nvidianews.nvidia.com/news/openai-and-nvidia-announce-strategic-partnership-to-deploy-10gw-of-nvidia-systems", "d": "2025-09-22", "kind": "official"},
+    {"id": 16, "t": "ChatGPT reaches 900M weekly active users (TechCrunch)", "u": "https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users", "d": "2026-02-27", "kind": "press"},
+    {"id": 17, "t": "OpenAI resets spending expectations, tells investors compute target is around $600 billion by 2030 (CNBC)", "u": "https://www.cnbc.com/2026/02/20/openai-resets-spend-expectations-targets-around-600-billion-by-2030.html", "d": "2026-02-20", "kind": "press"},
+    {"id": 18, "t": "Nvidia, Oracle, CoreWeave and other AI stocks sink on OpenAI revenue report (CNBC)", "u": "https://www.cnbc.com/2026/10/08/open-ai-revenue-nvidia-oracle-coreweave.html", "d": "2026-10-08", "kind": "press"},
+    {"id": 19, "t": "OpenAI will be a public company in 2027 or sooner, CFO tells employees (CNBC; title paraphrased)", "u": "https://www.cnbc.com/2026/08/19/open-ai-ipo-timing-2027-friar.html", "d": "2026-08-19", "kind": "press"},
+    {"id": 20, "t": "OpenAI CFO tells investors enterprise business now bigger than consumer by revenue (CNBC; title paraphrased)", "u": "https://www.cnbc.com/2026/08/14/openai-cfo-friar-tells-investors-that-enterprise-bigger-than-consumer.html", "d": "2026-08-14", "kind": "press"},
+    {"id": 21, "t": "OpenAI's ad business shows blistering growth, hits $1 billion annualized revenue run rate (CNBC)", "u": "https://www.cnbc.com/2026/08/31/open-ai-chatgpt-ads-revenue.html", "d": "2026-08-31", "kind": "press"},
+    {"id": 22, "t": "OpenAI DevDay 2026 live updates (CNBC; title paraphrased)", "u": "https://www.cnbc.com/2026/09/29/openai-devday-2026-live-updates.html", "d": "2026-09-29", "kind": "press"},
+    {"id": 23, "t": "OpenAI forecasts cash burn near $280 billion by 2030, FT reports (Reuters, via The Star)", "u": "https://www.thestar.com.my/tech/tech-news/2026/09/19/openai-forecasts-cash-burn-near-280-billion-by-2030-ft-reports", "d": "2026-09-19", "kind": "press"},
+    {"id": 24, "t": "A guide to the $1 trillion-worth of AI deals between OpenAI, Nvidia and others (CNBC)", "u": "https://www.cnbc.com/2025/10/15/a-guide-to-1-trillion-worth-of-ai-deals-between-openai-nvidia.html", "d": "2025-10-15", "kind": "press"},
+    {"id": 25, "t": "OpenAI's data center pivot underscores Wall Street spending concerns ahead of IPO (CNBC)", "u": "https://www.cnbc.com/2026/03/22/openai-data-center-pivot-underscores-wall-street-ipo-concerns.html", "d": "2026-03-22", "kind": "press"},
+    {"id": 26, "t": "OpenAI chip deal with Cerebras adds to roster of Nvidia, AMD, Broadcom (CNBC)", "u": "https://www.cnbc.com/2026/01/16/openai-chip-deal-with-cerebras-adds-to-roster-of-nvidia-amd-broadcom.html", "d": "2026-01-16", "kind": "press"},
+    {"id": 27, "t": "OpenAI reportedly raises an additional $11 billion at a $1.25 trillion valuation (TechCrunch, citing Bloomberg)", "u": "https://techcrunch.com/2026/11/06/openai-reportedly-raises-an-additional-11-billion-at-a-1-25-trillion-valuation/", "d": "2026-11-06", "kind": "press"},
+    {"id": 28, "t": "Microsoft recorded $10 billion in revenue from OpenAI (TechCrunch)", "u": "https://techcrunch.com/?p=3182880", "d": "2026-10-28", "kind": "press"},
+    {"id": 29, "t": "OpenAI tripled revenue to $5.7 billion in Q1 but burned through $3.7 billion (The Decoder, citing The Information)", "u": "https://the-decoder.com/openai-tripled-revenue-to-5-7-billion-in-q1-but-burned-through-3-7-billion-to-get-there/", "d": "2026-06-20", "kind": "press"},
+    {"id": 30, "t": "OpenAI sees roughly $5 billion loss this year on $3.7 billion in revenue (CNBC)", "u": "https://www.cnbc.com/2024/09/27/openai-sees-5-billion-loss-this-year-on-3point7-billion-in-revenue.html", "d": "2024-09-27", "kind": "press"},
+    {"id": 31, "t": "OpenAI wraps $6.6 billion share sale at $500 billion valuation (CNBC)", "u": "https://www.cnbc.com/2025/10/02/openai-share-sale-500-billion-valuation.html", "d": "2025-10-02", "kind": "press"},
+    {"id": 32, "t": "Leaked documents shed light into how much OpenAI pays Microsoft (TechCrunch)", "u": "https://techcrunch.com/2025/11/14/leaked-documents-shed-light-into-how-much-openai-pays-microsoft/", "d": "2025-11-14", "kind": "press"},
+    {"id": 33, "t": "OpenAI gets $4 billion revolving credit line, giving it more than $10 billion in liquidity (CNBC)", "u": "https://www.cnbc.com/2024/10/03/openai-gets-4-billion-revolving-credit-line-on-top-of-latest-funding.html", "d": "2024-10-03", "kind": "press"},
+    {"id": 34, "t": "SEC EDGAR submissions index, Space Exploration Technologies Corp. (CIK 1181412)", "u": "https://data.sec.gov/submissions/CIK0001181412.json", "d": "2026-11-29", "kind": "filing"},
+    {"id": 35, "t": "SpaceX Form 10-Q for the quarter ended 2026-09-30", "u": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm", "d": "2026-10-22", "kind": "filing"},
+    {"id": 36, "t": "SpaceX Form 8-K exhibit: third-quarter 2026 results", "u": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm", "d": "2026-10-20", "kind": "filing"},
+    {"id": 37, "t": "SpaceX free writing prospectus (UK offering disclosure summary, references S-1/A No. 2)", "u": "https://www.sec.gov/Archives/edgar/data/0001181412/000162828026040874/spacexukfwp.htm", "d": "2026-06-04", "kind": "filing"},
+    {"id": 38, "t": "Google to pay SpaceX $920 million a month for compute capacity at xAI data centers (CNBC)", "u": "https://www.cnbc.com/2026/06/05/google-to-pay-spacex-920-million-a-month-for-xai-compute-capacity.html", "d": "2026-06-05", "kind": "press"},
+    {"id": 39, "t": "SpaceX IPO filing live updates: billions in losses (CNBC; title paraphrased)", "u": "https://www.cnbc.com/2026/05/20/spacex-ipo-live-updates.html", "d": "2026-05-20", "kind": "press"},
+    {"id": 40, "t": "SpaceX is public: Everything you need to know post-IPO (TechCrunch)", "u": "https://techcrunch.com/2026/06/16/spacex-is-public-everything-you-need-to-know-post-ipo/", "d": "2026-06-16", "kind": "press"},
+    {"id": 41, "t": "xAI-SpaceX combination is the biggest merger of all time, valued at $1.25 trillion (CNBC; title paraphrased)", "u": "https://www.cnbc.com/2026/02/03/musk-xai-spacex-biggest-merger-ever.html", "d": "2026-02-03", "kind": "press"},
+    {"id": 42, "t": "Q3 2026 earnings call: Remarks from our CEO (Google blog)", "u": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/", "d": "2026-10-28", "kind": "official"},
+    {"id": 43, "t": "Q2 2026 earnings call: Remarks from our CEO (Google blog)", "u": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/", "d": "2026-07-22", "kind": "official"},
+    {"id": 44, "t": "Q1 2026 earnings call: Remarks from our CEO (Google blog)", "u": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q1-2026/", "d": "2026-04-29", "kind": "official"},
+    {"id": 45, "t": "Q4 2025 earnings call: Remarks from our CEO (Google blog)", "u": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q4-2025/", "d": "2026-02-04", "kind": "official"},
+    {"id": 46, "t": "Q3 2025 earnings call: Remarks from our CEO (Google blog)", "u": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2025/", "d": "2025-10-29", "kind": "official"},
+    {"id": 47, "t": "Google I/O 2025: From research to reality (Google blog, CEO keynote)", "u": "https://blog.google/technology/ai/io-2025-keynote/", "d": "2025-05-20", "kind": "official"},
+    {"id": 48, "t": "Alphabet Q3 2026 earnings call transcript (investor relations)", "u": "https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf", "d": "2026-10-28", "kind": "official"},
+    {"id": 49, "t": "Meta Reports Third Quarter 2026 Results (Meta investor relations)", "u": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx", "d": "2026-10-21", "kind": "official"},
+    {"id": 50, "t": "Meta Q3 2026 earnings call transcript (Meta investor relations)", "u": "https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Earnings-Call-Transcript.pdf", "d": "2026-10-21", "kind": "official"},
+    {"id": 51, "t": "Amazon third quarter 2026 results (About Amazon)", "u": "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report", "d": "2026-10-29", "kind": "official"},
+    {"id": 52, "t": "Amazon second quarter 2026 results (About Amazon)", "u": "https://www.aboutamazon.com/news/company-news/amazon-earnings-q2-2026-report", "d": "2026-07-30", "kind": "official"},
+    {"id": 53, "t": "Amazon first quarter 2026 results (About Amazon)", "u": "https://www.aboutamazon.com/news/company-news/amazon-earnings-q1-2026-report", "d": "2026-04", "kind": "official"},
+    {"id": 54, "t": "Amazon fourth quarter 2025 results (About Amazon)", "u": "https://www.aboutamazon.com/news/company-news/amazon-earnings-q4-2025-report", "d": "2026-02", "kind": "official"},
+    {"id": 55, "t": "Google and Amazon's biggest profit driver last quarter was their Anthropic stakes (Fortune; outlet outside the brief's tier-1 list)", "u": "https://fortune.com/2026/04/30/google-amazon-ai-profits-anthropic-stake-bubble-earnings-2026/", "d": "2026-04-30", "kind": "press"},
+    {"id": 56, "t": "Menlo Ventures: 2026 State of Enterprise AI (report PDF)", "u": "https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf", "d": "2026-11-03", "kind": "data"},
+    {"id": 57, "t": "Menlo Ventures: 2025 State of Generative AI in the Enterprise", "u": "https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/", "d": "2025-12-09", "kind": "data"},
+    {"id": 58, "t": "Menlo Ventures: 2025 Mid-Year LLM Market Update", "u": "https://menlovc.com/2025-mid-year-llm-market-update/", "d": "2025-07-31", "kind": "data"},
+    {"id": 59, "t": "OpenRouter data post on token and spend share, Jan-2025 to Sep-2026", "u": "https://openrouter.ai/data/newsletter/the-token-state-of-play", "d": "2026-09-22", "kind": "data"},
+    {"id": 60, "t": "OpenRouter rankings, top models by weekly tokens", "u": "https://openrouter.ai/rankings?view=week", "d": "2026-11-29", "kind": "data"}
+  ],
+  "conflicts": [
+    {"item": "OpenAI annualized revenue, end-Sep 2026", "values": ["~50 (OpenAI to investors; FT first, CNBC confirmed) [18]", "~68 (widely reported late Sep) [18, 22]"], "trust": "50", "why": "Company-to-investor figure confirmed by CNBC; per a CNBC source the 68 included partners' gross revenue (Anthropic-style gross basis)"},
+    {"item": "OpenAI Nov-2026 valuation basis", "values": ["$1.25T, pre- vs post-money not stated [27]"], "trust": "Record as 1250 with basis unknown", "why": "Fetched report does not specify; search snippets disagree"},
+    {"item": "OpenAI compute plan totals", "values": ["~1.4T over ~8 years (Nov-2025) [25, 26]", "~600B compute by 2030 (Feb-2026) [17]", "~856B compute+infrastructure 2026-2030 (Sep-2026) [23]"], "trust": "856 as the latest plan; 600 as the compute-only figure", "why": "Different dates and scopes; the Sep-2026 figure includes infrastructure"},
+    {"item": "OpenAI 2030 revenue projection", "values": [">280 (Feb-2026) [17]", "350 (Sep-2026) [23]"], "trust": "350", "why": "Later presentation"},
+    {"item": "OpenAI 2024 revenue basis", "values": ["ARR $6B for 2024 (CFO) [11]", "'$1B per quarter by end of 2024' [10]", "2024 revenue ~3.7 (NYT/CNBC) [30]", "leaked-doc floor >=2.5 [32]"], "trust": "3.7 for calendar revenue; 6 is an exit ARR", "why": "ARR and recognized revenue differ; the two official statements are approximate milestones and do not reconcile exactly"},
+    {"item": "OpenAI losses derived from Microsoft's equity-method line", "values": ["MSFT impact after recap: +7.583, -0.014, +0.480, +0.207 [7, 3, 4, 5]", "OpenAI Q1-2026 net loss ~21.3 (P) [29]"], "trust": "Press-reported OpenAI figures for post-recap periods", "why": "After the Oct-2025 recapitalization MSFT's line nets dilution gains and other items against its loss share, so loss/stake derivation only works for 2024-Q3..2025-Q3"},
+    {"item": "Microsoft stake in OpenAI", "values": ["~27% (2025-10-28, R) [8]", "~25% (Jun-2026, P) [28]", "~24% (Sep-2026, P) [28]"], "trust": "All, as a time series", "why": "Dilution from the 2026 rounds; cause not stated by Microsoft"},
+    {"item": "Alphabet Q1-2026 Anthropic-related gain", "values": ["~28.7 [55]", "36.9 equity gain [55]"], "trust": "Unresolved", "why": "Likely different line items (net vs gross equity gains); Alphabet filing not fetched"},
+    {"item": "SpaceX-Anthropic compute contract size", "values": ["$1.25B/month through May-2029, ~325k GPUs (SpaceX FWP, R) [37]", "Search snippets only: ~$3.1B/month at full delivery and up to $84.5B total per Anthropic's S-1 (UNVERIFIED)"], "trust": "1.25B/month from SpaceX's own filing", "why": "Main session should check Anthropic's S-1; later agreements may have expanded the deal"},
+    {"item": "Capacity behind the Anthropic contract", "values": ["All of Colossus 1, >300 MW (CNBC, May/Jun-2026) [38, 39]", "Colossus and Colossus II, ~325k NVIDIA GPUs (FWP, 2026-06-04) [37]"], "trust": "FWP", "why": "Filing text, later date"},
+    {"item": "SpaceX IPO proceeds", "values": ["~$75B at pricing [40]", "later reported $85.7B [40]"], "trust": "75 at pricing", "why": "Increase not explained (possibly over-allotment)"},
+    {"item": "Menlo enterprise AI market size", "values": ["2025 $37B and 2024 $11.5B (Dec-2025 report) [57]", "2025 $33B and 2024 $8.5B 'deployment spend' (2026 report) [56]"], "trust": "2026 report series", "why": "Definition changed; use one series consistently"},
+    {"item": "OpenAI Q3-2026 growth", "values": ["Revenue +70% q/q (CFO at DevDay) [22]", "Run rate +77% in Q3 [18]"], "trust": "Both", "why": "Different metrics (quarterly revenue vs run rate)"},
+    {"item": "SpaceXAI compute", "values": ["0.6 GW at 2025-09-30 [36]", "0.8 GW for 2025 [37]"], "trust": "Both", "why": "Different dates (Q3 vs year-end); both from filings"}
+  ],
+  "gaps": [
+    "OpenAI calendar revenue for 2022 and an audited 2023 figure; 2023 net loss. UNVERIFIED lead: 2022 loss ~$540M (The Information, search snippet).",
+    "OpenAI FY2025 operating and net loss on a tier-1 page. UNVERIFIED lead: secondary sites citing leaked 2025 statements give operating loss ~$20.9B and net loss ~$38.5B incl. ~$41.6B non-cash recapitalization charge; excluded.",
+    "OpenAI Q2-2026 operating loss (UNVERIFIED lead ~$12.3B, weak source) and Q3-2026 revenue (UNVERIFIED lead ~$10B, paywalled headline seen in search).",
+    "OpenAI compute margin: UNVERIFIED lead ~70% (Oct-2025) vs ~52% (end-2024) per a paywalled report; no 2026 point. Training compute spend and R&D by year not found.",
+    "OpenAI business seats / paying business users (UNVERIFIED leads: 5M Aug-2025, 9M Feb-2026). No devices revenue found.",
+    "OpenAI year-by-year burn path 2026-2030 and break-even year (only cumulative $278B and 'cash exhausted by 2028'). UNVERIFIED leads: earlier ~$115B-through-2029 and ~$305B (May-2026) projections.",
+    "OpenAI ownership after the Mar-2026 round (Foundation %, SoftBank, employees); pre-2024 rounds (2019 and 2023 Microsoft investments, 2023-2024 tenders) beyond 'about $14B since 2019'.",
+    "Commitment details not verified: CoreWeave exact total (~$22.4B lead), Oracle start year (2027 lead), Abilene expansion cancellation (Mar-2026 reports), term of Microsoft's $250B, AMD/Broadcom dollar values (undisclosed), Stargate UAE/Norway/UK/India, SB Energy 2026 investment, Amazon's conditional $35B tranche (lead), OpenAI's year-end $70B run-rate expectation (Bloomberg headline only).",
+    "SpaceXAI: Grok paid subscribers (not disclosed); total GPU fleet; xAI rounds 2023-2025 and the X-merger valuation; any 2026 expansion of the Google contract (CEO social post 2026-11-28, search only).",
+    "Google: Gemini app MAU for Q1-2026 (not stated); all-surface monthly tokens after Oct-2025; Anthropic stake % and gains in Alphabet's own filings; Cloud revenue in $ for Q2-2026.",
+    "Meta: Meta AI MAU for 2025-2026 (not in Q3-2026 release or transcript pages read); MSL spending; 2027 capex (due on the Q4 call).",
+    "Microsoft: total tokens processed (UNVERIFIED lead: 300+ Foundry customers on track for >1T tokens, FY26 Q3 call); pre-tax OpenAI equity-method amounts by quarter; 10-Q stake wording.",
+    "Amazon: Anthropic stake % (main session: Anthropic S-1); no Q4-2025 gain in the release.",
+    "OpenRouter: dated author shares for Google, xAI, Qwen and Meta (rankings page renders client-side; only top-10 models captured)."
+  ]
+}

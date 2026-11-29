@@ -1,0 +1,465 @@
+{
+ "as_of": "2026-11-30",
+ "doc": "Write-up A (owner-shared, 2026-11-29; Valuation section paywalled, not read)",
+ "status_legend": {
+  "verified": "matches the final filing",
+  "close": "right within rounding or basis",
+  "superseded": "from an older amendment; final filing differs",
+  "overstated": "direction right, size too high",
+  "misread": "number right, meaning wrong",
+  "not_in_filing": "not found in any filing",
+  "lane": "checked by a research lane"
+ },
+ "claims": [
+  {
+   "id": 1,
+   "topic": "Cash",
+   "claim": "Pre-IPO cash + short-term investments $131.8B ($95.6B + $36.3B)",
+   "filing": "$131,845M = $95.6B cash + $36.3B STI (Sep 30, 2026)",
+   "status": "verified",
+   "note": "",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 2,
+   "topic": "Cash",
+   "claim": "IPO primary 956.35M shares x $83 = $79.4B gross, ~$78B net",
+   "filing": "956,351,354 x $83 = $79.38B gross; IPO + placement net $104.8B",
+   "status": "verified",
+   "note": "",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 3,
+   "topic": "Cash",
+   "claim": "$26B private placement from Google, NVIDIA, AMD and other suppliers",
+   "filing": "$26.0B: Google $10.0B, NVIDIA $10.0B, AMD $2.5B, Broadcom, Micron, Microsoft $1.0B each, TSMC $0.5B; closed Nov 20",
+   "status": "verified",
+   "note": "",
+   "src": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": 4,
+   "topic": "Cash",
+   "claim": "Greenshoe up to $12.2B (147M shares)",
+   "filing": "147,000,000 x $83 = $12.2B gross",
+   "status": "close",
+   "note": "Exercise not confirmed in any filing to Nov 25",
+   "src": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": 5,
+   "topic": "Cash",
+   "claim": "Operating cash flow +$6.6B in 9M-2026",
+   "filing": "$6,569M",
+   "status": "verified",
+   "note": "",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 6,
+   "topic": "Cash",
+   "claim": "$14.8B unused credit facilities",
+   "filing": "$14.8B available under the $15.0B revolver (matures 2031; $5B liquidity covenant)",
+   "status": "verified",
+   "note": "",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 7,
+   "topic": "Cash",
+   "claim": "~$250B+ cash after the IPO",
+   "filing": "Pro forma as adjusted cash + STI $232.4B; about $244B if the greenshoe is exercised",
+   "status": "overstated",
+   "note": "Adds undrawn credit lines and 9M cash flow already inside the $131.8B",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 8,
+   "topic": "Revenue",
+   "claim": "9M-2026 revenue $33.2B",
+   "filing": "$33,242M (+1,206% vs 9M-2025 $2,545M)",
+   "status": "verified",
+   "note": "",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 9,
+   "topic": "Revenue",
+   "claim": "2025 revenue $4.6B",
+   "filing": "$4,585M",
+   "status": "verified",
+   "note": "",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 10,
+   "topic": "Revenue",
+   "claim": "Run-rate $81B on Oct 31, 2026, +$10B in one month",
+   "filing": "$81B on Oct 31, up $10B from Sep 30",
+   "status": "verified",
+   "note": "Run-rate = trailing-28-day usage x13 + monthly subscriptions x12; not GAAP",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 11,
+   "topic": "Revenue",
+   "claim": "Gave up 5-7% of 9M revenue (~$1.7-2.3B) by cutting off rule-breaking customers",
+   "filing": "Revenue FROM customers later found breaking usage terms was ~5-7% of 9M revenue, booked before access was cut",
+   "status": "misread",
+   "note": "It is inside reported revenue and expected to fall after the Aug-Sep 2026 enforcement: a quality-of-revenue item, not revenue forgone",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 12,
+   "topic": "Revenue",
+   "claim": "Revenue mix ~80-85% enterprise/API",
+   "filing": "Consumption-based 79%, subscriptions 21% of 9M-2026 revenue",
+   "status": "close",
+   "note": "The filing does not track an 'enterprise' category",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 13,
+   "topic": "Revenue",
+   "claim": "44% of revenue through AWS / GCP / Azure marketplaces",
+   "filing": "CSP marketplaces: 11% (2023), 32% (2024), 47% (2025), 44% (9M-2026)",
+   "status": "verified",
+   "note": "52% of receivables sit with CSP marketplaces",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 14,
+   "topic": "Revenue",
+   "claim": "11,900+ customers paying $100k+ a year",
+   "filing": "More than 11,900 at $100k+ TTM (from 950 a year earlier); 1,900 at $1M+; ~250 at $10M+",
+   "status": "verified",
+   "note": "",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 15,
+   "topic": "Revenue",
+   "claim": ">50% of enterprise customers use API + a product (30% in Q4-2025)",
+   "filing": "Not found in the 424B4",
+   "status": "not_in_filing",
+   "note": "Possibly roadshow material",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 16,
+   "topic": "Costs",
+   "claim": "Compute spend $433M (2023) -> $7.3B (2025) -> $18.8B 9M-2026; $9.9B in Q3",
+   "filing": "Compute and infrastructure: $433M, $7,326M, $18,808M; Q3-2026 $9,863M",
+   "status": "verified",
+   "note": "Q3 includes $5.0B of short-term compute that costs 'significantly more' than multi-year capacity",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 17,
+   "topic": "Costs",
+   "claim": "R&D $2.3B (2024) -> $6.3B (2025) -> $19.2B 9M-2026 ($9.5B Q3)",
+   "filing": "No R&D line: Anthropic reports costs by type (compute, personnel, sales/partners, other)",
+   "status": "not_in_filing",
+   "note": "Likely a data vendor's re-classification",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 18,
+   "topic": "Margins",
+   "claim": "Inference gross margin 85% across 9M-2026",
+   "filing": "No gross or inference margin in S-1/A1, A2, A3 or the 424B4",
+   "status": "not_in_filing",
+   "note": "Compute and infrastructure (training + inference) = 57% of 9M revenue; Q3 58%",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 19,
+   "topic": "Margins",
+   "claim": "Q3-2026 adjusted operating margin 15%",
+   "filing": "9M-2026 adjusted operating margin 12% (disclosed); Q3 not tabulated",
+   "status": "close",
+   "note": "Derived Q3 ~13-15% (op. loss -$567M + SBC $1.1B + donation-matching charge)",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 20,
+   "topic": "Margins",
+   "claim": "Opus 5.5 cut cost per task ~40% vs Opus 5, margin-neutral",
+   "filing": "~40% lower customer cost per task 'while preserving our margins'",
+   "status": "verified",
+   "note": "Price cuts took ~$600M out of Q3 revenue vs Q2",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 21,
+   "topic": "Margins",
+   "claim": "S&M and partner fees 22% of revenue in Q1 -> 14% in Q3",
+   "filing": "Sales, marketing and partnerships: 22% (Q1-2026) -> 14% (Q3-2026)",
+   "status": "verified",
+   "note": "Long-term 7-10% target not found in the 424B4",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 22,
+   "topic": "Commitments",
+   "claim": "Headline compute commitments $895.4B, ~$900.9B in the final filing",
+   "filing": "$895.4B in S-1/A1 (Nov 2); $900.9B in S-1/A2, A3 and the 424B4",
+   "status": "verified",
+   "note": "Plus $150-175B of arrangements with no fixed dollar amount, excluded from the $900.9B",
+   "src": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": 23,
+   "topic": "Commitments",
+   "claim": "$213.8B (24%) cancellable or contingent",
+   "filing": "Final filing: $186.2B (21%) subject to termination rights or contingent conditions",
+   "status": "superseded",
+   "note": "",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 24,
+   "topic": "Commitments",
+   "claim": "Non-cancellable core ~$681.6B (76%)",
+   "filing": "Final: $900.9B - $186.2B = $714.7B (about $697B also excluding $17.4B short-term)",
+   "status": "superseded",
+   "note": "Built on the Nov 2 amendment",
+   "src": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": 25,
+   "topic": "Commitments",
+   "claim": "SpaceXAI up to $120.5B to 2029; non-cancellable to Jan/Mar 2027, then 90 days' notice",
+   "filing": "Up to $120.5B into 2029, ~$3.1B a month once fully delivered (expected Dec 2026); 90-day exit after Jan/Mar 2027",
+   "status": "verified",
+   "note": "",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 26,
+   "topic": "Commitments",
+   "claim": "Broadcom TPU leases ~$161.2B (5-year)",
+   "filing": "~$161.2B rent excluding interest; finance leases; guaranteed by the parent; cross-default",
+   "status": "verified",
+   "note": "",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 27,
+   "topic": "Commitments",
+   "claim": "Google Cloud at least ~$121.3B to Jul 2033",
+   "filing": "At least ~$121.3B, Apr 2026 - Jul 2033, with true-up",
+   "status": "verified",
+   "note": "Plus $125-150B of further TPU capacity 2028-2031 with no fixed dollar amount",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 28,
+   "topic": "Commitments",
+   "claim": "AWS at least $110.0B to Apr 2036",
+   "filing": "At least $110.0B, May 2026 - Apr 2036, with true-up",
+   "status": "verified",
+   "note": "",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 29,
+   "topic": "Commitments",
+   "claim": "Microsoft Azure at least ~$44.9B (Nov 2026 - Jun 2033)",
+   "filing": "At least $47.2B, up to $49.2B (amended through Nov 2026)",
+   "status": "superseded",
+   "note": "",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 30,
+   "topic": "Commitments",
+   "claim": "Remaining ~$244B = data-centre leases, power, own build-out",
+   "filing": "Writer's residual; the filing shows $451.2B of signed leases not yet started and $105.7B signed after Sep 30",
+   "status": "close",
+   "note": "Residual also omits Nscale ($44.6B) and Lambda ($41.3B, $34.9B of it currently terminable)",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 31,
+   "topic": "Commitments",
+   "claim": "$447.5B due before end-2030; $69.8B in the next 12 months",
+   "filing": "Both in S-1/A1; the final filing says $70.7B in the next 12 months",
+   "status": "superseded",
+   "note": "",
+   "src": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": 32,
+   "topic": "Commitments",
+   "claim": "Needs only $88B/yr avg revenue 2027-33 (with cash) or $130B (without)",
+   "filing": "Writer's model: $682B, 25% non-compute cash opex, $220B usable cash",
+   "status": "close",
+   "note": "Commitments are minimums, not the whole compute bill; cash non-compute costs ran 28-31% of revenue in 2026; $150-175B unfixed commitments excluded. Recomputed on the case page",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 33,
+   "topic": "Valuation",
+   "claim": "Market cap ~$1.50T at $83, ~$1.65T at $91.88 (fully diluted)",
+   "filing": "Legal shares 13.22B (13.37B with greenshoe): $1.10T at $83, $1.23T at $91.88; fully diluted ~18.3B: $1.52T / $1.68T",
+   "status": "close",
+   "note": "Write-up uses fully diluted shares (options, RSUs, Amazon-note shares, donation-matching obligation)",
+   "src": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": 34,
+   "topic": "Valuation",
+   "claim": "EV ~$1.40T at $91.88 / ~$1.25T at $83",
+   "filing": "Fully diluted cap minus ~$232-244B pro-forma cash: ~$1.44T / ~$1.28T",
+   "status": "close",
+   "note": "",
+   "src": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": 35,
+   "topic": "Valuation",
+   "claim": "Lead underwriter models $136B revenue in 2027; a data firm $136B (2027) and $280B (2028)",
+   "filing": "Broker and third-party estimates",
+   "status": "not_in_filing",
+   "note": "Not shown on the site (no broker estimates); the case page uses its own scenarios",
+   "src": []
+  },
+  {
+   "id": 36,
+   "topic": "Peers",
+   "claim": "OpenAI closed an $11B tranche at $1.25T post-money (Nov 6)",
+   "filing": "Press: $11B first tranche at $1.25T (2026-11-06); pre/post-money basis not stated",
+   "status": "close",
+   "note": "The earlier $30B+ ask at $1.4T was not found on a tier-1 page",
+   "src": []
+  },
+  {
+   "id": 37,
+   "topic": "Peers",
+   "claim": "OpenAI run-rate ~$50B (Sep 2026), ~85% consumer, ~$278B burn 2026-30",
+   "filing": "Run-rate ~$50B (OpenAI to investors, FT/CNBC) and $278B 2026-30 burn (investor deck, FT) check out; the mix does not",
+   "status": "misread",
+   "note": "Enterprise was >40% of revenue in Mar-2026 (OpenAI) and a majority by Aug-2026 (CFO to investors). The $68B run-rate figure seen elsewhere included partners' gross revenue",
+   "src": []
+  },
+  {
+   "id": 38,
+   "topic": "Distillation",
+   "claim": "~190M exchanges by seven China-based labs; 151M Alibaba-linked; 90-99% drop",
+   "filing": "Anthropic threat report (2026-09-10): seven China-based labs; Alibaba-linked >151M exchanges May-Jul 2026, ~3M/day peak, >3,500 accounts; Feb-2026 post: >16M exchanges",
+   "status": "verified",
+   "note": "~190M is the sum of the stated figures (the report gives no total); the 90-99% fall in harvested data is early evidence from an Oct-12 post. Not in the S-1, which discusses distillation risk without numbers",
+   "src": []
+  },
+  {
+   "id": 39,
+   "topic": "Distillation",
+   "claim": "AA Intelligence Index v5: Fable 5.2 65, Opus 5.5 58, Kimi K3.1 Pro 46, Haiku 5.5 36, open models 32",
+   "filing": "AA Intelligence Index v5.0 (2026-10-27): Opus 5.5 58, Kimi K3.1 Pro 46, Fable 5.2 65, best downloadable 32 (DeepSeek V4.1 Flash, GLM-5.3), Haiku 5.5 36",
+   "status": "verified",
+   "note": "v5.0.2 (Nov): 59 / 47 / 65 / 37 \u2014 a +1 drift; frontier-vs-open gap now 18 points",
+   "src": []
+  },
+  {
+   "id": 40,
+   "topic": "Ops",
+   "claim": "Engineers ship 45x the daily code volume of 2024",
+   "filing": "Per-engineer daily code volume in Q3-2026 >45x the 2024 average; >90% of Sep-2026 code written by Claude",
+   "status": "verified",
+   "note": "",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 41,
+   "topic": "Peers",
+   "claim": "Anthropic has a 62% higher run-rate than OpenAI",
+   "filing": "$81B (Oct 31, filing) vs ~$50B (end-Sep, press) = 1.62x",
+   "status": "close",
+   "note": "Dates differ by a month; OpenAI figure is press-reported",
+   "src": [
+    1
+   ]
+  }
+ ]
+}

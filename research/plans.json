@@ -1,0 +1,578 @@
+{
+"lane": "L4",
+"as_of": "2026-11-29",
+"method": "Official pricing and help pages fetched 2026-11-29/30; dated launch posts and tier-1 or trade press for past changes. web.archive.org could not be fetched by this lane's tool, so no archived snapshots are used. Multiples are the labs' own statements; API-equivalent values are E (derived) unless a lab states a dollar or token figure. Units extended with 'requests' and 'usd' where needed. Sources with verified=false were seen only in search results (not fetched) and are leads, not facts.",
+"assumptions": {
+  "A_chat_msg": {"in": 2000, "out": 1000, "note": "non-reasoning chat message"},
+  "A_think_msg": {"in": 2000, "out": 5000, "note": "reasoning message; hidden thinking billed as output"},
+  "A_agent_prompt": {"in": 400000, "cached_share": 0.9, "out": 10000, "note": "one heavy coding-agent prompt = ~10 model calls x 40k context + 1k output each (Alibaba states 5-30+ model calls per task, src 28); a light prompt = one tenth"},
+  "A_agent_hour": {"in": 2000000, "cached_share": 0.9, "out": 40000, "note": "~65 model calls per hour at ~30k context; conservative: Anthropic's ~$13 per active developer-day (src 36) implies ~7.5 such hours a day"},
+  "weeks_per_month": 4.33,
+  "codex_windows_per_month": 44,
+  "codex_window_note": "2 five-hour windows per workday x 22 workdays; ceiling 144 windows (every window, 30 days) if the unpublished weekly cap does not bind",
+  "glm_blend": {"cache_hit": 0.95, "output_share_of_total": 0.02},
+  "x_per_usd_vs_base": "official multiple divided by (plan price / base plan price), monthly prices; 1.0 = linear pricing; Google base = AI Pro"
+},
+"derived_unit_costs": [
+  {"item": "agent-hour, Sonnet 4 (2025 list $3 in / $0.30 cache read / $15 out)", "usd": 1.74, "formula": "0.2M x 3 + 1.8M x 0.30 + 0.04M x 15", "tag": "E", "src": [35]},
+  {"item": "agent-hour, Opus 4 (2025 list $15 / $1.50 / $75)", "usd": 8.70, "formula": "0.2M x 15 + 1.8M x 1.50 + 0.04M x 75", "tag": "E", "src": [35]},
+  {"item": "agent-hour, Sonnet 5.5 ($2 / $0.10 / $10)", "usd": 0.98, "formula": "0.2M x 2 + 1.8M x 0.10 + 0.04M x 10", "tag": "E", "src": [35]},
+  {"item": "agent-hour, Opus 5.5 ($4 / $0.20 / $20)", "usd": 1.96, "formula": "0.2M x 4 + 1.8M x 0.20 + 0.04M x 20", "tag": "E", "src": [35]},
+  {"item": "heavy agent prompt, GPT-6.2 Sol ($2 / $0.10 cached / $10)", "usd": 0.216, "formula": "0.04M x 2 + 0.36M x 0.10 + 0.01M x 10", "tag": "E", "src": [10]},
+  {"item": "Codex credit", "usd": 0.04, "formula": "GPT-6.2 Sol: 50 credits = $2 per 1M input; 250 credits = $10 per 1M output", "tag": "E", "src": [10]},
+  {"item": "GLM blended price per 1M plan tokens (GLM-5.3 list $1.40 / $0.26 cached / $4.40; 95% cache hit; 2% output)", "usd": 0.40, "formula": "0.049 x 1.40 + 0.931 x 0.26 + 0.02 x 4.40 = 0.3987", "tag": "E", "src": [43]},
+  {"item": "agent model call, GLM-5 at Z.ai list ($1.00 / $0.20 cached / $3.20)", "usd": 0.0144, "formula": "0.004M x 1.00 + 0.036M x 0.20 + 0.001M x 3.20", "tag": "E", "src": [43]}
+],
+"fx": {"CNY_per_USD": 7.10, "tag": "E", "note": "placeholder only; replace with the TradingView USDCNY close at modelling time (house rule: market data from TradingView/IBKR only)"},
+"plans": [
+{"lab": "Anthropic", "plan": "Free", "usd_mo": 0, "usd_mo_annual": 0, "price_tag": "R", "price_src": [1], "launched": null, "retired": null, "models": ["Sonnet", "Haiku"], "coding_agent": null,
+ "multiple_of": null,
+ "limits": [
+  {"scope": "chat", "window": "5h", "value": "limited (no figure published)", "unit": "messages", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [1]},
+  {"scope": "chat", "window": "week", "value": "limited (no figure published)", "unit": "messages", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [1]}],
+ "history": [], "api_equiv": [], "note": "No Opus, Fable or Claude Code."},
+
+{"lab": "Anthropic", "plan": "Pro", "usd_mo": 20, "usd_mo_annual": 17, "price_tag": "R", "price_src": [1, 37], "launched": null, "retired": null, "models": ["Opus", "Sonnet", "Haiku", "Fable (via usage credits only)"], "coding_agent": "Claude Code",
+ "multiple_of": {"plan": "Pro", "x": 1, "basis": "base paid plan", "x_per_usd_vs_base": 1.0, "tag": "R", "src": [1]},
+ "limits": [
+  {"scope": "chat+coding-agent", "window": "5h", "value": "session limit (no figure published); shared by Claude and Claude Code", "unit": "messages", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [37, 44]},
+  {"scope": "chat+coding-agent", "window": "week", "value": "weekly limit across all models (no figure published)", "unit": "messages", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [37, 44]},
+  {"scope": "coding-agent", "window": "week", "value": "40-80", "unit": "hours", "model": "Sonnet 4", "as_of": "2025-08-28", "tag": "P", "src": [7]},
+  {"scope": "coding-agent", "window": "week", "value": "50-100", "unit": "hours", "model": "Sonnet-class; E = 2025 range x 1.25 (2026-09-14 change)", "as_of": "2026-09-14", "tag": "E", "src": [3, 7]}],
+ "history": [
+  {"date": "2025-08-28", "change": "Weekly limits added; official estimate 40-80 h/week of Sonnet 4 in Claude Code", "effect": "less (heavy users)", "tag": "P", "src": [7]},
+  {"date": "2026-03-26", "change": "Claude Code 5h limits cut in weekday peak hours (05:00-11:00 PT); weekly unchanged", "effect": "less", "tag": "P", "src": [52], "verified": false},
+  {"date": "2026-05-06", "change": "Claude Code 5h limits doubled; peak-hour reduction removed", "effect": "more", "tag": "R", "src": [2]},
+  {"date": "2026-05-13", "change": "Claude Code weekly limits +50% (promotion through 2026-09-13)", "effect": "more (temporary)", "tag": "R", "src": [3]},
+  {"date": "2026-09-14", "change": "Claude Code weekly limits set 25% above pre-promotion level", "effect": "more", "tag": "R", "src": [3]}],
+ "api_equiv": [
+  {"usd_mo": 452, "usd_mo_lo": 301, "usd_mo_hi": 603, "as_of": "2025-08-28", "basis": "40-80 Sonnet 4 agent-hours/week at Sonnet 4 list", "tag": "E", "src": [7, 35], "note": "40..80 h x 4.33 x $1.74"},
+  {"usd_mo": 318, "usd_mo_lo": 212, "usd_mo_hi": 424, "as_of": "2026-11-29", "basis": "50-100 agent-hours/week at Sonnet 5.5 list", "tag": "E", "src": [3, 7, 35], "note": "50..100 h x 4.33 x $0.98; assumes hours unchanged across model generations; +30% if the newer tokenizer needs 30% more tokens for the same work (src 35); at 2025 Sonnet 4 prices the same hours = $377-753"},
+  {"usd_mo": 200, "usd_mo_lo": 150, "usd_mo_hi": 250, "as_of": "2026-11-29", "basis": "reference only: Anthropic-stated average Claude Code spend per enterprise developer-month at API rates", "tag": "R", "src": [36], "note": "~$13 per active day; under $30 per active day for 90% of users"}],
+ "note": "Annual = $200 up front. Console API usage billed separately; usage credits (pay-as-you-go) extend past limits."},
+
+{"lab": "Anthropic", "plan": "Max (formerly Max 5x)", "usd_mo": 100, "usd_mo_annual": null, "price_tag": "R", "price_src": [1, 5], "launched": "2025-04-09", "retired": null, "models": ["Opus", "Sonnet", "Haiku", "Fable (separate weekly limit; up to half of weekly)"], "coding_agent": "Claude Code",
+ "multiple_of": {"plan": "Pro", "x": 5, "basis": "per 5 hours and per week", "x_per_usd_vs_base": 1.0, "tag": "R", "src": [5, 1]},
+ "limits": [
+  {"scope": "chat+coding-agent", "window": "5h", "value": "5x Pro", "unit": "messages", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [5]},
+  {"scope": "chat+coding-agent", "window": "week", "value": "5x Pro", "unit": "messages", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [5]},
+  {"scope": "chat+coding-agent", "window": "week", "value": "up to half of weekly limit", "unit": "messages", "model": "Fable", "as_of": "2026-11-29", "tag": "R", "src": [1, 5]},
+  {"scope": "coding-agent", "window": "week", "value": "140-280", "unit": "hours", "model": "Sonnet 4", "as_of": "2025-08-28", "tag": "P", "src": [7]},
+  {"scope": "coding-agent", "window": "week", "value": "15-35", "unit": "hours", "model": "Opus 4", "as_of": "2025-08-28", "tag": "P", "src": [7]}],
+ "history": [
+  {"date": "2025-04-09", "change": "Launched as Max 5x at $100", "effect": "new", "tag": "P", "src": [53], "verified": false},
+  {"date": "2025-08-28", "change": "Weekly limits: 140-280 h Sonnet 4 + 15-35 h Opus 4 (implies ~3.5x Pro weekly, E)", "effect": "less (heavy users)", "tag": "P", "src": [7]},
+  {"date": "2025-11-24", "change": "Opus-specific caps removed; overall limits raised so Opus tokens roughly match prior Sonnet tokens", "effect": "more", "tag": "R", "src": [8]},
+  {"date": "2026-05-06", "change": "Claude Code 5h limits doubled; peak-hour reduction removed", "effect": "more", "tag": "R", "src": [2]},
+  {"date": "2026-09-14", "change": "Claude Code weekly +25% vs pre-promotion", "effect": "more", "tag": "R", "src": [3]},
+  {"date": "2026-10-30", "change": "Renamed Max; price unchanged", "effect": "same", "tag": "P", "src": [51], "verified": false},
+  {"date": "2026-11-29", "change": "Plan includes $100/month Claude API credits (start date unknown)", "effect": "more", "tag": "R", "src": [1]}],
+ "api_equiv": [
+  {"usd_mo": 1582, "usd_mo_lo": 1055, "usd_mo_hi": 2110, "as_of": "2025-08-28", "basis": "140-280 Sonnet 4 agent-hours/week", "tag": "E", "src": [7, 35], "note": "140..280 x 4.33 x $1.74; Opus-only alternative 15..35 h x 4.33 x $8.70 = $565-1,318"},
+  {"usd_mo": 1591, "usd_mo_lo": 1061, "usd_mo_hi": 2122, "as_of": "2026-11-29", "basis": "5 x Pro 2026 estimate", "tag": "E", "src": [5, 3, 7, 35], "note": "5 x ($212-424)"},
+  {"usd_mo": 100, "as_of": "2026-11-29", "basis": "included monthly Claude API credits; Console only, not usable in Claude apps or Claude Code", "tag": "R", "src": [1, 44], "note": ""}],
+ "note": "Monthly billing only. 2025 hour ranges implied ~3.5x Pro per week under a 5x label; the current help text says 5x every week. Priority access at high-traffic times."},
+
+{"lab": "Anthropic", "plan": "Max 20x (renamed Ultra)", "usd_mo": 200, "usd_mo_annual": null, "price_tag": "P", "price_src": [7], "launched": "2025-04-09", "retired": "2026-10-30", "models": ["Opus", "Sonnet", "Haiku"], "coding_agent": "Claude Code",
+ "multiple_of": {"plan": "Pro", "x": 20, "basis": "headline (per session); ~6x per week implied by 2025 hour ranges (E)", "x_per_usd_vs_base": 2.0, "tag": "P", "src": [7]},
+ "limits": [
+  {"scope": "coding-agent", "window": "week", "value": "240-480", "unit": "hours", "model": "Sonnet 4", "as_of": "2025-08-28", "tag": "P", "src": [7]},
+  {"scope": "coding-agent", "window": "week", "value": "24-40", "unit": "hours", "model": "Opus 4", "as_of": "2025-08-28", "tag": "P", "src": [7]}],
+ "history": [
+  {"date": "2025-04-09", "change": "Launched at $200 (20x Pro)", "effect": "new", "tag": "P", "src": [53], "verified": false},
+  {"date": "2025-08-28", "change": "Weekly limits 240-480 h Sonnet 4 + 24-40 h Opus 4 (~6x Pro weekly, E)", "effect": "less (heavy users)", "tag": "P", "src": [7]},
+  {"date": "2025-11-24", "change": "Opus-specific caps removed; overall limits raised", "effect": "more", "tag": "R", "src": [8]},
+  {"date": "2026-05-06", "change": "Claude Code 5h limits doubled", "effect": "more", "tag": "R", "src": [2]},
+  {"date": "2026-10-30", "change": "Renamed Ultra at the same price; subscribers moved automatically", "effect": "see Ultra", "tag": "R", "src": [4, 51]}],
+ "api_equiv": [
+  {"usd_mo": 2712, "usd_mo_lo": 1808, "usd_mo_hi": 3616, "as_of": "2025-08-28", "basis": "240-480 Sonnet 4 agent-hours/week", "tag": "E", "src": [7, 35], "note": "240..480 x 4.33 x $1.74; Opus-only 24..40 h x 4.33 x $8.70 = $904-1,507"}],
+ "note": "x_per_usd 2.0 is per session; on the weekly basis it is ~0.6 (6x usage for 10x price)."},
+
+{"lab": "Anthropic", "plan": "Ultra", "usd_mo": 200, "usd_mo_annual": null, "price_tag": "R", "price_src": [1, 4], "launched": "2026-10-30", "retired": null, "models": ["Opus", "Sonnet", "Haiku", "Fable (separate weekly limit; 50% of weekly)"], "coding_agent": "Claude Code",
+ "multiple_of": {"plan": "Pro", "x": 10, "basis": "per week; no 5-hour limit for verified accounts", "x_per_usd_vs_base": 1.0, "tag": "R", "src": [4, 1]},
+ "limits": [
+  {"scope": "chat+coding-agent", "window": "week", "value": "10x Pro", "unit": "messages", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [4]},
+  {"scope": "chat+coding-agent", "window": "5h", "value": "none for verified accounts; temporary limit until verified", "unit": "messages", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [4, 1]},
+  {"scope": "chat+coding-agent", "window": "week", "value": "separate Fable weekly limit (50% of weekly)", "unit": "messages", "model": "Fable", "as_of": "2026-11-29", "tag": "R", "src": [1, 4]}],
+ "history": [
+  {"date": "2026-10-30", "change": "Replaced Max 20x at $200: 10x Pro per week; 5h cap dropped for verified accounts", "effect": "more (vs ~6x weekly implied in 2025, and no 5h cap)", "tag": "R", "src": [4, 51]},
+  {"date": "2026-11-29", "change": "Plan includes $200/month Claude API credits", "effect": "more", "tag": "R", "src": [1]}],
+ "api_equiv": [
+  {"usd_mo": 3182, "usd_mo_lo": 2122, "usd_mo_hi": 4243, "as_of": "2026-11-29", "basis": "10 x Pro 2026 estimate", "tag": "E", "src": [4, 3, 7, 35], "note": "10 x ($212-424)"},
+  {"usd_mo": 200, "as_of": "2026-11-29", "basis": "included monthly Claude API credits; Console only", "tag": "R", "src": [1, 44], "note": ""}],
+ "note": "Monthly only on web. Launch date from secondary reports (src 51)."},
+
+{"lab": "Anthropic", "plan": "Team Standard seat", "usd_mo": 25, "usd_mo_annual": 20, "price_tag": "R", "price_src": [1, 6, 38], "launched": null, "retired": null, "models": ["Opus", "Sonnet", "Haiku"], "coding_agent": "Claude Code",
+ "multiple_of": {"plan": "Pro", "x": 1.25, "basis": "per-session allowance; weekly multiple not stated", "x_per_usd_vs_base": 1.0, "tag": "R", "src": [6]},
+ "limits": [
+  {"scope": "chat+coding-agent", "window": "5h", "value": "1.25x Pro", "unit": "messages", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [6]},
+  {"scope": "chat+coding-agent", "window": "week", "value": "weekly limit across all models (no figure)", "unit": "messages", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [6]}],
+ "history": [
+  {"date": "2026-01-28", "change": "Price set to $20 annual / $25 monthly; Claude Code included in every seat", "effect": "more per $", "tag": "R", "src": [38]},
+  {"date": "2026-05-06", "change": "Claude Code 5h limits doubled", "effect": "more", "tag": "R", "src": [2]},
+  {"date": "2026-09-14", "change": "Claude Code weekly +25% vs pre-promotion", "effect": "more", "tag": "R", "src": [3]}],
+ "api_equiv": [
+  {"usd_mo": 398, "usd_mo_lo": 265, "usd_mo_hi": 530, "as_of": "2026-11-29", "basis": "1.25 x Pro 2026 estimate; assumes weekly scales like session", "tag": "E", "src": [6, 3, 7, 35], "note": "1.25 x ($212-424)"}],
+ "note": "2-150 seats; org receives up to $500/month pooled API credits (src 1); limits are per member and cannot be shared. Earlier price ($25 annual / $30 monthly) seen only in a search snippet (src 54)."},
+
+{"lab": "Anthropic", "plan": "Team Premium seat", "usd_mo": 125, "usd_mo_annual": 100, "price_tag": "R", "price_src": [1, 6, 38], "launched": null, "retired": null, "models": ["Opus", "Sonnet", "Haiku", "Fable (50% of weekly)"], "coding_agent": "Claude Code",
+ "multiple_of": {"plan": "Pro", "x": 6.25, "basis": "per-session allowance; = 5x a Standard seat", "x_per_usd_vs_base": 1.0, "tag": "R", "src": [6, 38]},
+ "limits": [
+  {"scope": "chat+coding-agent", "window": "5h", "value": "6.25x Pro", "unit": "messages", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [6]},
+  {"scope": "chat+coding-agent", "window": "week", "value": "weekly limit across all models (no figure)", "unit": "messages", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [6]}],
+ "history": [
+  {"date": "2025-11-24", "change": "Opus-specific caps removed; overall limits raised for Team Premium", "effect": "more", "tag": "R", "src": [8]},
+  {"date": "2026-01-28", "change": "Price lowered and annual discount added: $100 annual / $125 monthly", "effect": "more per $", "tag": "R", "src": [38]},
+  {"date": "2026-05-06", "change": "Claude Code 5h limits doubled", "effect": "more", "tag": "R", "src": [2]},
+  {"date": "2026-09-14", "change": "Claude Code weekly +25% vs pre-promotion", "effect": "more", "tag": "R", "src": [3]}],
+ "api_equiv": [
+  {"usd_mo": 1989, "usd_mo_lo": 1326, "usd_mo_hi": 2652, "as_of": "2026-11-29", "basis": "6.25 x Pro 2026 estimate", "tag": "E", "src": [6, 3, 7, 35], "note": "6.25 x ($212-424)"}],
+ "note": "Earlier premium price ($150) seen only in a search snippet (src 54)."},
+
+{"lab": "Anthropic", "plan": "Enterprise", "usd_mo": null, "usd_mo_annual": 20, "price_tag": "R", "price_src": [1], "launched": null, "retired": null, "models": ["Opus", "Sonnet", "Haiku", "Fable"], "coding_agent": "Claude Code",
+ "multiple_of": null,
+ "limits": [{"scope": "chat+coding-agent", "window": "month", "value": "usage billed at API rates", "unit": "tokens", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [1]}],
+ "history": [],
+ "api_equiv": [{"usd_mo": null, "as_of": "2026-11-29", "basis": "pay per token at API list (1:1); seat fee buys access, not compute", "tag": "R", "src": [1], "note": ""}],
+ "note": "$20/seat/month billed annually, 20-seat minimum, plus usage. Legacy seat-based Enterprise still exists (src 3)."},
+
+{"lab": "OpenAI", "plan": "ChatGPT Free", "usd_mo": 0, "usd_mo_annual": 0, "price_tag": "R", "price_src": [15], "launched": null, "retired": null, "models": ["GPT-6 Luna", "GPT-5 Thinking Mini"], "coding_agent": "Codex (limited)",
+ "multiple_of": null,
+ "limits": [
+  {"scope": "chat", "window": "day", "value": "unlimited everyday text chats (abuse guardrails)", "unit": "messages", "model": "Instant", "as_of": "2026-11-29", "tag": "R", "src": [14, 15]},
+  {"scope": "coding-agent", "window": "5h", "value": "limited (no figure)", "unit": "messages", "model": "Codex", "as_of": "2026-11-29", "tag": "R", "src": [15]},
+  {"scope": "deep-research", "window": "month", "value": "limited (no figure)", "unit": "messages", "model": "deep research", "as_of": "2026-11-29", "tag": "R", "src": [15]}],
+ "history": [
+  {"date": "2026-02-09", "change": "Ads test (US, logged-in adults); opting out of ads means fewer daily free messages", "effect": "less (if opting out)", "tag": "R", "src": [13]},
+  {"date": "2026-08-11", "change": "Ads live in UK, Mexico, Brazil, Japan, South Korea (pilots CA/AU/NZ announced 2026-03-26)", "effect": "same", "tag": "R", "src": [13]}],
+ "api_equiv": [], "note": ""},
+
+{"lab": "OpenAI", "plan": "ChatGPT Go", "usd_mo": 8, "usd_mo_annual": null, "price_tag": "R", "price_src": [10, 41], "launched": "2025-08", "retired": null, "models": ["GPT-6 Luna", "GPT-5 Thinking Mini (Think = GPT-5.6 Luna)"], "coding_agent": "Codex (limited)",
+ "multiple_of": {"plan": "ChatGPT Free", "x": 10, "basis": "messages, uploads and image creation, as stated at the 2026-01-16 global launch", "x_per_usd_vs_base": null, "tag": "R", "src": [41]},
+ "limits": [
+  {"scope": "chat", "window": "day", "value": "unlimited everyday text chats", "unit": "messages", "model": "Instant", "as_of": "2026-11-29", "tag": "R", "src": [11, 14]},
+  {"scope": "coding-agent", "window": "5h", "value": "limited (no figure)", "unit": "messages", "model": "Codex", "as_of": "2026-11-29", "tag": "R", "src": [15]}],
+ "history": [
+  {"date": "2025-08", "change": "Launched in India (reported at INR 399/month)", "effect": "new", "tag": "R", "src": [41, 56], "note": "INR price from search only"},
+  {"date": "2026-01-16", "change": "Global rollout at $8; 10x Free", "effect": "new", "tag": "R", "src": [41]},
+  {"date": "2026-02-09", "change": "Ads tested in Go (US); Plus and above ad-free", "effect": "less", "tag": "R", "src": [13]}],
+ "api_equiv": [], "note": "No annual billing (src 11)."},
+
+{"lab": "OpenAI", "plan": "ChatGPT Plus", "usd_mo": 20, "usd_mo_annual": null, "price_tag": "R", "price_src": [10, 41, 12], "launched": null, "retired": null, "models": ["GPT-6.1 Sol", "GPT-6 Astra", "GPT-6 Sol", "GPT-6 Luna", "GPT-5.6 Sol", "GPT-5.6 Terra", "GPT-5.6 Luna"], "coding_agent": "Codex",
+ "multiple_of": {"plan": "ChatGPT Plus", "x": 1, "basis": "base for Pro multiples", "x_per_usd_vs_base": 1.0, "tag": "R", "src": [39, 12]},
+ "limits": [
+  {"scope": "coding-agent", "window": "5h", "value": "6-50", "unit": "messages", "model": "GPT-6.2 Astra (Codex local)", "as_of": "2026-11-29", "tag": "R", "src": [10]},
+  {"scope": "coding-agent", "window": "5h", "value": "17-180", "unit": "messages", "model": "GPT-6.2 Sol (Codex local)", "as_of": "2026-11-29", "tag": "R", "src": [10]},
+  {"scope": "coding-agent", "window": "5h", "value": "5-45", "unit": "messages", "model": "GPT-6 Astra (Codex local)", "as_of": "2026-11-29", "tag": "R", "src": [10]},
+  {"scope": "coding-agent", "window": "5h", "value": "15-160", "unit": "messages", "model": "GPT-6.1 Sol (Codex local)", "as_of": "2026-11-29", "tag": "R", "src": [10]},
+  {"scope": "coding-agent", "window": "5h", "value": "35-285", "unit": "messages", "model": "GPT-6.1 Terra (Codex local)", "as_of": "2026-11-29", "tag": "R", "src": [10]},
+  {"scope": "coding-agent", "window": "5h", "value": "15-150", "unit": "messages", "model": "GPT-6 Sol (Codex local)", "as_of": "2026-11-29", "tag": "R", "src": [10]},
+  {"scope": "coding-agent", "window": "5h", "value": "350-3,000", "unit": "messages", "model": "GPT-6 Luna (Codex local)", "as_of": "2026-11-29", "tag": "R", "src": [10]},
+  {"scope": "coding-agent", "window": "week", "value": "may apply (no figure)", "unit": "messages", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [10]},
+  {"scope": "chat", "window": "week", "value": "expanded (no figure)", "unit": "messages", "model": "Thinking Medium/High", "as_of": "2026-11-29", "tag": "R", "src": [14, 15]}],
+ "history": [
+  {"date": "2026-01-16", "change": "Plus listed at $20 alongside Go $8 and Pro $200", "effect": "same", "tag": "R", "src": [41]},
+  {"date": "2026-04-09", "change": "Plus kept at $20 and ad-free when the $100 Pro tier launched", "effect": "same", "tag": "P", "src": [12]}],
+ "api_equiv": [
+  {"usd_mo": 166, "usd_mo_lo": 162, "usd_mo_hi": 171, "as_of": "2026-11-29", "basis": "Codex at GPT-6.2 Sol list: 17 heavy (400k-token) or 180 light (40k-token) prompts per 5h = $3.67-3.89 per window x 44 windows/month", "tag": "E", "src": [10], "note": "17 x $0.216 = $3.67; 180 x $0.0216 = $3.89; ceiling 144 windows = $529-560 if the weekly cap does not bind"},
+  {"usd_mo": null, "as_of": "2026-11-29", "basis": "credit cross-check: 1 credit = $0.04; a typical GPT-5.6 Sol task uses 2-15 credits = $0.08-0.60", "tag": "E", "src": [10], "note": ""}],
+ "note": "No annual billing found (Go and Pro pages state none). Free/Go/Plus chat limits are not published as numbers."},
+
+{"lab": "OpenAI", "plan": "ChatGPT Pro 100", "usd_mo": 100, "usd_mo_annual": null, "price_tag": "R", "price_src": [9, 10], "launched": "2026-04-09", "retired": null, "models": ["GPT-6 Pro and GPT-5.6 Sol Pro (one weekly allowance)", "all Plus models"], "coding_agent": "Codex",
+ "multiple_of": {"plan": "ChatGPT Plus", "x": 10, "basis": "Codex/Work allowance: 5x at launch (P, src 12), doubled in 2026-11 (R, src 9) = 10x (E)", "x_per_usd_vs_base": 2.0, "tag": "E", "src": [12, 9]},
+ "limits": [
+  {"scope": "coding-agent", "window": "5h", "value": "no five-hour limit", "unit": "messages", "model": "Codex", "as_of": "2026-11-29", "tag": "R", "src": [10]},
+  {"scope": "chat", "window": "week", "value": "shared weekly allowance (no figure)", "unit": "messages", "model": "GPT-6 Pro + GPT-5.6 Sol Pro", "as_of": "2026-11-29", "tag": "R", "src": [14]}],
+ "history": [
+  {"date": "2026-04-09", "change": "Launched: 5x Plus Codex usage; higher Codex limits through 2026-05-31", "effect": "new", "tag": "P", "src": [12]},
+  {"date": "2026-11", "change": "Work/Codex allowance doubled", "effect": "more", "tag": "R", "src": [9]}],
+ "api_equiv": [{"usd_mo": 1664, "usd_mo_lo": 1616, "usd_mo_hi": 1711, "as_of": "2026-11-29", "basis": "10 x Plus monthly scenario", "tag": "E", "src": [9, 10, 12], "note": "10 x ($162-171)"}],
+ "note": "Ultrafast not included. Monthly API credits listed on the pricing page; amount missing from page text."},
+
+{"lab": "OpenAI", "plan": "ChatGPT Pro 200 (Pro)", "usd_mo": 200, "usd_mo_annual": null, "price_tag": "R", "price_src": [9, 10, 50], "launched": "2024-12-05", "retired": null, "models": ["GPT-6 Pro (weekly limit)", "GPT-5.6 Sol Pro (daily allowance)", "all Plus models"], "coding_agent": "Codex",
+ "multiple_of": {"plan": "ChatGPT Plus", "x": 20, "basis": "Codex/Work allowance", "x_per_usd_vs_base": 2.0, "tag": "P", "src": [12, 9]},
+ "limits": [
+  {"scope": "coding-agent", "window": "5h", "value": "no five-hour limit", "unit": "messages", "model": "Codex", "as_of": "2026-11-29", "tag": "R", "src": [10]},
+  {"scope": "chat", "window": "week", "value": "weekly limit (no figure); falls back to GPT-5.6 Thinking Medium", "unit": "messages", "model": "GPT-6 Pro", "as_of": "2026-11-29", "tag": "R", "src": [14]}],
+ "history": [
+  {"date": "2024-12-05", "change": "Launched at $200 with unlimited o1", "effect": "new", "tag": "R", "src": [50]},
+  {"date": "2026-04-09", "change": "Stated as 20x Plus limits; dropped from the pricing page but still sold", "effect": "same", "tag": "P", "src": [12]},
+  {"date": "2026-09-29", "change": "Email announced a cut from 2026-10-30 (reported: Codex/Work 20x to 10x Plus; GPT-6 Pro 200 to 100 messages/week)", "effect": "less (announced)", "tag": "P", "src": [57, 9], "verified": false},
+  {"date": "2026-11", "change": "Cut cancelled; lower allowance doubled; all Pro 200 subscribers on the same higher allowance", "effect": "restored", "tag": "R", "src": [9]}],
+ "api_equiv": [{"usd_mo": 3327, "usd_mo_lo": 3232, "usd_mo_hi": 3422, "as_of": "2026-11-29", "basis": "20 x Plus monthly scenario", "tag": "E", "src": [9, 10, 12], "note": "20 x ($162-171)"}],
+ "note": "Ultrafast only for GPT-6.2 Sol in Codex, on existing limits."},
+
+{"lab": "OpenAI", "plan": "ChatGPT Pro 500", "usd_mo": 500, "usd_mo_annual": null, "price_tag": "R", "price_src": [9, 10, 39], "launched": "2026-09-29", "retired": null, "models": ["GPT-6 Astra Ultrafast", "GPT-6.1 Sol Ultrafast", "all Pro models"], "coding_agent": "Codex",
+ "multiple_of": {"plan": "ChatGPT Plus", "x": 50, "basis": "25x Plus at launch (R, src 39), Work/Codex allowance doubled in 2026-11 (R, src 9) = 50x (E)", "x_per_usd_vs_base": 2.0, "tag": "E", "src": [39, 9]},
+ "limits": [
+  {"scope": "coding-agent", "window": "5h", "value": "no five-hour limit", "unit": "messages", "model": "Codex", "as_of": "2026-11-29", "tag": "R", "src": [10]},
+  {"scope": "coding-agent", "window": "week", "value": "Ultrafast draws allowance at 8x; fast mode 2.5x", "unit": "credits", "model": "GPT-6 Astra / GPT-6.1 Sol", "as_of": "2026-11-29", "tag": "R", "src": [9, 10]}],
+ "history": [
+  {"date": "2026-09-29", "change": "Launched at 25x Plus with Ultrafast (up to 8x faster in Codex)", "effect": "new", "tag": "R", "src": [39]},
+  {"date": "2026-11", "change": "Work/Codex allowance doubled", "effect": "more", "tag": "R", "src": [9]}],
+ "api_equiv": [{"usd_mo": 8318, "usd_mo_lo": 8080, "usd_mo_hi": 8555, "as_of": "2026-11-29", "basis": "50 x Plus monthly scenario at standard speed", "tag": "E", "src": [9, 10, 39], "note": "50 x ($162-171); all-Ultrafast use buys 1/8 of the tokens"}],
+ "note": ""},
+
+{"lab": "OpenAI", "plan": "ChatGPT Business (formerly Team)", "usd_mo": 25, "usd_mo_annual": 20, "price_tag": "R", "price_src": [10], "launched": null, "retired": null, "models": ["Plus-level models; Business Premium adds Pro models"], "coding_agent": "Codex",
+ "multiple_of": {"plan": "ChatGPT Plus", "x": 1, "basis": "Standard Business Codex limits = Plus", "x_per_usd_vs_base": 0.8, "tag": "R", "src": [10]},
+ "limits": [{"scope": "coding-agent", "window": "5h", "value": "same as Plus (Standard Business column)", "unit": "messages", "model": "Codex", "as_of": "2026-11-29", "tag": "R", "src": [10]}],
+ "history": [{"date": "2026-11-30", "change": "Sign-ups by Nov 30 get 2x included usage and fast mode through 2026-12-31", "effect": "more (temporary)", "tag": "R", "src": [15]}],
+ "api_equiv": [{"usd_mo": 166, "usd_mo_lo": 162, "usd_mo_hi": 171, "as_of": "2026-11-29", "basis": "same as Plus scenario", "tag": "E", "src": [10], "note": ""}],
+ "note": "2+ users; annual plans receive API credits annually (amount not shown); extra credits purchasable."},
+
+{"lab": "OpenAI", "plan": "ChatGPT Enterprise / Edu", "usd_mo": null, "usd_mo_annual": null, "price_tag": "R", "price_src": [10, 15], "launched": null, "retired": null, "models": [], "coding_agent": "Codex",
+ "multiple_of": null,
+ "limits": [{"scope": "chat+coding-agent", "window": "month", "value": "flexible pricing: no fixed rate limits; otherwise per-seat limits as Plus for most features", "unit": "credits", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [10]}],
+ "history": [], "api_equiv": [], "note": "Sales-led; nonprofits up to 75% off Business/Enterprise (src 15)."},
+
+{"lab": "Google", "plan": "Gemini (no AI plan)", "usd_mo": 0, "usd_mo_annual": 0, "price_tag": "R", "price_src": [17], "launched": null, "retired": null, "models": ["Gemini 4 Hydrogen"], "coding_agent": "Jules base / Antigravity individual / Gemini CLI",
+ "multiple_of": {"plan": "standard (free)", "x": 1, "basis": "Gemini app limits", "x_per_usd_vs_base": null, "tag": "R", "src": [16]},
+ "limits": [
+  {"scope": "chat", "window": "5h", "value": "standard compute-based limit; refreshes every 5h until the weekly cap", "unit": "credits", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [16]},
+  {"scope": "chat", "window": "day", "value": "5", "unit": "prompts", "model": "Gemini 2.5 Pro", "as_of": "2025-09-06", "tag": "P", "src": [40]},
+  {"scope": "deep-research", "window": "month", "value": "5", "unit": "messages", "model": "Deep Research", "as_of": "2025-09-06", "tag": "P", "src": [40]},
+  {"scope": "images", "window": "day", "value": "100", "unit": "messages", "model": "image generation", "as_of": "2025-09-06", "tag": "P", "src": [40]},
+  {"scope": "coding-agent", "window": "day", "value": "15 tasks, 3 concurrent", "unit": "prompts", "model": "Jules (base tier)", "as_of": "2026-11-29", "tag": "R", "src": [31]},
+  {"scope": "coding-agent", "window": "day", "value": "1,000", "unit": "requests", "model": "Gemini CLI (Code Assist individual)", "as_of": "2026-06-18", "tag": "R", "src": [47]},
+  {"scope": "coding-agent", "window": "day", "value": "250 (Flash only)", "unit": "requests", "model": "Gemini CLI with free API key", "as_of": "2026-06-18", "tag": "R", "src": [47]},
+  {"scope": "coding-agent", "window": "week", "value": "baseline quota", "unit": "credits", "model": "Antigravity individual", "as_of": "2026-11-29", "tag": "R", "src": [32]}],
+ "history": [
+  {"date": "2026-05-19", "change": "Daily prompt caps replaced by compute-based limits (5h refresh, weekly cap)", "effect": "unclear", "tag": "R", "src": [19, 58]},
+  {"date": "2026-06-18", "change": "Gemini CLI replaced by Antigravity CLI for unpaid-tier and Google One users", "effect": "same", "tag": "R", "src": [47]}],
+ "api_equiv": [], "note": "32k context. Free API: per-model limits shown only inside AI Studio; Gemini Omni Flash and Genie 4 have no free tier (src 34)."},
+
+{"lab": "Google", "plan": "Google AI Plus", "usd_mo": 4.99, "usd_mo_annual": null, "price_tag": "P", "price_src": [49], "launched": "2026-01-27", "retired": null, "models": ["Gemini 4 Hydrogen"], "coding_agent": null,
+ "multiple_of": {"plan": "standard (free)", "x": 2, "basis": "Gemini app limits", "x_per_usd_vs_base": 2.0, "tag": "R", "src": [16]},
+ "limits": [
+  {"scope": "chat", "window": "week", "value": "2x standard (compute-based)", "unit": "credits", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [16]},
+  {"scope": "images", "window": "month", "value": "200", "unit": "credits", "model": "Google Flow", "as_of": "2026-11-29", "tag": "R", "src": [17]},
+  {"scope": "coding-agent", "window": "day", "value": "not supported", "unit": "requests", "model": "Gemini CLI", "as_of": "2026-06-18", "tag": "R", "src": [47]}],
+ "history": [
+  {"date": "2026-01-27", "change": "US launch at $7.99 (50% off first 2 months), 200 GB", "effect": "new", "tag": "R", "src": [48]},
+  {"date": "2026-06-08", "change": "Price cut to $4.99 from next renewal; storage 200 GB to 400 GB", "effect": "more per $", "tag": "P", "src": [49]}],
+ "api_equiv": [], "note": "128k context. x_per_usd vs AI Pro."},
+
+{"lab": "Google", "plan": "Google AI Pro", "usd_mo": 19.99, "usd_mo_annual": null, "price_tag": "P", "price_src": [40, 18], "launched": "2025-05-20", "retired": null, "models": ["Gemini 4 Neon", "Gemini 4 Hydrogen"], "coding_agent": "Jules / Antigravity / Gemini CLI",
+ "multiple_of": {"plan": "standard (free)", "x": 4, "basis": "Gemini app limits", "x_per_usd_vs_base": 1.0, "tag": "R", "src": [16]},
+ "limits": [
+  {"scope": "chat", "window": "week", "value": "4x standard (compute-based)", "unit": "credits", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [16]},
+  {"scope": "chat", "window": "day", "value": "100", "unit": "prompts", "model": "Gemini 2.5 Pro", "as_of": "2025-09-06", "tag": "P", "src": [40]},
+  {"scope": "deep-research", "window": "day", "value": "20", "unit": "messages", "model": "Deep Research", "as_of": "2025-09-06", "tag": "P", "src": [40]},
+  {"scope": "images", "window": "day", "value": "1,000 images; 3 Veo 3 Fast videos", "unit": "messages", "model": "image/video", "as_of": "2025-09-06", "tag": "P", "src": [40]},
+  {"scope": "images", "window": "month", "value": "1,000", "unit": "credits", "model": "Google Flow", "as_of": "2026-11-29", "tag": "R", "src": [17]},
+  {"scope": "coding-agent", "window": "day", "value": "100 tasks, 15 concurrent", "unit": "prompts", "model": "Jules", "as_of": "2026-11-29", "tag": "R", "src": [31]},
+  {"scope": "coding-agent", "window": "day", "value": "1,500", "unit": "requests", "model": "Gemini CLI", "as_of": "2026-06-18", "tag": "R", "src": [47]},
+  {"scope": "coding-agent", "window": "5h", "value": "higher quota, refreshed every 5h, plus weekly cap", "unit": "credits", "model": "Antigravity (incl. Claude Sonnet 5.5 / Opus 5.5)", "as_of": "2026-11-29", "tag": "R", "src": [32]}],
+ "history": [
+  {"date": "2025-05-20", "change": "AI Premium renamed Google AI Pro", "effect": "same", "tag": "R", "src": [20]},
+  {"date": "2025-09-06", "change": "Daily caps published: 100 Gemini 2.5 Pro prompts, 20 Deep Research reports", "effect": "same", "tag": "P", "src": [40]},
+  {"date": "2026-04", "change": "Storage raised to 5 TB with no price increase", "effect": "more per $", "tag": "P", "src": [49]},
+  {"date": "2026-05-19", "change": "Compute-based limits replace daily prompt caps", "effect": "unclear", "tag": "R", "src": [19]}],
+ "api_equiv": [{"usd_mo": null, "as_of": "2025-09-06", "basis": "100 Gemini 2.5 Pro prompts/day x 30 x A_think = 6M input + 15M output tokens/month", "tag": "E", "src": [40], "note": "multiply by the Gemini 2.5 Pro list price from the price lane"}],
+ "note": "1M context. US price $19.99 in 2025 press; '$20' in 2026 press. AI credits for overage are charged at API prices (src 16)."},
+
+{"lab": "Google", "plan": "Google AI Ultra (5x, $100)", "usd_mo": 100, "usd_mo_annual": null, "price_tag": "R", "price_src": [19], "launched": "2026-05-19", "retired": null, "models": ["Gemini 4 Carbon (highest access)", "Gemini 4 Neon", "Gemini 4 Hydrogen"], "coding_agent": "Jules / Antigravity",
+ "multiple_of": {"plan": "Google AI Pro", "x": 5, "basis": "Gemini app and Antigravity limits (= 20x standard, E)", "x_per_usd_vs_base": 1.0, "tag": "R", "src": [19, 16]},
+ "limits": [
+  {"scope": "chat", "window": "week", "value": "5x AI Pro (compute-based)", "unit": "credits", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [16, 19]},
+  {"scope": "images", "window": "month", "value": "10,000", "unit": "credits", "model": "Google Flow", "as_of": "2026-11-29", "tag": "R", "src": [17]}],
+ "history": [{"date": "2026-05-19", "change": "New tier at $100 with 20 TB and priority Antigravity access", "effect": "new", "tag": "R", "src": [19]}],
+ "api_equiv": [], "note": "Listed elsewhere at $99.99 (search only)."},
+
+{"lab": "Google", "plan": "Google AI Ultra (20x, $200)", "usd_mo": 200, "usd_mo_annual": null, "price_tag": "R", "price_src": [19], "launched": "2025-05-20", "retired": null, "models": ["Gemini 4 Carbon (highest access)", "Gemini 4 Neon", "Gemini 4 Hydrogen", "Project Genie"], "coding_agent": "Jules / Antigravity / Gemini CLI",
+ "multiple_of": {"plan": "Google AI Pro", "x": 20, "basis": "Gemini app and Antigravity limits (= 80x standard, E)", "x_per_usd_vs_base": 2.0, "tag": "R", "src": [19, 16]},
+ "limits": [
+  {"scope": "chat", "window": "week", "value": "20x AI Pro (compute-based)", "unit": "credits", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [16, 19]},
+  {"scope": "chat", "window": "day", "value": "500 (Deep Think 10)", "unit": "prompts", "model": "Gemini 2.5 Pro", "as_of": "2025-09-06", "tag": "P", "src": [40]},
+  {"scope": "deep-research", "window": "day", "value": "200", "unit": "messages", "model": "Deep Research", "as_of": "2025-09-06", "tag": "P", "src": [40]},
+  {"scope": "images", "window": "day", "value": "1,000 images; 5 Veo 3 videos", "unit": "messages", "model": "image/video", "as_of": "2025-09-06", "tag": "P", "src": [40]},
+  {"scope": "images", "window": "month", "value": "25,000", "unit": "credits", "model": "Google Flow", "as_of": "2026-11-29", "tag": "R", "src": [17]},
+  {"scope": "coding-agent", "window": "day", "value": "300 tasks, 60 concurrent", "unit": "prompts", "model": "Jules", "as_of": "2026-11-29", "tag": "R", "src": [31]},
+  {"scope": "coding-agent", "window": "day", "value": "2,000", "unit": "requests", "model": "Gemini CLI", "as_of": "2026-06-18", "tag": "R", "src": [47]}],
+ "history": [
+  {"date": "2025-05-20", "change": "Launched at $249.99 (50% off first 3 months), 30 TB", "effect": "new", "tag": "R", "src": [20]},
+  {"date": "2026-05-19", "change": "Price cut to $200 with the same capabilities; positioned as 20x Pro", "effect": "more per $ (+25%)", "tag": "R", "src": [19]}],
+ "api_equiv": [{"usd_mo": null, "as_of": "2025-09-06", "basis": "500 Gemini 2.5 Pro prompts/day x 30 x A_think = 30M input + 75M output tokens/month", "tag": "E", "src": [40], "note": "multiply by the Gemini 2.5 Pro list price from the price lane"}],
+ "note": ""},
+
+{"lab": "Google", "plan": "Antigravity Business (Google Cloud)", "usd_mo": 30, "usd_mo_annual": null, "price_tag": "R", "price_src": [32], "launched": null, "retired": null, "models": ["Gemini 4 Neon/Carbon/Argon/Hydrogen", "Gemini 3.x Flash", "Claude Sonnet 5.5 and Opus 5.5 (opt-in, billed by tokens)"], "coding_agent": "Antigravity",
+ "multiple_of": null,
+ "limits": [{"scope": "coding-agent", "window": "month", "value": "pooled seat credits $10 (Standard) / $15 (Plus); then consumption at API prices", "unit": "usd", "model": "Gemini", "as_of": "2026-11-29", "tag": "R", "src": [32]}],
+ "history": [], "api_equiv": [{"usd_mo": 10, "as_of": "2026-11-29", "basis": "Standard seat pooled credits (Plus seat $15)", "tag": "R", "src": [32], "note": ""}],
+ "note": "'From $30' per seat; pay-as-you-go option with $0 seat fee. Gemini Enterprise from $30/seat, Gemini in Workspace from $14/seat (src 17)."},
+
+{"lab": "SpaceXAI (xAI)", "plan": "X Subscription Free", "usd_mo": 0, "usd_mo_annual": null, "price_tag": "R", "price_src": [21], "launched": "2026-10-12", "retired": null, "models": ["Grok"], "coding_agent": "Cursor (starter allowance)",
+ "multiple_of": null,
+ "limits": [{"scope": "chat", "window": "day", "value": "limited daily Grok access", "unit": "messages", "model": "Grok", "as_of": "2026-11-29", "tag": "R", "src": [21]}],
+ "history": [], "api_equiv": [], "note": ""},
+
+{"lab": "SpaceXAI (xAI)", "plan": "X Subscription Plus", "usd_mo": 8, "usd_mo_annual": null, "price_tag": "R", "price_src": [21], "launched": "2026-10-12", "retired": null, "models": ["Grok (chat, voice, image, video)", "Grok Bot"], "coding_agent": "Cursor",
+ "multiple_of": {"plan": "X Subscription Plus", "x": 1, "basis": "one shared usage pool across Grok apps, Grok on X and Cursor", "x_per_usd_vs_base": 1.0, "tag": "R", "src": [21]},
+ "limits": [{"scope": "chat+coding-agent", "window": "month", "value": "base pool (no figure)", "unit": "credits", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [21]}],
+ "history": [], "api_equiv": [{"usd_mo": null, "as_of": "2026-11-29", "basis": "usage above the pool billed at API list via top-ups", "tag": "R", "src": [21], "note": "no absolute figure published"}],
+ "note": "Includes X checkmark, creator tools, fewer ads."},
+
+{"lab": "SpaceXAI (xAI)", "plan": "X Subscription Premium", "usd_mo": 30, "usd_mo_annual": null, "price_tag": "R", "price_src": [21], "launched": "2026-10-12", "retired": null, "models": ["Grok", "Grok Bot", "third-party models in Cursor"], "coding_agent": "Cursor",
+ "multiple_of": {"plan": "X Subscription Plus", "x": 4, "basis": "shared usage pool", "x_per_usd_vs_base": 1.07, "tag": "R", "src": [21]},
+ "limits": [{"scope": "chat+coding-agent", "window": "month", "value": "4x Plus", "unit": "credits", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [21]}],
+ "history": [{"date": "2026-10-12", "change": "Bundles SuperGrok, Cursor Pro and X Premium+ benefits, previously $90/month combined", "effect": "more per $", "tag": "R", "src": [21]}],
+ "api_equiv": [], "note": "At least 2x the coding usage of the comparable Cursor plan."},
+
+{"lab": "SpaceXAI (xAI)", "plan": "X Subscription Super", "usd_mo": 100, "usd_mo_annual": null, "price_tag": "R", "price_src": [21], "launched": "2026-10-12", "retired": null, "models": ["Grok", "Grok Bot", "third-party models in Cursor"], "coding_agent": "Cursor",
+ "multiple_of": {"plan": "X Subscription Plus", "x": 15, "basis": "shared usage pool", "x_per_usd_vs_base": 1.2, "tag": "R", "src": [21]},
+ "limits": [{"scope": "chat+coding-agent", "window": "month", "value": "15x Plus", "unit": "credits", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [21]}],
+ "history": [], "api_equiv": [], "note": ""},
+
+{"lab": "SpaceXAI (xAI)", "plan": "X Subscription Ultra", "usd_mo": 200, "usd_mo_annual": null, "price_tag": "R", "price_src": [21], "launched": "2026-10-12", "retired": null, "models": ["Grok", "Grok Bot", "third-party models in Cursor"], "coding_agent": "Cursor",
+ "multiple_of": {"plan": "X Subscription Plus", "x": 50, "basis": "shared usage pool", "x_per_usd_vs_base": 2.0, "tag": "R", "src": [21]},
+ "limits": [{"scope": "chat+coding-agent", "window": "month", "value": "50x Plus", "unit": "credits", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [21]}],
+ "history": [], "api_equiv": [], "note": "Teams get Premium/Super/Ultra at the same per-seat prices."},
+
+{"lab": "SpaceXAI (xAI)", "plan": "SuperGrok (legacy)", "usd_mo": null, "usd_mo_annual": null, "price_tag": null, "price_src": [], "launched": null, "retired": "2026-10-12 (new customers; existing keep plan)", "models": ["Grok"], "coding_agent": null,
+ "multiple_of": null, "limits": [], "history": [{"date": "2026-10-12", "change": "New customers start on The X Subscription; existing SuperGrok subscribers unchanged", "effect": "same", "tag": "R", "src": [21]}],
+ "api_equiv": [], "note": "Secondary sources say $30/month; not verified."},
+
+{"lab": "SpaceXAI (xAI)", "plan": "SuperGrok Heavy (legacy)", "usd_mo": 300, "usd_mo_annual": null, "price_tag": "P", "price_src": [42], "launched": "2025-07-09", "retired": "2026-10-12 (new customers)", "models": ["Grok 4 Heavy (early preview at launch)"], "coding_agent": null,
+ "multiple_of": null, "limits": [],
+ "history": [{"date": "2025-07-09", "change": "Launched with Grok 4 at $300/month; most expensive major-lab plan at the time", "effect": "new", "tag": "P", "src": [42]}],
+ "api_equiv": [], "note": "Limits not published in fetched sources."},
+
+{"lab": "SpaceXAI (xAI)", "plan": "SuperGrok Lite (legacy)", "usd_mo": null, "usd_mo_annual": null, "price_tag": null, "price_src": [], "launched": "2026-03-25", "retired": "2026-10-12 (new customers)", "models": [], "coding_agent": null,
+ "multiple_of": null, "limits": [], "history": [{"date": "2026-03-25", "change": "Reported launch at $10/month", "effect": "new", "tag": "P", "src": [55], "verified": false}],
+ "api_equiv": [], "note": "Price and date from search only."},
+
+{"lab": "SpaceXAI (xAI)", "plan": "X Premium+ (legacy bundle)", "usd_mo": 40, "usd_mo_annual": 29.17, "price_tag": "P", "price_src": [46], "launched": null, "retired": null, "models": ["Grok 3 (partial features at the time)"], "coding_agent": null,
+ "multiple_of": null, "limits": [],
+ "history": [
+  {"date": "2024-12", "change": "Raised from $16 to $22/month", "effect": "price up", "tag": "P", "src": [46]},
+  {"date": "2025-02-18", "change": "Raised to $40/month or $350/year after Grok 3 (checkout figures varied)", "effect": "price up", "tag": "P", "src": [46]}],
+ "api_equiv": [], "note": "Annual = $350/12."},
+
+{"lab": "Meta", "plan": "Meta AI (free)", "usd_mo": 0, "usd_mo_annual": 0, "price_tag": "R", "price_src": [22], "launched": null, "retired": null, "models": ["Meta AI; Muse models for media"], "coding_agent": null,
+ "multiple_of": null, "limits": [], "history": [], "api_equiv": [], "note": "Meta says Meta AI stays free for everyday use."},
+
+{"lab": "Meta", "plan": "Meta One Core", "usd_mo": 7.99, "usd_mo_annual": null, "price_tag": "R", "price_src": [22], "launched": "2026-09-15", "retired": null, "models": ["Meta AI", "Muse models"], "coding_agent": null,
+ "multiple_of": null,
+ "limits": [{"scope": "images", "window": "month", "value": "more image and video generation than free (no figure)", "unit": "messages", "model": "Meta AI", "as_of": "2026-09-15", "tag": "R", "src": [22]}],
+ "history": [{"date": "2026-06", "change": "Tested as Meta One Plus at $7.99 in Singapore, Guatemala, Bolivia", "effect": "new", "tag": "P", "src": [59], "verified": false}],
+ "api_equiv": [], "note": "Rolling out gradually; pricing varies by region."},
+
+{"lab": "Meta", "plan": "Meta One Premium", "usd_mo": 19.99, "usd_mo_annual": null, "price_tag": "R", "price_src": [22], "launched": "2026-09-15", "retired": null, "models": ["Meta AI", "Muse models"], "coding_agent": null,
+ "multiple_of": null,
+ "limits": [{"scope": "images", "window": "month", "value": "most room to create with Meta AI (no figure)", "unit": "messages", "model": "Meta AI", "as_of": "2026-09-15", "tag": "R", "src": [22]}],
+ "history": [], "api_equiv": [], "note": "Single-app plans $2.99-3.99 add no AI usage; business tiers $14.99-$499 sell Meta Business Agent capacity (src 22)."},
+
+{"lab": "Moonshot AI (Kimi)", "plan": "Kimi Plus (international)", "usd_mo": 19, "usd_mo_annual": 15, "price_tag": "R", "price_src": [26], "launched": null, "retired": null, "models": ["Kimi K3.1 Pro", "Kimi K3", "Kimi K2.7 Code", "Kimi K2.6", "Kimi K2.5"], "coding_agent": "Kimi Code",
+ "multiple_of": {"plan": "Kimi Plus", "x": 1, "basis": "agent credits", "x_per_usd_vs_base": 1.0, "tag": "R", "src": [26]},
+ "limits": [{"scope": "coding-agent", "window": "5h", "value": "rolling limit (no figure); no weekly limit", "unit": "credits", "model": "Kimi Code", "as_of": "2026-10-19", "tag": "R", "src": [26]}],
+ "history": [{"date": "2026-10-19", "change": "Lineup Plus/Pro/Max/Ultra shown (pricing screenshot date); legacy Moderato/Allegretto/Allegro/Vivace keep 5h + weekly Kimi Code limits", "effect": "more (no weekly cap)", "tag": "R", "src": [26]}],
+ "api_equiv": [], "note": "$180/year; one token-metered credit pool resets each billing cycle; 2 parallel agent tasks."},
+
+{"lab": "Moonshot AI (Kimi)", "plan": "Kimi Pro (international)", "usd_mo": 39, "usd_mo_annual": 31, "price_tag": "R", "price_src": [26], "launched": null, "retired": null, "models": ["Kimi K3.1 Pro", "Kimi K3"], "coding_agent": "Kimi Code",
+ "multiple_of": {"plan": "Kimi Plus", "x": 2, "basis": "agent credits", "x_per_usd_vs_base": 0.97, "tag": "R", "src": [26]},
+ "limits": [{"scope": "coding-agent", "window": "5h", "value": "rolling limit (no figure); no weekly limit", "unit": "credits", "model": "Kimi Code", "as_of": "2026-10-19", "tag": "R", "src": [26]}],
+ "history": [], "api_equiv": [], "note": "$372/year; Goal Mode included."},
+
+{"lab": "Moonshot AI (Kimi)", "plan": "Kimi Max (international)", "usd_mo": 99, "usd_mo_annual": 79, "price_tag": "R", "price_src": [26], "launched": null, "retired": null, "models": ["Kimi K3.1 Pro", "Kimi K3"], "coding_agent": "Kimi Code",
+ "multiple_of": {"plan": "Kimi Plus", "x": 5, "basis": "agent credits", "x_per_usd_vs_base": 0.96, "tag": "R", "src": [26]},
+ "limits": [{"scope": "coding-agent", "window": "5h", "value": "rolling limit (no figure); no weekly limit", "unit": "credits", "model": "Kimi Code", "as_of": "2026-10-19", "tag": "R", "src": [26]}],
+ "history": [], "api_equiv": [], "note": "$948/year; 4 parallel agent tasks."},
+
+{"lab": "Moonshot AI (Kimi)", "plan": "Kimi Ultra (international)", "usd_mo": 199, "usd_mo_annual": 159, "price_tag": "R", "price_src": [26], "launched": null, "retired": null, "models": ["Kimi K3.1 Pro", "Kimi K3"], "coding_agent": "Kimi Code",
+ "multiple_of": {"plan": "Kimi Plus", "x": 10, "basis": "agent credits", "x_per_usd_vs_base": 0.95, "tag": "R", "src": [26]},
+ "limits": [{"scope": "coding-agent", "window": "5h", "value": "rolling limit (no figure); no weekly limit", "unit": "credits", "model": "Kimi Code", "as_of": "2026-10-19", "tag": "R", "src": [26]}],
+ "history": [], "api_equiv": [], "note": "$1,908/year."},
+
+{"lab": "Moonshot AI (Kimi)", "plan": "Kimi Go (mainland China)", "usd_mo": 6.90, "usd_mo_annual": 5.49, "native": {"cny_mo": 49, "cny_yr": 468}, "price_tag": "R", "price_src": [45], "launched": null, "retired": null, "models": [], "coding_agent": null,
+ "multiple_of": null,
+ "limits": [{"scope": "coding-agent", "window": "5h", "value": "Kimi Code not included", "unit": "credits", "model": "Kimi Code", "as_of": "2026-10-19", "tag": "R", "src": [45]}],
+ "history": [], "api_equiv": [], "note": "USD = CNY / 7.10 (E)."},
+
+{"lab": "Moonshot AI (Kimi)", "plan": "Kimi Plus (mainland China)", "usd_mo": 13.94, "usd_mo_annual": 11.13, "native": {"cny_mo": 99, "cny_yr": 948}, "price_tag": "R", "price_src": [45], "launched": null, "retired": null, "models": [], "coding_agent": "Kimi Code",
+ "multiple_of": null,
+ "limits": [{"scope": "coding-agent", "window": "5h", "value": "rolling limit (no figure); weekly limit removed", "unit": "credits", "model": "Kimi Code", "as_of": "2026-10-19", "tag": "R", "src": [45]}],
+ "history": [], "api_equiv": [], "note": "USD = CNY / 7.10 (E). Legacy CN plans: Andante, Moderato, Allegretto, Allegro."},
+
+{"lab": "Moonshot AI (Kimi)", "plan": "Kimi Pro (mainland China)", "usd_mo": 28.03, "usd_mo_annual": 22.39, "native": {"cny_mo": 199, "cny_yr": 1908}, "price_tag": "R", "price_src": [45], "launched": null, "retired": null, "models": [], "coding_agent": "Kimi Code",
+ "multiple_of": null, "limits": [], "history": [], "api_equiv": [], "note": "USD = CNY / 7.10 (E)."},
+
+{"lab": "Moonshot AI (Kimi)", "plan": "Kimi Max (mainland China)", "usd_mo": 98.45, "usd_mo_annual": 78.73, "native": {"cny_mo": 699, "cny_yr": 6708}, "price_tag": "R", "price_src": [45], "launched": null, "retired": null, "models": [], "coding_agent": "Kimi Code",
+ "multiple_of": {"plan": "unstated CN base", "x": 14, "basis": "agent quota; E = half of Ultra's 28x", "x_per_usd_vs_base": null, "tag": "E", "src": [45]},
+ "limits": [], "history": [], "api_equiv": [], "note": "USD = CNY / 7.10 (E)."},
+
+{"lab": "Moonshot AI (Kimi)", "plan": "Kimi Ultra (mainland China)", "usd_mo": 197.04, "usd_mo_annual": 157.61, "native": {"cny_mo": 1399, "cny_yr": 13428}, "price_tag": "R", "price_src": [45], "launched": null, "retired": null, "models": [], "coding_agent": "Kimi Code",
+ "multiple_of": {"plan": "unstated CN base", "x": 28, "basis": "agent quota; page says 2x Max", "x_per_usd_vs_base": null, "tag": "R", "src": [45]},
+ "limits": [], "history": [], "api_equiv": [], "note": "USD = CNY / 7.10 (E)."},
+
+{"lab": "Z.ai (Zhipu)", "plan": "GLM Coding Plan Lite", "usd_mo": 18, "usd_mo_annual": 14.40, "price_tag": "R", "price_src": [27, 23], "launched": null, "retired": null, "models": ["GLM-5.4", "GLM-5.3", "GLM-5.3-Flash"], "coding_agent": "any IDE/agent via plan key",
+ "multiple_of": {"plan": "Lite", "x": 1, "basis": "credits per week", "x_per_usd_vs_base": 1.0, "tag": "R", "src": [23]},
+ "limits": [
+  {"scope": "coding-agent", "window": "5h", "value": "2,000", "unit": "credits", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [23]},
+  {"scope": "coding-agent", "window": "week", "value": "10,000", "unit": "credits", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [23]},
+  {"scope": "coding-agent", "window": "week", "value": "72-146M", "unit": "tokens", "model": "GLM-5.4 at 95% cache hit (official estimate)", "as_of": "2026-11-29", "tag": "R", "src": [23]}],
+ "history": [
+  {"date": "2026-04-21", "change": "Legacy plans without weekly limits phased out (auto-renew off 2026-04-30; 2 free months + 50% off window); notice says current prices follow a recent increase", "effect": "less (weekly cap added; price up)", "tag": "R", "src": [27]},
+  {"date": "2026-11-24", "change": "GLM-5.3-Flash at 50% credit rate to 2026-12-24; standing 50% off-peak rate (peak Mon-Fri 14:00-18:00 SGT)", "effect": "more", "tag": "R", "src": [23]}],
+ "api_equiv": [{"usd_mo": 188, "usd_mo_lo": 124, "usd_mo_hi": 252, "as_of": "2026-11-29", "basis": "official weekly token estimate x 4.33 x GLM-5.3 blended list price", "tag": "E", "src": [23, 43], "note": "72..146M x 4.33 x $0.40/1M; GLM-5.4 has no API list price (GLM-5.3 proxy); = 7-14x the plan price"}],
+ "note": "Quarterly $48.60. Prices as of the 2026-04-21 notice."},
+
+{"lab": "Z.ai (Zhipu)", "plan": "GLM Coding Plan Pro", "usd_mo": 72, "usd_mo_annual": 57.60, "price_tag": "R", "price_src": [27], "launched": null, "retired": null, "models": ["GLM-5.4", "GLM-5.3", "GLM-5.3-Flash"], "coding_agent": "any IDE/agent via plan key",
+ "multiple_of": {"plan": "Lite", "x": 6, "basis": "credits per week (60,000 vs 10,000)", "x_per_usd_vs_base": 1.5, "tag": "E", "src": [23]},
+ "limits": [
+  {"scope": "coding-agent", "window": "5h", "value": "12,000", "unit": "credits", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [23]},
+  {"scope": "coding-agent", "window": "week", "value": "60,000", "unit": "credits", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [23]},
+  {"scope": "coding-agent", "window": "week", "value": "440-870M", "unit": "tokens", "model": "GLM-5.4 at 95% cache hit (official estimate)", "as_of": "2026-11-29", "tag": "R", "src": [23]}],
+ "history": [],
+ "api_equiv": [{"usd_mo": 1131, "usd_mo_lo": 760, "usd_mo_hi": 1502, "as_of": "2026-11-29", "basis": "official weekly token estimate x 4.33 x GLM-5.3 blended list price", "tag": "E", "src": [23, 43], "note": "440..870M x 4.33 x $0.40/1M; = 11-21x the plan price"}],
+ "note": "Quarterly $194.40; annual $691.20."},
+
+{"lab": "Z.ai (Zhipu)", "plan": "GLM Coding Plan Max", "usd_mo": 160, "usd_mo_annual": 128, "price_tag": "R", "price_src": [27], "launched": null, "retired": null, "models": ["GLM-5.4", "GLM-5.3", "GLM-5.3-Flash"], "coding_agent": "any IDE/agent via plan key",
+ "multiple_of": {"plan": "Lite", "x": 14, "basis": "credits per week (140,000 vs 10,000)", "x_per_usd_vs_base": 1.58, "tag": "E", "src": [23]},
+ "limits": [
+  {"scope": "coding-agent", "window": "5h", "value": "28,000", "unit": "credits", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [23]},
+  {"scope": "coding-agent", "window": "week", "value": "140,000", "unit": "credits", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [23]},
+  {"scope": "coding-agent", "window": "week", "value": "1,014-2,028M", "unit": "tokens", "model": "GLM-5.4 at 95% cache hit (official estimate)", "as_of": "2026-11-29", "tag": "R", "src": [23]}],
+ "history": [],
+ "api_equiv": [{"usd_mo": 2626, "usd_mo_lo": 1750, "usd_mo_hi": 3501, "as_of": "2026-11-29", "basis": "official weekly token estimate x 4.33 x GLM-5.3 blended list price", "tag": "E", "src": [23, 43], "note": "1,014..2,028M x 4.33 x $0.40/1M; = 11-22x the plan price"}],
+ "note": "Quarterly $432; annual $1,536."},
+
+{"lab": "MiniMax", "plan": "M Plan Go", "usd_mo": 22, "usd_mo_annual": null, "price_tag": "R", "price_src": [25], "launched": null, "retired": null, "models": ["MiniMax-M3.1-Flash", "H3 Image", "speech"], "coding_agent": "coding/agent tools via plan key",
+ "multiple_of": {"plan": "M Plan Go", "x": 1, "basis": "quota", "x_per_usd_vs_base": 1.0, "tag": "R", "src": [24]},
+ "limits": [{"scope": "coding-agent", "window": "5h", "value": "5h and weekly limits (no figures); image/video count only against weekly", "unit": "credits", "model": "all", "as_of": "2026-11-29", "tag": "R", "src": [24]}],
+ "history": [{"date": "2026-10-14", "change": "Launch offer (50% off first month) ended", "effect": "price up (offer end)", "tag": "R", "src": [25]}],
+ "api_equiv": [], "note": "Annual billing not verified."},
+
+{"lab": "MiniMax", "plan": "M Plan Explore", "usd_mo": 55, "usd_mo_annual": null, "price_tag": "R", "price_src": [25], "launched": null, "retired": null, "models": ["MiniMax-M3.1-Flash", "H3 video", "H3 Image Highspeed", "speech"], "coding_agent": "coding/agent tools via plan key",
+ "multiple_of": {"plan": "M Plan Go", "x": 3, "basis": "quota", "x_per_usd_vs_base": 1.2, "tag": "R", "src": [24]},
+ "limits": [], "history": [], "api_equiv": [], "note": ""},
+
+{"lab": "MiniMax", "plan": "M Plan Build", "usd_mo": 132, "usd_mo_annual": null, "price_tag": "R", "price_src": [25], "launched": null, "retired": null, "models": ["MiniMax-M3.1-Flash", "H3 video", "H3 Image Highspeed", "speech"], "coding_agent": "coding/agent tools via plan key",
+ "multiple_of": {"plan": "M Plan Go", "x": 7.5, "basis": "quota", "x_per_usd_vs_base": 1.25, "tag": "R", "src": [24]},
+ "limits": [], "history": [], "api_equiv": [], "note": ""},
+
+{"lab": "Alibaba Cloud (Qwen)", "plan": "Model Studio Coding Plan Pro", "usd_mo": 50, "usd_mo_annual": null, "price_tag": "R", "price_src": [28], "launched": null, "retired": null, "models": ["qwen3.7-plus", "qwen3.6-plus", "qwen3.5-plus", "kimi-k2.5", "glm-5", "MiniMax-M2.5"], "coding_agent": "coding tools via plan key",
+ "multiple_of": null,
+ "limits": [
+  {"scope": "coding-agent", "window": "5h", "value": "6,000", "unit": "requests", "model": "all (model calls)", "as_of": "2026-11-29", "tag": "R", "src": [28]},
+  {"scope": "coding-agent", "window": "week", "value": "45,000", "unit": "requests", "model": "all (model calls)", "as_of": "2026-11-29", "tag": "R", "src": [28]},
+  {"scope": "coding-agent", "window": "month", "value": "90,000", "unit": "requests", "model": "all (model calls)", "as_of": "2026-11-29", "tag": "R", "src": [28]}],
+ "history": [],
+ "api_equiv": [{"usd_mo": 1296, "as_of": "2026-11-29", "basis": "90,000 model calls/month x $0.0144 per call at Z.ai's GLM-5 list (proxy)", "tag": "E", "src": [28, 43], "note": "monthly cap binds (45,000/wk x 4.33 > 90,000); ~26x the plan price; 90,000 calls = ~3,000-18,000 prompts at 5-30 calls each"}],
+ "note": "Daily stock limited, first come first served."},
+
+{"lab": "Alibaba Cloud (Qwen)", "plan": "Model Studio Coding Plan Lite", "usd_mo": null, "usd_mo_annual": null, "price_tag": null, "price_src": [], "launched": null, "retired": "2026-03-20", "models": ["same as Pro"], "coding_agent": "coding tools via plan key",
+ "multiple_of": null, "limits": [],
+ "history": [{"date": "2026-03-20", "change": "New purchases stopped; renewals and upgrades stopped 2026-04-13", "effect": "retired", "tag": "R", "src": [28]}],
+ "api_equiv": [], "note": "Price not on the page."},
+
+{"lab": "Alibaba (Qwen app)", "plan": "Qwen app Entry", "usd_mo": 2.68, "usd_mo_annual": 2.35, "native": {"cny_mo": 19, "cny_yr": 200}, "price_tag": "P", "price_src": [29], "launched": "2026-08", "retired": null, "models": [], "coding_agent": null,
+ "multiple_of": null, "limits": [{"scope": "chat", "window": "month", "value": "higher office-task quotas (no figure)", "unit": "credits", "model": "Qwen app", "as_of": "2026-08-11", "tag": "P", "src": [29]}],
+ "history": [], "api_equiv": [], "note": "Basic Qwen app stays free; video credit packs sold separately. USD = CNY / 7.10 (E)."},
+
+{"lab": "Alibaba (Qwen app)", "plan": "Qwen app Mid", "usd_mo": 6.90, "usd_mo_annual": 6.67, "native": {"cny_mo": 49, "cny_yr": 568}, "price_tag": "P", "price_src": [29], "launched": "2026-08", "retired": null, "models": [], "coding_agent": null,
+ "multiple_of": null, "limits": [], "history": [], "api_equiv": [], "note": "USD = CNY / 7.10 (E)."},
+
+{"lab": "Alibaba (Qwen app)", "plan": "Qwen app Flagship", "usd_mo": 18.03, "usd_mo_annual": 17.59, "native": {"cny_mo": 128, "cny_yr": 1499}, "price_tag": "P", "price_src": [29], "launched": "2026-08", "retired": null, "models": [], "coding_agent": null,
+ "multiple_of": null, "limits": [], "history": [], "api_equiv": [], "note": "USD = CNY / 7.10 (E)."},
+
+{"lab": "DeepSeek", "plan": "DeepSeek chat (web/app)", "usd_mo": null, "usd_mo_annual": null, "price_tag": null, "price_src": [30], "launched": null, "retired": null, "models": ["DeepSeek V4.1 Flash (V4.1-Flash-1017)", "DeepSeek V4"], "coding_agent": null,
+ "multiple_of": null, "limits": [], "history": [], "api_equiv": [], "note": "No paid consumer plan listed on deepseek.com; the page does not state that chat is free."}
+],
+"lab_events": [
+ {"date": "2025-08-28", "lab": "Anthropic", "what": "Weekly limits added to Pro and Max; Claude Code hour estimates published", "effect": "less", "tag": "P", "src": [7]},
+ {"date": "2025-11-24", "lab": "Anthropic", "what": "Opus-specific caps removed with Opus 4.5", "effect": "more", "tag": "R", "src": [8]},
+ {"date": "2026-02-09", "lab": "OpenAI", "what": "Ads tested in Free and Go (US)", "effect": "less (free opt-out costs messages)", "tag": "R", "src": [13]},
+ {"date": "2026-05-06", "lab": "Anthropic", "what": "All of SpaceX Colossus 1 (>300 MW, >220k NVIDIA GPUs) rented; Claude Code 5h limits doubled; peak-hour cut removed", "effect": "more", "tag": "R", "src": [2]},
+ {"date": "2026-05-19", "lab": "Google", "what": "Compute-based limits; new $100 Ultra (5x Pro); top Ultra $250 to $200 (20x Pro)", "effect": "more per $", "tag": "R", "src": [19]},
+ {"date": "2026-09-14", "lab": "Anthropic", "what": "Claude Code weekly limits permanently +25%", "effect": "more", "tag": "R", "src": [3]},
+ {"date": "2026-09-29", "lab": "OpenAI", "what": "Pro 500 (25x Plus) launched; Pro 200 cut announced, later cancelled", "effect": "mixed", "tag": "R", "src": [39, 9]},
+ {"date": "2026-10-12", "lab": "SpaceXAI (xAI)", "what": "X Subscription replaces SuperGrok for new customers: $8/$30/$100/$200 = 1x/4x/15x/50x", "effect": "more per $", "tag": "R", "src": [21]},
+ {"date": "2026-10-30", "lab": "Anthropic", "what": "Max 20x renamed Ultra: 10x Pro weekly, no 5h cap for verified accounts", "effect": "more", "tag": "P", "src": [4, 51]},
+ {"date": "2026-11", "lab": "OpenAI", "what": "Pro 100 and Pro 500 Codex/Work allowance doubled; Pro 200 cut cancelled", "effect": "more", "tag": "R", "src": [9]}
+],
+"sources": [
+ {"id": 1, "t": "Claude plans and pricing", "u": "https://claude.com/pricing", "d": "2026-11-29", "kind": "official", "q": "No 5-hour limit for verified accounts", "verified": true},
+ {"id": 2, "t": "Higher usage limits for Claude and a compute deal with SpaceX", "u": "https://www.anthropic.com/news/higher-limits-spacex", "d": "2026-05-06", "kind": "official", "q": "doubling Claude Code's five-hour rate limits", "verified": true},
+ {"id": 3, "t": "Claude Code May-August 2026 weekly limits promotion", "u": "https://support.claude.com/en/articles/15910845-claude-code-may-july-2026-weekly-limits-promotion", "d": "2026-11-29", "kind": "official", "q": "25% higher than they were before the promotion", "verified": true},
+ {"id": 4, "t": "What is the Ultra plan?", "u": "https://support.claude.com/en/articles/17728952", "d": "2026-11-29", "kind": "official", "q": "is now called the Ultra plan", "verified": true},
+ {"id": 5, "t": "What is the Max plan?", "u": "https://support.claude.com/en/articles/11049741", "d": "2026-11-29", "kind": "official", "q": "Get five times the Pro plan's usage every five hours and every week.", "verified": true},
+ {"id": 6, "t": "What is the Team plan?", "u": "https://support.claude.com/en/articles/9266767", "d": "2026-11-29", "kind": "official", "q": "can't be transferred or shared between team members", "verified": true},
+ {"id": 7, "t": "TechCrunch: Anthropic unveils new rate limits to curb Claude Code power users", "u": "https://techcrunch.com/2025/07/28/anthropic-unveils-new-rate-limits-to-curb-claude-code-power-users/", "d": "2025-07-28", "kind": "press", "q": "We're rolling out new weekly rate limits for Claude Pro and Max in late August.", "verified": true},
+ {"id": 8, "t": "Introducing Claude Opus 4.5", "u": "https://www.anthropic.com/news/claude-opus-4-5", "d": "2025-11-24", "kind": "official", "q": "we've removed Opus-specific caps", "verified": true},
+ {"id": 9, "t": "About ChatGPT Pro tiers", "u": "https://help.openai.com/en/articles/9793128", "d": "2026-11-29", "kind": "official", "q": "the highest included usage of the three plans", "verified": true},
+ {"id": 10, "t": "Codex pricing", "u": "https://learn.chatgpt.com/docs/pricing", "d": "2026-11-29", "kind": "official", "q": "Pro plans currently have no five-hour limit.", "verified": true},
+ {"id": 11, "t": "What is ChatGPT Go?", "u": "https://help.openai.com/en/articles/11989085", "d": "2026-11-29", "kind": "official", "q": "Currently, we do not support annual billing.", "verified": true},
+ {"id": 12, "t": "TechCrunch: ChatGPT gets a $100/month Pro plan for Codex", "u": "https://techcrunch.com/2026/04/09/chatgpt-pro-plan-100-month-codex/", "d": "2026-04-09", "kind": "press", "q": "designed to give developers more practical coding capacity for the money", "verified": true},
+ {"id": 13, "t": "Testing ads in ChatGPT", "u": "https://openai.com/index/testing-ads-in-chatgpt/", "d": "2026-02-09", "kind": "official", "q": "opt out of ads in the Free tier in exchange for fewer daily free messages", "verified": true},
+ {"id": 14, "t": "GPT-6 and other models in ChatGPT", "u": "https://help.openai.com/en/articles/11909943", "d": "2026-11-29", "kind": "official", "q": "unlimited everyday text chats", "verified": true},
+ {"id": 15, "t": "ChatGPT pricing", "u": "https://chatgpt.com/pricing", "d": "2026-11-29", "kind": "official", "q": "This plan may include ads.", "verified": true},
+ {"id": 16, "t": "Gemini Apps limits & feature availability", "u": "https://support.google.com/gemini/answer/16275805?hl=en", "d": "2026-11-29", "kind": "official", "q": "Your limit refreshes every 5 hours until you reach your weekly limit.", "verified": true},
+ {"id": 17, "t": "Google AI plans (page served in SGD to this fetcher)", "u": "https://gemini.google/subscriptions/", "d": "2026-11-29", "kind": "official", "q": "Get 4x higher usage access than Free.", "verified": true},
+ {"id": 18, "t": "Engadget: The Google AI Ultra plan now starts at $100 a month", "u": "https://engadget.com/2176060/the-google-ai-ultra-plan-now-starts-at-100-a-month", "d": "2026-05-19", "kind": "press", "q": null, "verified": true},
+ {"id": 19, "t": "Everything new in our Google AI subscriptions, fresh from I/O 2026", "u": "https://blog.google/products-and-platforms/products/google-one/google-ai-subscriptions/", "d": "2026-05-19", "kind": "official", "q": "compute-used", "verified": true},
+ {"id": 20, "t": "Google AI Ultra launch post (I/O 2025)", "u": "https://blog.google/products/google-one/google-ai-ultra/", "d": "2025-05-20", "kind": "official", "q": "highest usage limits", "verified": true},
+ {"id": 21, "t": "The X Subscription", "u": "https://x.ai/news/x-subscription", "d": "2026-10-12", "kind": "official", "q": "Each comparable new tier provides more usage-per-dollar than the plan it replaces.", "verified": true},
+ {"id": 22, "t": "Introducing Meta One", "u": "https://about.fb.com/news/2026/09/introducing-meta-one/", "d": "2026-09-15", "kind": "official", "q": "Meta AI will still be free for everyday use", "verified": true},
+ {"id": 23, "t": "GLM Coding Plan overview", "u": "https://docs.z.ai/devpack/overview", "d": "2026-11-29", "kind": "official", "q": "Starting at just 18 USD per month", "verified": true},
+ {"id": 24, "t": "MiniMax M Plan overview (coding-plan intro URL)", "u": "https://platform.minimax.io/docs/coding-plan/intro", "d": "2026-11-29", "kind": "official", "q": "Image and video models are subject only to the weekly usage limit", "verified": true},
+ {"id": 25, "t": "MiniMax M Plan monthly offer", "u": "https://platform.minimax.io/docs/m-plan/monthly-offer.md", "d": "2026-11-29", "kind": "official", "q": "ended on October 14, 2026.", "verified": true},
+ {"id": 26, "t": "Kimi membership plans overview (international)", "u": "https://www.kimi.ai/help/membership/membership-overview", "d": "2026-10-19", "kind": "official", "q": "rolling 5-hour usage limit and no weekly limit", "verified": true},
+ {"id": 27, "t": "GLM Coding Plan legacy-plan transition notice", "u": "https://docs.z.ai/devpack/transition.md", "d": "2026-04-21", "kind": "official", "q": "Legacy plans (without weekly usage limits) will be phased out.", "verified": true},
+ {"id": 28, "t": "Alibaba Cloud Model Studio Coding Plan", "u": "https://www.alibabacloud.com/help/en/model-studio/coding-plan", "d": "2026-11-29", "kind": "official", "q": "Limited quota, first come, first served.", "verified": true},
+ {"id": 29, "t": "TechNode: Alibaba's Qwen app introduces paid office assistant plans up to RMB1,499 a year", "u": "https://technode.com/2026/08/11/alibabas-qwen-app-introduces-paid-office-assistant-plans-up-to-rmb1499-a-year/", "d": "2026-08-11", "kind": "press", "q": "Basic access to the Qwen app remains free.", "verified": true},
+ {"id": 30, "t": "DeepSeek home page", "u": "https://www.deepseek.com/en", "d": "2026-11-29", "kind": "official", "q": "DeepSeek V4.1 Flash has been updated to version V4.1-Flash-1017.", "verified": true},
+ {"id": 31, "t": "Jules usage limits", "u": "https://jules.google/docs/usage-limits", "d": "2026-11-29", "kind": "official", "q": "These offerings will evolve", "verified": true},
+ {"id": 32, "t": "Google Antigravity pricing", "u": "https://antigravity.google/pricing", "d": "2026-11-29", "kind": "official", "q": "refreshed weekly", "verified": true},
+ {"id": 33, "t": "Gemini for Google Cloud quotas", "u": "https://docs.cloud.google.com/gemini/docs/quotas", "d": "2026-11-29", "kind": "official", "q": "limited per user per minute", "verified": true},
+ {"id": 34, "t": "Gemini API rate limits", "u": "https://aistudio.google.com/docs/rate-limits", "d": "2026-11-29", "kind": "official", "q": "Specified rate limits are not guaranteed.", "verified": true},
+ {"id": 35, "t": "Claude API pricing", "u": "https://platform.claude.com/docs/en/about-claude/pricing", "d": "2026-11-29", "kind": "official", "q": "priced at 0.05x the base input price", "verified": true},
+ {"id": 36, "t": "Claude Code: Manage costs effectively", "u": "https://code.claude.com/docs/en/costs", "d": "2026-11-29", "kind": "official", "q": "the average cost is around $13 per developer per active day", "verified": true},
+ {"id": 37, "t": "What is the Pro plan?", "u": "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan", "d": "2026-11-29", "kind": "official", "q": "More usage per session than the Free plan", "verified": true},
+ {"id": 38, "t": "Updates to Claude Team", "u": "https://claude.com/blog/claude-team-updates", "d": "2026-01-28", "kind": "official", "q": "Claude Code is included with every seat", "verified": true},
+ {"id": 39, "t": "DevDay 2026 recap", "u": "https://openai.com/index/devday-2026-recap/", "d": "2026-09-29", "kind": "official", "q": "our highest usage allowance at 25 times the ChatGPT Plus allowance", "verified": true},
+ {"id": 40, "t": "9to5Google: Gemini usage limits (Sep 2025)", "u": "https://9to5google.com/2025/09/06/gemini-usage-limits-sep-2025/", "d": "2025-09-06", "kind": "press", "q": null, "verified": true},
+ {"id": 41, "t": "Introducing ChatGPT Go, now available worldwide", "u": "https://openai.com/index/introducing-chatgpt-go/", "d": "2026-01-16", "kind": "official", "q": "rolling out everywhere ChatGPT is available", "verified": true},
+ {"id": 42, "t": "TechCrunch: xAI launches Grok 4 alongside a $300 monthly subscription (URL slug withheld: contains a personal name)", "u": "https://techcrunch.com/2025/07/09/", "d": "2025-07-09", "kind": "press", "q": "xAI now offers the most expensive subscription among major AI providers", "verified": true},
+ {"id": 43, "t": "Z.ai API pricing", "u": "https://docs.z.ai/guides/overview/pricing", "d": "2026-11-29", "kind": "official", "q": "Limited-time Free", "verified": true},
+ {"id": 44, "t": "Use Claude Code with your Pro, Max, or Ultra plan", "u": "https://support.claude.com/en/articles/11145838", "d": "2026-11-29", "kind": "official", "q": "These limits are shared across Claude and Claude Code.", "verified": true},
+ {"id": 45, "t": "Kimi membership pricing (mainland China, CNY)", "u": "https://www.kimi.com/help/membership/membership-pricing", "d": "2026-10-19", "kind": "official", "q": "28 倍 Agent 额度", "verified": true},
+ {"id": 46, "t": "TechCrunch: X doubles its Premium+ plan prices after xAI releases Grok 3", "u": "https://techcrunch.com/2025/02/18/x-doubles-its-premium-plan-prices-after-xai-releases-grok-3/", "d": "2025-02-19", "kind": "press", "q": null, "verified": true},
+ {"id": 47, "t": "Gemini CLI quotas and pricing", "u": "https://geminicli.com/docs/resources/quota-and-pricing", "d": "2026-06-18", "kind": "official", "q": "Tiers not listed above, including Google AI Plus, are not supported.", "verified": true},
+ {"id": 48, "t": "Google AI Plus expands to 35 more countries including the US", "u": "https://blog.google/products-and-platforms/products/google-one/google-ai-plus-availability/", "d": "2026-01-27", "kind": "official", "q": "available everywhere Google AI plans are available", "verified": true},
+ {"id": 49, "t": "9to5Google: Google AI Plus price drop", "u": "https://9to5google.com/2026/06/08/google-ai-plus-price-drop/", "d": "2026-06-08", "kind": "press", "q": "with your next plan renewal", "verified": true},
+ {"id": 50, "t": "Introducing ChatGPT Pro", "u": "https://openai.com/index/introducing-chatgpt-pro/", "d": "2024-12-05", "kind": "official", "q": "unlimited access to our smartest model, OpenAI o1", "verified": true},
+ {"id": 51, "t": "NewsBytes: Anthropic renames Claude Max plans, updates usage limit (date lead 2026-10-30)", "u": "https://www.newsbytesapp.com/news/science/anthropic-updates-claude-max-subscription-plans-and-usage-limits/story", "d": "2026-10-30", "kind": "press", "q": null, "verified": false},
+ {"id": 52, "t": "MacRumors: Claude Code users report rapid rate limit drain (peak-hours lead)", "u": "https://macrumors.com/2026/03/26/claude-code-users-rapid-rate-limit-drain-bug", "d": "2026-03-26", "kind": "press", "q": null, "verified": false},
+ {"id": 53, "t": "TechCrunch: Anthropic rolls out a $200 per month Claude subscription", "u": "https://techcrunch.com/2025/04/09/anthropic-rolls-out-a-200-per-month-claude-subscription", "d": "2025-04-09", "kind": "press", "q": null, "verified": false},
+ {"id": 54, "t": "How is my Team plan bill calculated? (older version seen in search)", "u": "https://support.anthropic.com/en/articles/9267289-how-is-my-team-plan-bill-calculated", "d": null, "kind": "official", "q": null, "verified": false},
+ {"id": 55, "t": "Business Today: xAI makes Grok affordable with new SuperGrok Lite plan", "u": "https://www.businesstoday.in/technology/story/xai-makes-grok-affordable-with-new-supergrok-lite-plan-check-price-and-what-it-offers-522462-2026-03-26", "d": "2026-03-26", "kind": "press", "q": null, "verified": false},
+ {"id": 56, "t": "TechCrunch: OpenAI launches a sub-$5 ChatGPT plan in India", "u": "https://techcrunch.com/2025/08/18/openai-launches-a-sub-5-chatgpt-plan-in-india", "d": "2025-08-18", "kind": "press", "q": null, "verified": false},
+ {"id": 57, "t": "The Next Web: OpenAI halves Pro 200 usage and launches a $500 ChatGPT plan at DevDay", "u": "https://thenextweb.com/news/openai-devday-pro-200-usage-cut-pro-500-plan", "d": "2026-09-29", "kind": "press", "q": null, "verified": false},
+ {"id": 58, "t": "Changes to Gemini model access and limits", "u": "https://support.google.com/gemini/answer/17004136", "d": null, "kind": "official", "q": null, "verified": false},
+ {"id": 59, "t": "TechCrunch: Meta expands subscription push with new AI-focused plans", "u": "https://techcrunch.com/2026/09/15/meta-expands-subscription-push-with-new-ai-focused-plans/", "d": "2026-09-15", "kind": "press", "q": null, "verified": false}
+],
+"conflicts": [
+ {"topic": "End date of the Claude Code weekly-limit promotion", "values": ["2026-09-13 (live help page, src 3)", "2026-08-31 and 2026-07-19 (earlier versions, search snippets only)"], "trust": "2026-09-13", "why": "live official page; the promotion was extended"},
+ {"topic": "Weekly multiple of Anthropic's $200 plan", "values": ["Ultra 10x Pro per week (src 4)", "Max 20x in 2025: 240-480 vs 40-80 Sonnet hours = ~6x (E from src 7)", "secondary claim that the weekly cap did not change at the rename (not fetched)"], "trust": "10x as the current figure", "why": "official help text; whether 10x is an increase over the pre-rename weekly cap is unresolved"},
+ {"topic": "Max weekly multiple", "values": ["5x Pro per week (src 5)", "~3.5x implied by 2025 hour ranges (E from src 7)"], "trust": "5x for current", "why": "current official wording; 2025 ranges were estimates"},
+ {"topic": "ChatGPT Pro 200 allowance", "values": ["20x Plus (src 12, 2026-04)", "cut to 10x from 2026-10-30 announced 2026-09-29 (src 57, unverified)", "cut cancelled; all Pro 200 on the higher allowance (src 9)"], "trust": "20x", "why": "live help page says the reduction is cancelled"},
+ {"topic": "ChatGPT Pro 100 / Pro 500 multiples", "values": ["5x / 25x Plus at launch (src 12, 39)", "allowance doubled (src 9) = 10x / 50x (E)"], "trust": "10x / 50x as E", "why": "help page states doubling but gives no new multiple"},
+ {"topic": "Z.ai GLM Coding Plan prices", "values": ["$18 / $72 / $160 (official notice 2026-04-21, src 27)", "$18 / $80 / $168 per third-party trackers (Oct 2026)"], "trust": "official figures, possibly stale", "why": "only official page found; trackers are not citable"},
+ {"topic": "Google AI Ultra $100 tier price", "values": ["$100 (src 19)", "$99.99 (store listings, search only)"], "trust": "either; $99.99 likely exact", "why": "blog rounds"},
+ {"topic": "Kimi agent-credit multiples", "values": ["international Ultra 10x Plus (src 26)", "mainland Ultra 28x, 2x Max (src 45)"], "trust": "both", "why": "different markets, tier names and bases"},
+ {"topic": "Claude Code in Team Standard seats", "values": ["included in every seat (src 38, 1)", "premium seats only (third-party guide)"], "trust": "every seat", "why": "official"},
+ {"topic": "Name of the Grok lab", "values": ["SpaceXAI (brief)", "SpaceXSI / SpaceX Super Intelligence LLC on the x.ai page (src 21)"], "trust": "page branding", "why": "first-party page"},
+ {"topic": "Gemini CLI quotas", "values": ["AI Pro 1,500 / Ultra 2,000 requests/day (src 47)", "same page: Gemini CLI replaced by Antigravity CLI for unpaid and Google One users from 2026-06-18"], "trust": "treat quotas as legacy", "why": "page itself notes the replacement"},
+ {"topic": "Jules model names", "values": ["Gemini 2.5 Pro / 3 Pro on the Jules limits page (src 31)", "Gemini 4 lineup on plan pages (src 17)"], "trust": "task counts R; model names look stale", "why": "page not updated for Gemini 4"}
+],
+"gaps": [
+ "web.archive.org is not reachable by this lane's fetch tool: no archived pricing snapshots; past values come from live launch posts and press.",
+ "Anthropic: no official current hours or messages per window for any plan (current weekly hours are E); pre-2026 Team prices ($25 annual / $30 monthly standard, $150 premium) seen only in a search snippet; start date of the Max/Ultra/Team API credits unknown; rename date 2026-10-30 from secondary outlets only; Max launch date from press URL/title only; peak-hour change of 2026-03-26 (weekdays 05:00-11:00 PT, ~7% of users) unverified; Free limits unpublished.",
+ "OpenAI: per-model chat limits not published as numbers; Codex weekly limits unpublished; Pro 100/200/500 monthly API-credit amounts missing from page text; exact date of the 2026-11 allowance doubling; Go India price (INR 399) and older Plus/Team prices unverified; reported pause of new Pro 200 sign-ups (2026-09-10) and reported return of Plus Codex 5h limits (2026-08) unverified.",
+ "Google: absolute compute-based limits unpublished; current AI Pro USD price only from press; free API per-model limits only shown inside AI Studio; Gemini 2.5 Pro API price not in this lane (2025 values left in tokens); compute-limit effective date (2026-05-17 per a help snippet) unverified; Flow credit counts read from a page served in SGD.",
+ "SpaceXAI: grok.com/plans, x.ai/grok and help.x.com returned 403; legacy SuperGrok ($30) and SuperGrok Lite ($10, 2026-03-25) prices unverified; no absolute usage figures for X Subscription tiers; SuperGrok Heavy limits unknown.",
+ "Meta: Meta One usage limits unpublished (press says Meta declined to share; src 59 not fetched); June 2026 test markets unverified.",
+ "China: Kimi legacy prices and Kimi Code quotas unpublished; MiniMax annual price, launch date and absolute quotas unpublished; Alibaba Token Plan (reported Lite $8, Pro $80) and Coding Plan Lite price unverified; Qwen app tiers only from press; DeepSeek page shows no paid plan but does not say chat is free; GLM-5.4 has no API list price (GLM-5.3 used as proxy); CNY rate is a placeholder.",
+ "Third-party measurement lead (Research firm A, name withheld per house rules; not fetched): ran each plan to its weekly limit and priced usage at API list, reporting ~$8,000/month for Claude Max 20x and up to ~$14,000/month for ChatGPT Pro ($200). Tag E if used; compare with this file's E ranges ($1.8-3.6k and $3.2-3.4k)."
+]
+}

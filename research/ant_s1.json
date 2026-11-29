@@ -1,0 +1,838 @@
+{
+ "lane": "S1",
+ "as_of": "2026-11-30",
+ "company": "Anthropic, PBC",
+ "ticker": "ANT",
+ "cik": "2130357",
+ "units": "USD millions unless stated",
+ "annual": {
+  "cols": [
+   "2023",
+   "2024",
+   "2025",
+   "9M25",
+   "9M26"
+  ],
+  "revenue": [
+   41,
+   386,
+   4585,
+   2545,
+   33242
+  ],
+  "compute_infra": [
+   433,
+   2522,
+   7326,
+   4381,
+   18808
+  ],
+  "personnel": [
+   95,
+   454,
+   1839,
+   1027,
+   4863
+  ],
+  "bartz": [
+   0,
+   0,
+   1500,
+   1500,
+   0
+  ],
+  "sales_mkt_partners": [
+   2,
+   43,
+   568,
+   322,
+   5529
+  ],
+  "other_opadmin": [
+   62,
+   347,
+   1412,
+   539,
+   5302
+  ],
+  "total_opex": [
+   592,
+   3366,
+   12645,
+   7769,
+   34502
+  ],
+  "op_income": [
+   -551,
+   -2980,
+   -8060,
+   -5224,
+   -1260
+  ],
+  "interest_income": [
+   69,
+   106,
+   431,
+   239,
+   2359
+  ],
+  "fv_change_notes": [
+   -1045,
+   -5434,
+   -34308,
+   -20107,
+   -94324
+  ],
+  "other_income": [
+   -2,
+   0,
+   -8,
+   -3,
+   -10397
+  ],
+  "pretax": [
+   -1529,
+   -8308,
+   -41945,
+   -25095,
+   -103622
+  ],
+  "tax": [
+   2,
+   1,
+   20,
+   12,
+   417
+  ],
+  "net_income": [
+   -1531,
+   -8309,
+   -41965,
+   -25107,
+   -104039
+  ],
+  "eps": [
+   -1.42,
+   -5.43,
+   -23.04,
+   -13.9,
+   -50.1
+  ],
+  "sbc": [
+   29,
+   192,
+   1165,
+   591,
+   3255
+  ],
+  "noncash_charity": [
+   0,
+   0,
+   541,
+   0,
+   2086
+  ],
+  "adj_op_income": [
+   -522,
+   -2788,
+   -4854,
+   -3133,
+   4081
+  ],
+  "adj_op_margin_pct": [
+   -1273,
+   -722,
+   -106,
+   -123,
+   12
+  ],
+  "adj_net_income": [
+   -457,
+   -2683,
+   -4455,
+   -2911,
+   5591
+  ],
+  "mtm_partner_fin": [
+   0,
+   0,
+   3,
+   0,
+   10277
+  ],
+  "ocf": [
+   -1627,
+   -5692,
+   -2637,
+   -2024,
+   6569
+  ],
+  "ppe_purchases": [
+   -2,
+   -15,
+   -131,
+   -111,
+   -925
+  ],
+  "lease_prepay": [
+   0,
+   0,
+   -54,
+   -51,
+   -1955
+  ],
+  "consumption_rev": [
+   null,
+   288,
+   3800,
+   null,
+   26300
+  ],
+  "subscription_rev": [
+   null,
+   98,
+   789,
+   null,
+   6900
+  ],
+  "csp_marketplace_pct": [
+   11,
+   32,
+   47,
+   null,
+   44
+  ]
+ },
+ "quarterly": {
+  "cols": [
+   "Q1'25",
+   "Q2'25",
+   "Q3'25",
+   "Q4'25",
+   "Q1'26",
+   "Q2'26",
+   "Q3'26"
+  ],
+  "revenue": [
+   376,
+   787,
+   1382,
+   2040,
+   4731,
+   11555,
+   16956
+  ],
+  "compute_infra": [
+   944,
+   1390,
+   2047,
+   2945,
+   3387,
+   5558,
+   9863
+  ],
+  "personnel": [
+   218,
+   320,
+   489,
+   812,
+   1295,
+   1857,
+   1711
+  ],
+  "bartz": [
+   0,
+   0,
+   1500,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sales_mkt_partners": [
+   24,
+   96,
+   202,
+   246,
+   1033,
+   2135,
+   2361
+  ],
+  "other_opadmin": [
+   125,
+   181,
+   233,
+   873,
+   683,
+   1031,
+   3588
+  ],
+  "total_opex": [
+   1311,
+   1987,
+   4471,
+   4876,
+   6398,
+   10581,
+   17523
+  ],
+  "op_income": [
+   -935,
+   -1200,
+   -3089,
+   -2836,
+   -1667,
+   974,
+   -567
+  ],
+  "interest_income": [
+   51,
+   64,
+   124,
+   192,
+   349,
+   762,
+   1248
+  ],
+  "fv_change_notes": [
+   -5701,
+   -5241,
+   -9165,
+   -14201,
+   -12791,
+   -59597,
+   -21936
+  ],
+  "other_income": [
+   0,
+   0,
+   -3,
+   -5,
+   -309,
+   -8448,
+   -1640
+  ],
+  "net_income": [
+   -6592,
+   -6377,
+   -12138,
+   -16858,
+   -14439,
+   -66309,
+   -23291
+  ],
+  "sbc": [
+   105,
+   181,
+   305,
+   574,
+   924,
+   1300,
+   1100
+  ],
+  "compute_pct_rev": [
+   251,
+   177,
+   148,
+   144,
+   72,
+   48,
+   58
+  ],
+  "smp_pct_rev": [
+   6,
+   12,
+   15,
+   12,
+   22,
+   18,
+   14
+  ],
+  "op_margin_pct": [
+   -249,
+   -152,
+   -224,
+   -139,
+   -35,
+   8,
+   -3
+  ]
+ },
+ "bs": {
+  "as_of": "2026-09-30",
+  "cols": [
+   "actual",
+   "pro_forma",
+   "pro_forma_as_adjusted"
+  ],
+  "cash_sti": [
+   131845,
+   131845,
+   232351
+  ],
+  "working_capital": [
+   129349,
+   125068,
+   229839
+  ],
+  "total_assets": [
+   154320,
+   154320,
+   254800
+  ],
+  "total_liabilities": [
+   146683,
+   130204,
+   125913
+  ],
+  "redeemable_pref": [
+   157510,
+   0,
+   0
+  ],
+  "apic": [
+   6481,
+   198759,
+   303530
+  ],
+  "accum_deficit": [
+   -156193,
+   -174482,
+   -174482
+  ],
+  "equity": [
+   -149873,
+   24116,
+   128887
+  ],
+  "cash": 95600,
+  "sti": 36300,
+  "restricted_cash": 2600,
+  "accum_deficit_from_fv": 135100,
+  "note": "Pro forma as adjusted = IPO primary (956,351,354 sh @ $83, net of fees) + $26.0B private placement - $4.3B RSU-settlement tax withholding; excludes the 147M-share greenshoe."
+ },
+ "kpis": {
+  "run_rate_def": "Trailing-28-day consumption fees x13 + monthly subscription fees x12 at the measurement date (non-GAAP operating metric)",
+  "run_rate": [
+   {
+    "date": "2026-09-30",
+    "v": 71000,
+    "tag": "E",
+    "note": "$81B on 2026-10-31 was 'up $10B from September 30'"
+   },
+   {
+    "date": "2026-10-31",
+    "v": 81000,
+    "tag": "R"
+   }
+  ],
+  "customers_100k": [
+   {
+    "date": "2025-03-31",
+    "v": 400
+   },
+   {
+    "date": "2025-09-30",
+    "v": 950
+   },
+   {
+    "date": "2026-09-30",
+    "v": 11900
+   }
+  ],
+  "customers_1m": [
+   {
+    "date": "2026-09-30",
+    "v": 1900
+   }
+  ],
+  "customers_10m": [
+   {
+    "date": "2026-09-30",
+    "v": 250
+   }
+  ],
+  "nrr_pct": [
+   {
+    "date": "2026-09-30",
+    "v": 900
+   }
+  ],
+  "top5_share_9m26_pct": 25,
+  "outside_top5_q1_26_pct": 64,
+  "outside_top5_q3_26_pct": 79,
+  "employees": [
+   {
+    "date": "2026-09-30",
+    "v": 5300
+   }
+  ],
+  "rev_per_employee_ttm_m": [
+   {
+    "date": "2025-09-30",
+    "v": 1.4
+   },
+   {
+    "date": "2026-09-30",
+    "v": 6.6
+   }
+  ],
+  "ttm_rev_growth_pct": 1200,
+  "headcount_growth_pct": 170,
+  "code_by_claude_pct_sep26": 90,
+  "code_per_engineer_x_vs_2024": 45,
+  "enterprise_nocode_user_usd_mo": 75,
+  "enterprise_top5pct_code_user_x": 20,
+  "violating_customers_rev_pct_9m26": [
+   5,
+   7
+  ],
+  "price_cut_rev_impact": [
+   {
+    "q": "Q4'25 vs Q3'25",
+    "v": -70
+   },
+   {
+    "q": "Q3'26 vs Q2'26",
+    "v": -600
+   }
+  ],
+  "short_term_compute_q3_26": 5000,
+  "opus55_cost_per_task_vs_opus5_pct": -40,
+  "export_restriction": "June 2026: US Commerce imposed worldwide export restrictions on Fable 5 and Mythos 5; models disabled for all customers until lifted after safeguard updates"
+ },
+ "shares": {
+  "class_a_post": 7583103996,
+  "class_a_post_shoe": 7730103996,
+  "class_n_post": 5636538278,
+  "class_t": 1,
+  "class_f": 1,
+  "total_post": 13219642276,
+  "total_post_shoe": 13366642276,
+  "public_benefit_fund_class_n": 846840960,
+  "options": 1774342693,
+  "options_waep": 2.91,
+  "rsus_unvested": 1026660010,
+  "rsus_post_sep30": 47041287,
+  "amazon_notes_shares_unconverted": 1547676309,
+  "amazon_notes_shares_total": 1840444962,
+  "converted_at_ipo": 292768653,
+  "vested_matching_obligation_class_n": 553441297,
+  "matching_issuance_post_sep30": 27991850,
+  "plan_reserve_2026": 1920580692,
+  "plan_reserve_extra_up_to": 3401163438,
+  "espp_reserve": 128038713,
+  "donation_matching_reserve": 933698210,
+  "fd_june30_implied": 16936819200,
+  "note": "Public Benefit Fund shares are legally outstanding but held by a wholly owned subsidiary (not outstanding for accounting). FD June-30 implied = 846,840,960 / 5%."
+ },
+ "ipo": {
+  "priced": "2026-11-18",
+  "first_trade": "2026-11-19",
+  "price": 83.0,
+  "range": [
+   70,
+   78
+  ],
+  "primary_shares": 956351354,
+  "secondary_shares": 23648646,
+  "greenshoe_shares": 147000000,
+  "greenshoe_exercised": null,
+  "primary_gross_usd_m": 79377,
+  "net_proceeds_ipo_pp_usd_m": 104800,
+  "net_proceeds_with_shoe_usd_m": 117000,
+  "rsu_tax_withholding_usd_m": 4300,
+  "insider_ioi_usd_m": 305,
+  "lockup": "180 days (365 days for co-founders and >0.5% holders, or the 2nd trading day after Q3-2027 results); 3.7B shares may become sellable early",
+  "listing_open": 111.5,
+  "day1_close": 97.17,
+  "last": 91.88,
+  "last_date": "2026-11-27"
+ },
+ "private_placement": {
+  "closed": "2026-11-20",
+  "total_usd_m": 26000,
+  "shares": 313253007,
+  "buyers": [
+   {
+    "n": "Google",
+    "sh": 120481927,
+    "usd_m": 10000
+   },
+   {
+    "n": "NVIDIA",
+    "sh": 120481927,
+    "usd_m": 10000
+   },
+   {
+    "n": "AMD",
+    "sh": 30120481,
+    "usd_m": 2500
+   },
+   {
+    "n": "Broadcom",
+    "sh": 12048192,
+    "usd_m": 1000
+   },
+   {
+    "n": "Micron",
+    "sh": 12048192,
+    "usd_m": 1000
+   },
+   {
+    "n": "Microsoft",
+    "sh": 12048192,
+    "usd_m": 1000
+   },
+   {
+    "n": "TSMC Partners",
+    "sh": 6024096,
+    "usd_m": 500
+   }
+  ],
+  "lockup": "none (restricted securities, not subject to lock-up)"
+ },
+ "ownership": {
+  "amazon_class_n": 1936452353,
+  "amazon_pct_capital": 14.6,
+  "google_class_n": 1774959745,
+  "google_pct_capital": 13.4,
+  "amazon_full_conv_class_n": 3484128662,
+  "amazon_full_conv_pct_capital": 23.6,
+  "amazon_cap_pct": 12,
+  "class_f_votes_pct": 50.1,
+  "note": "Class F share (Founder LLC) = 50.1% of votes; Class T (Long-Term Benefit Trust) elects Class T directors; controlled company under Nasdaq rules"
+ },
+ "financing": {
+  "credit_facility": {
+   "size_usd_m": 15000,
+   "available_usd_m": 14800,
+   "lc_usd_m": 205,
+   "matures": "2031-09-04",
+   "covenant": "liquidity >= $5.0B from Q4-2026",
+   "secured": "substantially all assets until two investment-grade ratings"
+  },
+  "amazon_notes": {
+   "principal_usd_m": 6203,
+   "tranches": [
+    {
+     "npa": "Amazon 2023",
+     "usd_m": 2186,
+     "conv_price": 2.0928,
+     "shares": 1044716970,
+     "matures": "2034-03"
+    },
+    {
+     "npa": "Amazon 2024",
+     "usd_m": 4017,
+     "conv_price": 5.0478,
+     "shares": 795727992,
+     "matures": "2035"
+    }
+   ],
+   "cap": "no conversion that takes Amazon above 12% of capitalization (as-converted incl. awards); rollover notes convert each quarter-end at the lowest of fixed price, IPO price, 10-day VWAP",
+   "non_interest_bearing": true
+  },
+  "npa_capacity": [
+   {
+    "n": "Google 2026 NPA",
+    "usd_m": 20000,
+    "after_pp_usd_m": 10000,
+    "draw_end": "2030-12"
+   },
+   {
+    "n": "Amazon 2026 NPA",
+    "usd_m": 15000,
+    "terms": "Class N at 30-day VWAP on compute milestones, $5B increments, 30 months post-IPO"
+   },
+   {
+    "n": "Broadcom Infrastructure Partner 2026 NPA",
+    "usd_m": 42000,
+    "terms": "only to fund quarterly rent under the 2026 Lease Arrangement; 5-year draw"
+   }
+  ],
+  "amd_equity_commitment": {
+   "usd_m": 5000,
+   "remaining_after_pp_usd_m": 2500,
+   "terms": "Class N at 30-day VWAP on MI450 delivery milestones (first expected 2027)"
+  }
+ },
+ "commitments": {
+  "aggregate_usd_m": 900900,
+  "aggregate_s1a1_usd_m": 895400,
+  "no_fixed_dollar_est_usd_m": [
+   150000,
+   175000
+  ],
+  "terminable_or_contingent_usd_m": 186200,
+  "table": {
+   "cols": [
+    "Total",
+    "2026Q4",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "Thereafter"
+   ],
+   "operating_leases": [
+    4224,
+    57,
+    303,
+    462,
+    445,
+    466,
+    2491
+   ],
+   "finance_leases": [
+    1950,
+    121,
+    438,
+    422,
+    406,
+    390,
+    173
+   ],
+   "purchase_commitments": [
+    313819,
+    5053,
+    28424,
+    43473,
+    46901,
+    44214,
+    145754
+   ],
+   "total": [
+    319993,
+    5231,
+    29165,
+    44357,
+    47752,
+    45070,
+    148418
+   ]
+  },
+  "short_term_usd_m": 17400,
+  "leases_not_commenced_usd_m": 451200,
+  "leases_not_commenced_note": "commence 2026-2028, terms <1 to 20 yrs, weighted ~10 yrs",
+  "after_sep30_usd_m": 105700,
+  "after_sep30_short_term_usd_m": 6600,
+  "next_12m_usd_m": 70700,
+  "next_12m_contingent_usd_m": 4200,
+  "s1a1_before_2030_usd_m": 447500,
+  "s1a1_next_12m_usd_m": 69800,
+  "named": [
+   {
+    "n": "Microsoft Azure",
+    "ticker": "MSFT",
+    "min_usd_m": 47200,
+    "max_usd_m": 49200,
+    "start": "2026-11",
+    "end": "2033-06",
+    "cancel": "no (MSFT uncured breach; per undelivered tranche)"
+   },
+   {
+    "n": "Google Cloud CSP hosting",
+    "ticker": "GOOGL",
+    "min_usd_m": 121300,
+    "start": "2026-04",
+    "end": "2033-07",
+    "cancel": "no; true-up if spend falls short"
+   },
+   {
+    "n": "Google additional TPU (no fixed $)",
+    "ticker": "GOOGL",
+    "est_usd_m": [
+     125000,
+     150000
+    ],
+    "start": "2028",
+    "end": "2031",
+    "cancel": "committed; payments depend on capacity/delivery method"
+   },
+   {
+    "n": "Amazon AWS",
+    "ticker": "AMZN",
+    "min_usd_m": 110000,
+    "start": "2026-05",
+    "end": "2036-04",
+    "cancel": "no; true-up"
+   },
+   {
+    "n": "SpaceXAI (ex-xAI) GPU compute",
+    "ticker": "SPCX",
+    "max_usd_m": 120500,
+    "monthly_full_usd_m": 3100,
+    "full_delivery": "2026-12",
+    "end": "2029",
+    "cancel": "non-cancelable until 2027-01 / 2027-03, then 90 days' notice by either party"
+   },
+   {
+    "n": "Broadcom TPU equipment leases (finance leases)",
+    "ticker": "AVGO",
+    "usd_m": 161200,
+    "term": "5-year master leases",
+    "start": "2026",
+    "cancel": "no (lessor on default); SPVs guaranteed by Anthropic; cross-default"
+   },
+   {
+    "n": "Nscale GPU services",
+    "ticker": null,
+    "max_usd_m": 44600,
+    "end": "2033",
+    "cancel": "limited; Nscale must obtain financing"
+   },
+   {
+    "n": "Lambda GPU services",
+    "ticker": null,
+    "usd_m": 41300,
+    "end": "2034",
+    "cancel": "$34.9B Aug-2026 agreement currently terminable by either party (facility lease missed)"
+   },
+   {
+    "n": "AMD Helios MI450 (no fixed $)",
+    "ticker": "AMD",
+    "est_usd_m": 20000,
+    "start": "2027",
+    "cancel": "no (AMD breach)"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": 1,
+   "t": "Anthropic, PBC final prospectus (Form 424B4)",
+   "u": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+   "d": "2026-11-19",
+   "kind": "filing"
+  },
+  {
+   "id": 2,
+   "t": "Anthropic, PBC Form S-1/A (Amendment No. 1)",
+   "u": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm",
+   "d": "2026-11-02",
+   "kind": "filing"
+  },
+  {
+   "id": 3,
+   "t": "Anthropic, PBC Form S-1/A (Amendment No. 3)",
+   "u": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm",
+   "d": "2026-11-17",
+   "kind": "filing"
+  },
+  {
+   "id": 4,
+   "t": "Anthropic, PBC Form 8-K (IPO closing, private placement)",
+   "u": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm",
+   "d": "2026-11-25",
+   "kind": "filing"
+  },
+  {
+   "id": 5,
+   "t": "TradingView market data via the site (price, market cap)",
+   "u": "https://www.tradingview.com/symbols/NASDAQ-ANT/",
+   "d": "2026-11-27",
+   "kind": "data"
+  }
+ ]
+}
