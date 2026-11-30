@@ -75,3 +75,6 @@ Gemini 4 Neon 62, Opus 5.5 59; open-weight gap 18; Epoch: fixed capability ~13x 
 - Fixed: research/ant_s1.json (Note 8 costs by function, quarterly adjusted margins, balance sheet, greenshoe, $451.6B), the claims file,
   model_case.py (compute book tied to the filing in code), model_labs.py (plan-value ranges, credits kept separate).
 - GitHub: private repository ai-lab-economics-token-prices.
+- CORRECTIONS LIVE 2026-11-30 about 09:45 SGT: site commit 36ccb77, published by the SpaceX compute session (deploy 5c1c13d4). Checked on the
+  public site: data/case/ANT.json equals the local build, company_case.js is the same file, 43 claims (26 verified), gross margin 85.5%.
+- SPCX AI compute follow-up DONE by that session (da6c616, 590c177): Anthropic ~$3.1B a month from December, with its exit window.
