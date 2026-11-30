@@ -14975,6 +14975,7 @@
    ],
    "note": "No Opus, Fable or Claude Code.",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -14986,10 +14987,10 @@
    "usd_mo_annual": 17.0,
    "mult": 1.0,
    "base_plan": "Pro",
-   "api_lo": 200.0,
-   "api_hi": 452.0,
-   "value_lo": 10.0,
-   "value_hi": 22.6,
+   "api_lo": 212,
+   "api_hi": 424,
+   "value_lo": 10.6,
+   "value_hi": 21.2,
    "limits": [
     {
      "scope": "chat+coding-agent",
@@ -15100,7 +15101,8 @@
     "Fable (via usage credits only)"
    ],
    "note": "Annual = $200 up front. Console API usage billed separately; usage credits (pay-as-you-go) extend past limits.",
-   "api_note": "40..80 h x 4.33 x $1.74; 50..100 h x 4.33 x $0.98; assumes hours unchanged across model generations; +30% if the newer tokenizer needs 30% more tokens for the same work (src 35); at 2025 Sonnet 4 prices the same hours = $377-753; ~$13 per active day; under $30 per active day for 90% of users",
+   "api_note": "50..100 h x 4.33 x $0.98; assumes hours unchanged across model generations; +30% if the newer tokenizer needs 30% more tokens for the same work (src 35); at 2025 Sonnet 4 prices the same hours = $377-753",
+   "credits_usd_mo": null,
    "tag": "E",
    "src": []
   },
@@ -15112,10 +15114,10 @@
    "usd_mo_annual": null,
    "mult": 5.0,
    "base_plan": "Pro",
-   "api_lo": 100.0,
-   "api_hi": 1591.0,
-   "value_lo": 1.0,
-   "value_hi": 15.9,
+   "api_lo": 1061,
+   "api_hi": 2122,
+   "value_lo": 10.6,
+   "value_hi": 21.2,
    "limits": [
     {
      "scope": "chat+coding-agent",
@@ -15255,7 +15257,8 @@
     "Fable (separate weekly limit; up to half of weekly)"
    ],
    "note": "Monthly billing only. 2025 hour ranges implied ~3.5x Pro per week under a 5x label; the current help text says 5x every week. Priority access at high-traffic times.",
-   "api_note": "140..280 x 4.33 x $1.74; Opus-only alternative 15..35 h x 4.33 x $8.70 = $565-1,318; 5 x ($212-424); included monthly Claude API credits; Console only, not usable in Claude apps or Claude Code",
+   "api_note": "5 x ($212-424) Also includes $100 a month of API credits, not counted in this value.",
+   "credits_usd_mo": 100.0,
    "tag": "E",
    "src": []
   },
@@ -15267,10 +15270,10 @@
    "usd_mo_annual": null,
    "mult": 20.0,
    "base_plan": "Pro",
-   "api_lo": 2712.0,
-   "api_hi": 2712.0,
-   "value_lo": 13.6,
-   "value_hi": 13.6,
+   "api_lo": 1808,
+   "api_hi": 3616,
+   "value_lo": 9.0,
+   "value_hi": 18.1,
    "limits": [
     {
      "scope": "coding-agent",
@@ -15355,6 +15358,7 @@
    ],
    "note": "x_per_usd 2.0 is per session; on the weekly basis it is ~0.6 (6x usage for 10x price).",
    "api_note": "240..480 x 4.33 x $1.74; Opus-only 24..40 h x 4.33 x $8.70 = $904-1,507",
+   "credits_usd_mo": null,
    "tag": "E",
    "src": []
   },
@@ -15366,10 +15370,10 @@
    "usd_mo_annual": null,
    "mult": 10.0,
    "base_plan": "Pro",
-   "api_lo": 200.0,
-   "api_hi": 3182.0,
-   "value_lo": 1.0,
-   "value_hi": 15.9,
+   "api_lo": 2122,
+   "api_hi": 4243,
+   "value_lo": 10.6,
+   "value_hi": 21.2,
    "limits": [
     {
      "scope": "chat+coding-agent",
@@ -15440,7 +15444,8 @@
     "Fable (separate weekly limit; 50% of weekly)"
    ],
    "note": "Monthly only on web. Launch date from secondary reports (src 51).",
-   "api_note": "10 x ($212-424); included monthly Claude API credits; Console only",
+   "api_note": "10 x ($212-424) Also includes $200 a month of API credits, not counted in this value.",
+   "credits_usd_mo": 200.0,
    "tag": "E",
    "src": []
   },
@@ -15452,10 +15457,10 @@
    "usd_mo_annual": 20.0,
    "mult": 1.25,
    "base_plan": "Pro",
-   "api_lo": 398.0,
-   "api_hi": 398.0,
-   "value_lo": 15.9,
-   "value_hi": 15.9,
+   "api_lo": 265,
+   "api_hi": 530,
+   "value_lo": 10.6,
+   "value_hi": 21.2,
    "limits": [
     {
      "scope": "chat+coding-agent",
@@ -15520,6 +15525,7 @@
    ],
    "note": "2-150 seats; org receives up to $500/month pooled API credits (src 1); limits are per member and cannot be shared. Earlier price ($25 annual / $30 monthly) seen only in a search snippet (src 54).",
    "api_note": "1.25 x ($212-424)",
+   "credits_usd_mo": null,
    "tag": "E",
    "src": []
   },
@@ -15531,10 +15537,10 @@
    "usd_mo_annual": 100.0,
    "mult": 6.25,
    "base_plan": "Pro",
-   "api_lo": 1989.0,
-   "api_hi": 1989.0,
-   "value_lo": 15.9,
-   "value_hi": 15.9,
+   "api_lo": 1326,
+   "api_hi": 2652,
+   "value_lo": 10.6,
+   "value_hi": 21.2,
    "limits": [
     {
      "scope": "chat+coding-agent",
@@ -15609,6 +15615,7 @@
    ],
    "note": "Earlier premium price ($150) seen only in a search snippet (src 54).",
    "api_note": "6.25 x ($212-424)",
+   "credits_usd_mo": null,
    "tag": "E",
    "src": []
   },
@@ -15649,6 +15656,7 @@
    ],
    "note": "$20/seat/month billed annually, 20-seat minimum, plus usage. Legacy seat-based Enterprise still exists (src 3).",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -15731,6 +15739,7 @@
    ],
    "note": "",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -15812,6 +15821,7 @@
    ],
    "note": "No annual billing (src 11).",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -15823,10 +15833,10 @@
    "usd_mo_annual": null,
    "mult": 1.0,
    "base_plan": "ChatGPT Plus",
-   "api_lo": 166.0,
-   "api_hi": 166.0,
-   "value_lo": 8.3,
-   "value_hi": 8.3,
+   "api_lo": 161,
+   "api_hi": 171,
+   "value_lo": 8.1,
+   "value_hi": 8.6,
    "limits": [
     {
      "scope": "coding-agent",
@@ -15971,6 +15981,7 @@
    ],
    "note": "No annual billing found (Go and Pro pages state none). Free/Go/Plus chat limits are not published as numbers.",
    "api_note": "17 x $0.216 = $3.67; 180 x $0.0216 = $3.89; ceiling 144 windows = $529-560 if the weekly cap does not bind",
+   "credits_usd_mo": null,
    "tag": "E",
    "src": []
   },
@@ -15982,10 +15993,10 @@
    "usd_mo_annual": null,
    "mult": 10.0,
    "base_plan": "ChatGPT Plus",
-   "api_lo": 1664.0,
-   "api_hi": 1664.0,
-   "value_lo": 16.6,
-   "value_hi": 16.6,
+   "api_lo": 1615,
+   "api_hi": 1712,
+   "value_lo": 16.1,
+   "value_hi": 17.1,
    "limits": [
     {
      "scope": "coding-agent",
@@ -16040,6 +16051,7 @@
    ],
    "note": "Ultrafast not included. Monthly API credits listed on the pricing page; amount missing from page text.",
    "api_note": "10 x ($162-171)",
+   "credits_usd_mo": null,
    "tag": "E",
    "src": []
   },
@@ -16051,10 +16063,10 @@
    "usd_mo_annual": null,
    "mult": 20.0,
    "base_plan": "ChatGPT Plus",
-   "api_lo": 3327.0,
-   "api_hi": 3327.0,
-   "value_lo": 16.6,
-   "value_hi": 16.6,
+   "api_lo": 3230,
+   "api_hi": 3423,
+   "value_lo": 16.1,
+   "value_hi": 17.1,
    "limits": [
     {
      "scope": "coding-agent",
@@ -16130,6 +16142,7 @@
    ],
    "note": "Ultrafast only for GPT-6.2 Sol in Codex, on existing limits.",
    "api_note": "20 x ($162-171)",
+   "credits_usd_mo": null,
    "tag": "E",
    "src": []
   },
@@ -16141,10 +16154,10 @@
    "usd_mo_annual": null,
    "mult": 50.0,
    "base_plan": "ChatGPT Plus",
-   "api_lo": 8318.0,
-   "api_hi": 8318.0,
-   "value_lo": 16.6,
-   "value_hi": 16.6,
+   "api_lo": 8074,
+   "api_hi": 8558,
+   "value_lo": 16.1,
+   "value_hi": 17.1,
    "limits": [
     {
      "scope": "coding-agent",
@@ -16201,6 +16214,7 @@
    ],
    "note": "",
    "api_note": "50 x ($162-171); all-Ultrafast use buys 1/8 of the tokens",
+   "credits_usd_mo": null,
    "tag": "E",
    "src": []
   },
@@ -16212,10 +16226,10 @@
    "usd_mo_annual": 20.0,
    "mult": 1.0,
    "base_plan": "ChatGPT Plus",
-   "api_lo": 166.0,
-   "api_hi": 166.0,
-   "value_lo": 6.6,
-   "value_hi": 6.6,
+   "api_lo": 161,
+   "api_hi": 171,
+   "value_lo": 6.4,
+   "value_hi": 6.8,
    "limits": [
     {
      "scope": "coding-agent",
@@ -16248,6 +16262,7 @@
    ],
    "note": "2+ users; annual plans receive API credits annually (amount not shown); extra credits purchasable.",
    "api_note": "same as Plus scenario",
+   "credits_usd_mo": null,
    "tag": "E",
    "src": []
   },
@@ -16283,6 +16298,7 @@
    "models": [],
    "note": "Sales-led; nonprofits up to 75% off Business/Enterprise (src 15).",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -16424,6 +16440,7 @@
    ],
    "note": "32k context. Free API: per-model limits shown only inside AI Studio; Gemini Omni Flash and Genie 4 have no free tier (src 34).",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -16504,6 +16521,7 @@
    ],
    "note": "128k context. x_per_usd vs AI Pro.",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -16663,6 +16681,7 @@
    ],
    "note": "1M context. US price $19.99 in 2025 press; '$20' in 2026 press. AI credits for overage are charged at API prices (src 16).",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -16725,6 +16744,7 @@
    ],
    "note": "Listed elsewhere at $99.99 (search only).",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -16857,6 +16877,7 @@
    ],
    "note": "",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -16868,10 +16889,10 @@
    "usd_mo_annual": null,
    "mult": null,
    "base_plan": null,
-   "api_lo": 10.0,
-   "api_hi": 10.0,
-   "value_lo": 0.3,
-   "value_hi": 0.3,
+   "api_lo": null,
+   "api_hi": null,
+   "value_lo": null,
+   "value_hi": null,
    "limits": [
     {
      "scope": "coding-agent",
@@ -16895,8 +16916,9 @@
     "Claude Sonnet 5.5 and Opus 5.5 (opt-in, billed by tokens)"
    ],
    "note": "'From $30' per seat; pay-as-you-go option with $0 seat fee. Gemini Enterprise from $30/seat, Gemini in Workspace from $14/seat (src 17).",
-   "api_note": "Standard seat pooled credits (Plus seat $15)",
-   "tag": "R",
+   "api_note": " Also includes $10 a month of API credits, not counted in this value.",
+   "credits_usd_mo": 10.0,
+   "tag": null,
    "src": []
   },
   {
@@ -16933,6 +16955,7 @@
    ],
    "note": "",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -16971,6 +16994,7 @@
    ],
    "note": "Includes X checkmark, creator tools, fewer ads.",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17020,6 +17044,7 @@
    ],
    "note": "At least 2x the coding usage of the comparable Cursor plan.",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17059,6 +17084,7 @@
    ],
    "note": "",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17098,6 +17124,7 @@
    ],
    "note": "Teams get Premium/Super/Ultra at the same per-seat prices.",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17132,6 +17159,7 @@
    ],
    "note": "Secondary sources say $30/month; not verified.",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17166,6 +17194,7 @@
    ],
    "note": "Limits not published in fetched sources.",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17199,6 +17228,7 @@
    "models": [],
    "note": "Price and date from search only.",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17242,6 +17272,7 @@
    ],
    "note": "Annual = $350/12.",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17266,6 +17297,7 @@
    ],
    "note": "Meta says Meta AI stays free for everyday use.",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17315,6 +17347,7 @@
    ],
    "note": "Rolling out gradually; pricing varies by region.",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17353,6 +17386,7 @@
    ],
    "note": "Single-app plans $2.99-3.99 add no AI usage; business tiers $14.99-$499 sell Meta Business Agent capacity (src 22).",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17404,6 +17438,7 @@
    ],
    "note": "$180/year; one token-metered credit pool resets each billing cycle; 2 parallel agent tasks.",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17442,6 +17477,7 @@
    ],
    "note": "$372/year; Goal Mode included.",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17480,6 +17516,7 @@
    ],
    "note": "$948/year; 4 parallel agent tasks.",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17518,6 +17555,7 @@
    ],
    "note": "$1,908/year.",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17553,6 +17591,7 @@
    "models": [],
    "note": "USD = CNY / 7.10 (E).",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17588,6 +17627,7 @@
    "models": [],
    "note": "USD = CNY / 7.10 (E). Legacy CN plans: Andante, Moderato, Allegretto, Allegro.",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17610,6 +17650,7 @@
    "models": [],
    "note": "USD = CNY / 7.10 (E).",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17632,6 +17673,7 @@
    "models": [],
    "note": "USD = CNY / 7.10 (E).",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17654,6 +17696,7 @@
    "models": [],
    "note": "USD = CNY / 7.10 (E).",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17665,10 +17708,10 @@
    "usd_mo_annual": 14.4,
    "mult": 1.0,
    "base_plan": "Lite",
-   "api_lo": 188.0,
-   "api_hi": 188.0,
-   "value_lo": 10.4,
-   "value_hi": 10.4,
+   "api_lo": 125,
+   "api_hi": 253,
+   "value_lo": 6.9,
+   "value_hi": 14.1,
    "limits": [
     {
      "scope": "coding-agent",
@@ -17736,6 +17779,7 @@
    ],
    "note": "Quarterly $48.60. Prices as of the 2026-04-21 notice.",
    "api_note": "72..146M x 4.33 x $0.40/1M; GLM-5.4 has no API list price (GLM-5.3 proxy); = 7-14x the plan price",
+   "credits_usd_mo": null,
    "tag": "E",
    "src": []
   },
@@ -17747,10 +17791,10 @@
    "usd_mo_annual": 57.6,
    "mult": 6.0,
    "base_plan": "Lite",
-   "api_lo": 1131.0,
-   "api_hi": 1131.0,
-   "value_lo": 15.7,
-   "value_hi": 15.7,
+   "api_lo": 762,
+   "api_hi": 1507,
+   "value_lo": 10.6,
+   "value_hi": 20.9,
    "limits": [
     {
      "scope": "coding-agent",
@@ -17799,6 +17843,7 @@
    ],
    "note": "Quarterly $194.40; annual $691.20.",
    "api_note": "440..870M x 4.33 x $0.40/1M; = 11-21x the plan price",
+   "credits_usd_mo": null,
    "tag": "E",
    "src": []
   },
@@ -17810,8 +17855,8 @@
    "usd_mo_annual": 128.0,
    "mult": 14.0,
    "base_plan": "Lite",
-   "api_lo": 2626.0,
-   "api_hi": 2626.0,
+   "api_lo": 2626,
+   "api_hi": 2626,
    "value_lo": 16.4,
    "value_hi": 16.4,
    "limits": [
@@ -17862,6 +17907,7 @@
    ],
    "note": "Quarterly $432; annual $1,536.",
    "api_note": "1,014..2,028M x 4.33 x $0.40/1M; = 11-22x the plan price",
+   "credits_usd_mo": null,
    "tag": "E",
    "src": []
   },
@@ -17911,6 +17957,7 @@
    ],
    "note": "Annual billing not verified.",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17938,6 +17985,7 @@
    ],
    "note": "",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17965,6 +18013,7 @@
    ],
    "note": "",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -17976,8 +18025,8 @@
    "usd_mo_annual": null,
    "mult": null,
    "base_plan": null,
-   "api_lo": 1296.0,
-   "api_hi": 1296.0,
+   "api_lo": 1296,
+   "api_hi": 1296,
    "value_lo": 25.9,
    "value_hi": 25.9,
    "limits": [
@@ -18031,6 +18080,7 @@
    ],
    "note": "Daily stock limited, first come first served.",
    "api_note": "monthly cap binds (45,000/wk x 4.33 > 90,000); ~26x the plan price; 90,000 calls = ~3,000-18,000 prompts at 5-30 calls each",
+   "credits_usd_mo": null,
    "tag": "E",
    "src": []
   },
@@ -18065,6 +18115,7 @@
    ],
    "note": "Price not on the page.",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -18100,6 +18151,7 @@
    "models": [],
    "note": "Basic Qwen app stays free; video credit packs sold separately. USD = CNY / 7.10 (E).",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -18122,6 +18174,7 @@
    "models": [],
    "note": "USD = CNY / 7.10 (E).",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -18144,6 +18197,7 @@
    "models": [],
    "note": "USD = CNY / 7.10 (E).",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   },
@@ -18169,6 +18223,7 @@
    ],
    "note": "No paid consumer plan listed on deepseek.com; the page does not state that chat is free.",
    "api_note": "",
+   "credits_usd_mo": null,
    "tag": null,
    "src": []
   }
@@ -18329,7 +18384,7 @@
      "R"
     ],
     "margin": [
-     "12% adj. op. (9M-26); GAAP -4%",
+     "85.5% gross, 12% adj. op. (9M-26); GAAP -4%",
      "R"
     ],
     "cash_flow": [
@@ -18337,9 +18392,9 @@
      "R"
     ],
     "cash": [
-     232.4,
-     "pro forma",
-     "R"
+     244.6,
+     "pro forma, with the greenshoe",
+     "E"
     ],
     "commit": [
      "$900.9B (+$150-175B unfixed)",

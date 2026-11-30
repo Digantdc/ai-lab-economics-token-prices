@@ -14,12 +14,12 @@
   "ref_price": 91.88,
   "ref_date": "2026-11-27",
   "ipo_price": 83.0,
-  "shares_legal": 13.219642276,
+  "shares_legal": 13.366642276,
   "shares_legal_shoe": 13.366642276,
   "fd_parts": [
    {
-    "k": "Shares outstanding after the IPO and placement",
-    "v": 13.219642276,
+    "k": "Shares outstanding after the IPO, greenshoe and placement",
+    "v": 13.366642276,
     "tag": "R"
    },
    {
@@ -46,10 +46,10 @@
     "tag": "R"
    }
   ],
-  "shoe_shares": 0.147,
-  "shoe_cash": 12.2,
-  "net_cash": 232.351,
-  "net_cash_note": "Pro forma as adjusted cash + short-term investments (IPO + placement, after $4.3B RSU tax); no drawn debt; Amazon notes counted as shares; finance leases ($1.95B) ignored",
+  "shoe_shares": null,
+  "shoe_cash": null,
+  "net_cash": 244.55,
+  "net_cash_note": "Pro forma as adjusted cash + short-term investments ($232.4B: IPO + placement, after $4.3B RSU tax) plus $12.2B from the greenshoe, exercised in full; no drawn debt; Amazon notes counted as shares; finance leases ($1.95B) ignored",
   "note": "Public Benefit Fund shares (0.85B Class N) are legally outstanding but held by a subsidiary; counted here because the plan is to give them away."
  },
  "unit_econ": {
@@ -89,7 +89,99 @@
    ],
    "gaap_op_margin": -0.03790385656699356,
    "adj_op_margin": 0.12276637988087359,
-   "note": "Anthropic reports costs by type, with no cost-of-revenue line: compute covers training AND serving."
+   "note": "By type of cost. Compute here covers serving customers, free users, training and internal use. By function (Note 8), cost of revenue is only $0.14 of each $1: an 85.5% gross margin."
+  },
+  "functional": {
+   "cols": [
+    "2023",
+    "2024",
+    "2025",
+    "9M-2026"
+   ],
+   "rows": [
+    {
+     "k": "Cost of revenue",
+     "v": [
+      0.026,
+      0.752,
+      2.773,
+      4.812
+     ]
+    },
+    {
+     "k": "R&D",
+     "v": [
+      0.422,
+      2.275,
+      6.338,
+      19.24
+     ]
+    },
+    {
+     "k": "Sales and marketing",
+     "v": [
+      0.076,
+      0.163,
+      0.911,
+      6.619
+     ]
+    },
+    {
+     "k": "General and administrative",
+     "v": [
+      0.068,
+      0.176,
+      1.123,
+      3.831
+     ]
+    }
+   ],
+   "gross_margin_pct": [
+    36.6,
+    -94.8,
+    39.5,
+    85.5
+   ],
+   "gm_recent": [
+    {
+     "p": "H1-2026",
+     "v": 85.4
+    },
+    {
+     "p": "Q3-2026",
+     "v": 85.7
+    }
+   ],
+   "per_dollar_9m26": [
+    {
+     "k": "Cost of revenue",
+     "v": 0.1448
+    },
+    {
+     "k": "R&D",
+     "v": 0.5788
+    },
+    {
+     "k": "Sales and marketing",
+     "v": 0.1991
+    },
+    {
+     "k": "General and administrative",
+     "v": 0.1152
+    }
+   ],
+   "q3_26": {
+    "cost_of_revenue": 2.432,
+    "rnd": 9.499,
+    "sales_marketing": 2.811,
+    "ga": 2.781
+   },
+   "tag": "R",
+   "note": "Note 8 (F-40), operating expenses by function. Substantially all of cost of revenue is compute for customer-serving workloads; free-user compute sits in sales and marketing; training, research and internal use in R&D.",
+   "src": [
+    1,
+    6
+   ]
   },
   "quarters": {
    "cols": [
@@ -170,8 +262,8 @@
     0.305,
     0.574,
     0.924,
-    1.3,
-    1.1
+    1.261,
+    1.07
    ],
    "fv_change_notes": [
     -5.701,
@@ -227,6 +319,15 @@
     8,
     -3
    ],
+   "adj_op_margin_pct": [
+    -221,
+    -129,
+    -93,
+    -84,
+    -13,
+    19,
+    15
+   ],
    "qoq_pct": [
     null,
     109.0,
@@ -238,6 +339,30 @@
    ]
   },
   "kpis": [
+   {
+    "k": "Gross margin",
+    "v": 85.5,
+    "unit": "%",
+    "d": "9M-2026",
+    "tag": "E",
+    "note": "1 - cost of revenue $4.8B / revenue $33.2B (Note 8). 39.5% in 2025, 85.7% in Q3-2026. Compute for free users is booked in sales and marketing, so serving every user costs more",
+    "src": [
+     1,
+     6
+    ]
+   },
+   {
+    "k": "R&D as a share of revenue",
+    "v": 58.0,
+    "unit": "%",
+    "d": "9M-2026",
+    "tag": "E",
+    "note": "$19.2B, mostly compute for training, research and internal use; $9.5B in Q3 alone",
+    "src": [
+     1,
+     6
+    ]
+   },
    {
     "k": "Run-rate revenue",
     "v": 81,
@@ -273,11 +398,11 @@
    },
    {
     "k": "Adjusted operating margin",
-    "v": 12,
+    "v": 15,
     "unit": "%",
-    "d": "9M-2026",
+    "d": "Q3-2026",
     "tag": "R",
-    "note": "GAAP operating margin -4% (excludes stock comp, donation matching, Bartz)",
+    "note": "19% in Q2, -13% in Q1; 12% for 9M-2026 (GAAP: -4%). Excludes stock comp, donation matching and Bartz",
     "src": [
      1
     ]
@@ -474,6 +599,7 @@
    "tag": "R",
    "note": "Arrangements with no fixed dollar amount (e.g. further Google TPUs 2028-2031, AMD MI450 racks), excluded from $900.9B"
   },
+  "before_2031": 451.6,
   "terminable": 186.2,
   "next12": 70.7,
   "next12_contingent": 4.2,
@@ -631,25 +757,24 @@
      ]
     },
     {
-     "k": "SpaceXAI GPUs at $3.1B/month to the $120.5B cap",
+     "k": "Short-term contracts, incl. SpaceXAI minimums",
      "tag": "E",
      "v": [
-      37.2,
-      37.2,
-      33.0,
+      12.0,
+      0.0,
+      0.0,
       0.0
      ],
-     "exit": true,
-     "note": "cancellable by either side on 90 days' notice after Jan/Mar 2027"
+     "note": "half of the $24.0B short-term line; the other half falls in Q4-2026"
     },
     {
      "k": "Broadcom TPU finance leases ($161.2B over 5 years)",
      "tag": "E",
      "v": [
-      8.0,
-      32.0,
-      32.0,
-      32.0
+      12.0,
+      28.0,
+      32.2,
+      32.2
      ],
      "note": "ramp as racks go live 2026-2028"
     },
@@ -657,36 +782,39 @@
      "k": "Other signed leases not yet started (~$290B)",
      "tag": "E",
      "v": [
-      4.0,
-      18.0,
-      23.0,
-      23.0
+      12.5,
+      20.0,
+      25.0,
+      27.8
      ],
-     "note": "~12-13 years average term"
+     "note": "start 2026-2028, long terms"
     },
     {
      "k": "Signed after Sep 30 ($105.7B)",
      "tag": "E",
      "v": [
-      3.0,
-      10.0,
-      11.0,
-      11.0
+      12.3,
+      15.6,
+      18.0,
+      20.0
      ],
-     "note": "~10 years"
+     "note": "data-centre leases and hosting"
     },
     {
-     "k": "Short-term contracts",
+     "k": "Optional: SpaceXAI beyond its minimums ($3.1B/month)",
      "tag": "E",
      "v": [
-      12.0,
-      0.0,
-      0.0,
+      25.2,
+      37.2,
+      33.0,
       0.0
-     ]
+     ],
+     "exit": true,
+     "outside": true,
+     "note": "Cancellable by either side on 90 days' notice after Jan/Mar 2027. Our reading: outside the $900.9B, which counts contracts cancellable within a year only at minimum payments. The filing does not say so outright."
     },
     {
-     "k": "No-fixed-dollar capacity (Google TPUs, AMD racks)",
+     "k": "No fixed price: Google TPUs, AMD racks",
      "tag": "E",
      "v": [
       3.0,
@@ -694,22 +822,30 @@
       26.0,
       33.0
      ],
-     "note": "mid-point of $150-175B, delivered 2027-2031"
+     "outside": true,
+     "note": "part of the $150-175B the filing leaves out of the $900.9B; pace is ours"
     }
    ],
    "total": [
-    96.4,
-    152.6,
-    172.8,
-    144.1
+    106.2,
+    156.2,
+    182.0,
+    158.1
    ],
    "exitable": [
-    37.2,
+    25.2,
     37.2,
     33.0,
     0.0
    ],
-   "method": "Filing table for fixed items; our spread for buckets the filing does not schedule (stated per row). Cross-check: the filing says $70.7B falls due in the 12 months after Sep 30, 2026."
+   "locked": [
+    78.0,
+    108.0,
+    123.0,
+    125.1
+   ],
+   "locked_q4_2026": 17.5,
+   "method": "The locked rows are tied to two totals in the filing: $70.7B due in the 12 months after Sep 30, 2026 and $451.6B due before 2031 (Q4-2026 to 2030: 17.5 + 78.0 + 108.0 + 123.0 + 125.1). How they split between rows is our estimate. SpaceXAI beyond its minimums and capacity with no fixed price sit outside the $900.9B."
   },
   "exits": [
    {
@@ -734,27 +870,27 @@
  "capacity_implied": [
   {
    "y": 2027,
-   "oblig": 96.4,
-   "rev_at_45pct": 214.2,
-   "rev_at_55pct": 175.3
+   "oblig": 106.2,
+   "rev_at_45pct": 236.0,
+   "rev_at_55pct": 193.1
   },
   {
    "y": 2028,
-   "oblig": 152.6,
-   "rev_at_45pct": 339.1,
-   "rev_at_55pct": 277.5
+   "oblig": 156.2,
+   "rev_at_45pct": 347.1,
+   "rev_at_55pct": 284.0
   },
   {
    "y": 2029,
-   "oblig": 172.8,
-   "rev_at_45pct": 384.0,
-   "rev_at_55pct": 314.2
+   "oblig": 182.0,
+   "rev_at_45pct": 404.4,
+   "rev_at_55pct": 330.9
   },
   {
    "y": 2030,
-   "oblig": 144.1,
-   "rev_at_45pct": 320.2,
-   "rev_at_55pct": 262.0
+   "oblig": 158.1,
+   "rev_at_45pct": 351.3,
+   "rev_at_55pct": 287.5
   }
  ],
  "scenarios": {
@@ -789,46 +925,46 @@
      {
       "y": 2027,
       "rev": 87.8,
-      "compute": 71.9,
-      "compute_pct": 82.0,
-      "oblig_min": 71.9,
+      "compute": 81.7,
+      "compute_pct": 93.0,
+      "oblig_min": 81.7,
       "opex": 24.6,
-      "fcf": -10.4,
-      "fcf_margin": -12.0
+      "fcf": -20.2,
+      "fcf_margin": -23.0
      },
      {
       "y": 2028,
       "rev": 92.2,
-      "compute": 105.5,
-      "compute_pct": 114.0,
-      "oblig_min": 105.5,
+      "compute": 109.1,
+      "compute_pct": 118.0,
+      "oblig_min": 109.1,
       "opex": 25.8,
-      "fcf": -40.9,
-      "fcf_margin": -44.0
+      "fcf": -44.5,
+      "fcf_margin": -48.0
      },
      {
       "y": 2029,
       "rev": 93.5,
-      "compute": 122.4,
-      "compute_pct": 131.0,
-      "oblig_min": 122.4,
+      "compute": 131.6,
+      "compute_pct": 141.0,
+      "oblig_min": 131.6,
       "opex": 25.3,
-      "fcf": -56.0,
-      "fcf_margin": -60.0
+      "fcf": -65.2,
+      "fcf_margin": -70.0
      },
      {
       "y": 2030,
       "rev": 93.9,
-      "compute": 123.2,
-      "compute_pct": 131.0,
-      "oblig_min": 123.2,
+      "compute": 137.2,
+      "compute_pct": 146.0,
+      "oblig_min": 137.2,
       "opex": 25.4,
-      "fcf": -56.5,
-      "fcf_margin": -60.0
+      "fcf": -70.5,
+      "fcf_margin": -75.0
      }
     ],
-    "cum_fcf_27_30": -163.8,
-    "cash_end_2030": 68.6
+    "cum_fcf_27_30": -200.4,
+    "cash_end_2030": 44.2
    },
    {
     "id": "base",
@@ -844,46 +980,46 @@
      {
       "y": 2027,
       "rev": 139.6,
-      "compute": 96.4,
-      "compute_pct": 69.0,
-      "oblig_min": 96.4,
+      "compute": 106.2,
+      "compute_pct": 76.0,
+      "oblig_min": 106.2,
       "opex": 36.3,
-      "fcf": 2.7,
-      "fcf_margin": 2.0
+      "fcf": -7.1,
+      "fcf_margin": -5.0
      },
      {
       "y": 2028,
       "rev": 239.3,
-      "compute": 152.6,
-      "compute_pct": 64.0,
-      "oblig_min": 152.6,
+      "compute": 156.2,
+      "compute_pct": 65.0,
+      "oblig_min": 156.2,
       "opex": 52.7,
-      "fcf": 26.9,
-      "fcf_margin": 11.0
+      "fcf": 23.3,
+      "fcf_margin": 10.0
      },
      {
       "y": 2029,
       "rev": 334.9,
-      "compute": 172.8,
-      "compute_pct": 52.0,
-      "oblig_min": 172.8,
+      "compute": 182.0,
+      "compute_pct": 54.0,
+      "oblig_min": 182.0,
       "opex": 67.0,
-      "fcf": 75.6,
-      "fcf_margin": 23.0
+      "fcf": 67.3,
+      "fcf_margin": 20.0
      },
      {
       "y": 2030,
       "rev": 412.4,
       "compute": 173.2,
       "compute_pct": 42.0,
-      "oblig_min": 144.1,
+      "oblig_min": 158.1,
       "opex": 74.2,
       "fcf": 127.9,
       "fcf_margin": 31.0
      }
     ],
-    "cum_fcf_27_30": 233.1,
-    "cash_end_2030": 465.5
+    "cum_fcf_27_30": 211.4,
+    "cash_end_2030": 456.0
    },
    {
     "id": "bull",
@@ -899,29 +1035,29 @@
      {
       "y": 2027,
       "rev": 153.6,
-      "compute": 96.4,
-      "compute_pct": 63.0,
-      "oblig_min": 96.4,
+      "compute": 106.2,
+      "compute_pct": 69.0,
+      "oblig_min": 106.2,
       "opex": 36.9,
-      "fcf": 15.8,
-      "fcf_margin": 10.0
+      "fcf": 6.0,
+      "fcf_margin": 4.0
      },
      {
       "y": 2028,
       "rev": 305.7,
-      "compute": 152.6,
-      "compute_pct": 50.0,
-      "oblig_min": 152.6,
+      "compute": 156.2,
+      "compute_pct": 51.0,
+      "oblig_min": 156.2,
       "opex": 61.1,
-      "fcf": 78.2,
-      "fcf_margin": 26.0
+      "fcf": 74.8,
+      "fcf_margin": 24.0
      },
      {
       "y": 2029,
       "rev": 496.2,
       "compute": 208.4,
       "compute_pct": 42.0,
-      "oblig_min": 172.8,
+      "oblig_min": 182.0,
       "opex": 89.3,
       "fcf": 153.8,
       "fcf_margin": 31.0
@@ -931,14 +1067,14 @@
       "rev": 697.1,
       "compute": 264.9,
       "compute_pct": 38.0,
-      "oblig_min": 144.1,
+      "oblig_min": 158.1,
       "opex": 111.5,
       "fcf": 242.0,
       "fcf_margin": 35.0
      }
     ],
-    "cum_fcf_27_30": 489.8,
-    "cash_end_2030": 722.2
+    "cum_fcf_27_30": 476.6,
+    "cash_end_2030": 721.2
    }
   ],
   "method": "Monthly run-rate growth starts at g0 in Nov-2026 and fades by a fixed share each month; compute = the larger of the minimum compute book and a target ratio of revenue; cash opex excludes stock comp and donation matching."
@@ -975,16 +1111,16 @@
    ]
   },
   "ref": {
-   "ev": 1434.4,
-   "fd_shares": 18.141,
+   "ev": 1435.7,
+   "fd_shares": 18.288,
    "fcf2030": 84.8,
-   "rev2030": 282.5,
+   "rev2030": 282.8,
    "t": 4.09
   },
   "reads": [
    {
     "id": "bear",
-    "fcf2030": -56.5,
+    "fcf2030": -70.5,
     "gap_pct": null,
     "read": "Demanding"
    },
@@ -1034,11 +1170,11 @@
  "kill": [
   {
    "k": "Run-rate below ~$100B by end-2027",
-   "why": "minimum compute ~$96B in 2027 and ~$153B in 2028 would exceed 100% of revenue without exits"
+   "why": "locked compute alone is ~$78B in 2027 and ~$108B in 2028, before SpaceXAI and unpriced capacity"
   },
   {
    "k": "Compute above 60% of revenue for two quarters",
-   "why": "the 2027-2029 compute book is sized for 2-3x today's revenue"
+   "why": "the 2027-2029 compute book is sized for roughly 2-4x today's run-rate"
   },
   {
    "k": "Another worldwide export restriction on a flagship model",
@@ -1082,9 +1218,9 @@
    "cat": "Balance sheet",
    "sev": 3,
    "val": 3,
-   "t": "Amazon's notes: a ~$126B liability that settles in shares",
+   "t": "Amazon's notes: about $110B still to settle in shares",
    "v": "1.55B shares",
-   "body": "Only 0.29B of 1.84B note shares converted at the IPO because of Amazon's 12% cap. The rest sit at fair value; each $1 move in ANT swings reported profit by ~$1.5B until they convert (quarterly, as the cap allows). Full conversion lifts Amazon from 14.6% to 23.6%.",
+   "body": "Carried at $130.5B on Sep 30 for 1.84B shares (about $70.91 each). 0.29B converted at the IPO because of Amazon's 12% cap, which leaves about $109.7B (our arithmetic from the pro forma balance sheet). They are marked to market: each $1 on ANT moves reported profit by about $1.5B, so if ANT ends 2026 at $91.88, Q4 would take a non-cash loss of roughly $36B (estimate). Full conversion lifts Amazon from 14.6% to 23.6%.",
    "src": [
     1
    ]
@@ -1119,7 +1255,7 @@
    "sev": 2,
    "val": 3,
    "t": "Fully diluted count is ~37% above the legal count",
-   "v": "13.2B -> ~18.1B",
+   "v": "13.4B -> ~18.3B",
    "body": "Options 1.77B (strike $2.91), RSUs 1.07B, Amazon-note shares 1.55B, donation-matching 0.58B. Reserves add 1.92B (up to +3.40B) for the 2026 plan and 0.93B for donation matching; the board can add share-price-linked gifts to the Public Benefit Fund (0.85B shares today).",
    "src": [
     1
@@ -1130,9 +1266,9 @@
    "cat": "Commitments",
    "sev": 3,
    "val": 3,
-   "t": "$900.9B of commitments against ~$232B of cash",
-   "v": "3.9x cash",
-   "body": "Plus $150-175B with no fixed dollar amount. $70.7B falls due in the next 12 months (87% of the $81B run-rate). Only $186.2B (21%) carries termination rights or conditions.",
+   "t": "$900.9B of commitments against ~$245B of cash",
+   "v": "3.7x cash",
+   "body": "$451.6B falls due before 2031 and $70.7B in the next 12 months (87% of the $81B run-rate). Another $150-175B has no fixed dollar amount. $186.2B (21%) carries termination rights or conditions that apply before a deal starts.",
    "src": [
     1
    ]
@@ -1234,16 +1370,29 @@
    ]
   },
   {
+   "id": "gm-scope",
+   "cat": "Costs",
+   "sev": 2,
+   "val": 3,
+   "t": "The 85.5% gross margin covers about a quarter of the compute bill",
+   "v": "$4.8B of $18.8B",
+   "body": "Cost of revenue ($4.8B) is mostly compute for paying customers. Compute for free users sits in sales and marketing; training, research and internal use sit in R&D ($19.2B, 58% of revenue). The gross margin shows what a paying customer earns, not what staying at the frontier costs.",
+   "src": [
+    1
+   ]
+  },
+  {
    "id": "vendor-gm",
    "cat": "Data",
    "sev": 1,
    "val": 3,
-   "t": "Data sites show a gross margin the company never reports",
-   "v": "48.6% (TV)",
-   "body": "TradingView's gross margin and quarterly gross profit for ANT are vendor constructions: the filing has no cost-of-revenue line.",
+   "t": "TradingView's gross margin mixes two definitions",
+   "v": "48.6% vs 85.5%",
+   "body": "Through Q2-2026 its gross profit is revenue less compute and personnel (Q2: 11,555 - 5,558 - 1,857 = 4,140, in $M). For Q3 it uses the filing's cost of revenue (2,432). The filing's 9M-2026 margin is 85.5%; other tabs on this site still show TradingView's 48.6%.",
    "src": [
     1,
-    5
+    5,
+    6
    ]
   },
   {
@@ -1268,7 +1417,7 @@
    "superseded": "from an older amendment; final filing differs",
    "overstated": "direction right, size too high",
    "misread": "number right, meaning wrong",
-   "not_in_filing": "not found in any filing",
+   "not_in_filing": "not found in the documents searched, or an outside estimate",
    "lane": "checked by a research lane"
   },
   "claims": [
@@ -1310,9 +1459,9 @@
     "id": 4,
     "topic": "Cash",
     "claim": "Greenshoe up to $12.2B (147M shares)",
-    "filing": "147,000,000 x $83 = $12.2B gross",
-    "status": "close",
-    "note": "Exercise not confirmed in any filing to Nov 25",
+    "filing": "Exercised in full: 147,000,000 shares (8-K, Item 8.01). IPO of 1,127M shares; $119.5B gross with the placement",
+    "status": "verified",
+    "note": "",
     "src": [
      1,
      4
@@ -1344,9 +1493,9 @@
     "id": 7,
     "topic": "Cash",
     "claim": "~$250B+ cash after the IPO",
-    "filing": "Pro forma as adjusted cash + STI $232.4B; about $244B if the greenshoe is exercised",
-    "status": "overstated",
-    "note": "Adds undrawn credit lines and 9M cash flow already inside the $131.8B",
+    "filing": "About $244.6B pro forma: $232.4B as adjusted + $12.2B greenshoe",
+    "status": "close",
+    "note": "About 2% above the pro-forma figure; undrawn credit lines are not cash",
     "src": [
      1
     ]
@@ -1390,7 +1539,7 @@
     "claim": "Gave up 5-7% of 9M revenue (~$1.7-2.3B) by cutting off rule-breaking customers",
     "filing": "Revenue FROM customers later found breaking usage terms was ~5-7% of 9M revenue, booked before access was cut",
     "status": "misread",
-    "note": "It is inside reported revenue and expected to fall after the Aug-Sep 2026 enforcement: a quality-of-revenue item, not revenue forgone",
+    "note": "The size is right. It is inside reported revenue (and the run-rate), so it is a headwind still to come after the Aug-Sep 2026 enforcement, not revenue already given up",
     "src": [
      1
     ]
@@ -1432,9 +1581,9 @@
     "id": 15,
     "topic": "Revenue",
     "claim": ">50% of enterprise customers use API + a product (30% in Q4-2025)",
-    "filing": "Not found in the 424B4",
-    "status": "not_in_filing",
-    "note": "Possibly roadshow material",
+    "filing": "Over 50% of $100k+ customers used Claude Platform and at least one app in Q3-2026, up from ~30% in Q4-2025",
+    "status": "verified",
+    "note": "The filing's measure is customers paying $100k+ a year",
     "src": [
      1
     ]
@@ -1454,35 +1603,35 @@
     "id": 17,
     "topic": "Costs",
     "claim": "R&D $2.3B (2024) -> $6.3B (2025) -> $19.2B 9M-2026 ($9.5B Q3)",
-    "filing": "No R&D line: Anthropic reports costs by type (compute, personnel, sales/partners, other)",
-    "status": "not_in_filing",
-    "note": "Likely a data vendor's re-classification",
+    "filing": "R&D (Note 8): $2,275M (2024), $6,338M (2025), $19,240M (9M-2026); Q3-2026 $9,499M = $19,240M less $9,741M in the first half",
+    "status": "verified",
+    "note": "R&D includes the compute for training, research and internal use",
     "src": [
-     1
+     1,
+     6
     ]
    },
    {
     "id": 18,
     "topic": "Margins",
     "claim": "Inference gross margin 85% across 9M-2026",
-    "filing": "No gross or inference margin in S-1/A1, A2, A3 or the 424B4",
-    "status": "not_in_filing",
-    "note": "Compute and infrastructure (training + inference) = 57% of 9M revenue; Q3 58%",
+    "filing": "85.5%: cost of revenue $4,812M on revenue $33,242M (Note 8)",
+    "status": "verified",
+    "note": "The filing gives both numbers, not the percentage. Compute for free users sits in sales and marketing, so serving everyone costs more than this margin shows",
     "src": [
-     1,
-     2,
-     3
+     1
     ]
    },
    {
     "id": 19,
     "topic": "Margins",
     "claim": "Q3-2026 adjusted operating margin 15%",
-    "filing": "9M-2026 adjusted operating margin 12% (disclosed); Q3 not tabulated",
-    "status": "close",
-    "note": "Derived Q3 ~13-15% (op. loss -$567M + SBC $1.1B + donation-matching charge)",
+    "filing": "15% in Q3-2026 (19% in Q2, -13% in Q1), from the quarterly reconciliation",
+    "status": "verified",
+    "note": "",
     "src": [
-     1
+     1,
+     7
     ]
    },
    {
@@ -1525,7 +1674,7 @@
     "claim": "$213.8B (24%) cancellable or contingent",
     "filing": "Final filing: $186.2B (21%) subject to termination rights or contingent conditions",
     "status": "superseded",
-    "note": "",
+    "note": "Found in the Nov 2 amendment. It covers rights or conditions that apply before a deal starts",
     "src": [
      1
     ]
@@ -1592,7 +1741,7 @@
     "claim": "Microsoft Azure at least ~$44.9B (Nov 2026 - Jun 2033)",
     "filing": "At least $47.2B, up to $49.2B (amended through Nov 2026)",
     "status": "superseded",
-    "note": "",
+    "note": "$44.9B is in the original S-1 and the Nov 2 amendment",
     "src": [
      1
     ]
@@ -1612,12 +1761,13 @@
     "id": 31,
     "topic": "Commitments",
     "claim": "$447.5B due before end-2030; $69.8B in the next 12 months",
-    "filing": "Both in S-1/A1; the final filing says $70.7B in the next 12 months",
+    "filing": "Final filing: $451.6B before end-2030 and $70.7B in the next 12 months",
     "status": "superseded",
-    "note": "",
+    "note": "The write-up used the Nov 2 amendment",
     "src": [
      1,
-     2
+     2,
+     7
     ]
    },
    {
@@ -1635,9 +1785,9 @@
     "id": 33,
     "topic": "Valuation",
     "claim": "Market cap ~$1.50T at $83, ~$1.65T at $91.88 (fully diluted)",
-    "filing": "Legal shares 13.22B (13.37B with greenshoe): $1.10T at $83, $1.23T at $91.88; fully diluted ~18.3B: $1.52T / $1.68T",
+    "filing": "Legal shares 13.37B after the greenshoe: $1.11T at $83, $1.23T at $91.88; fully diluted ~18.3B: $1.52T / $1.68T",
     "status": "close",
-    "note": "Write-up uses fully diluted shares (options, RSUs, Amazon-note shares, donation-matching obligation)",
+    "note": "The write-up labels its figure fully diluted",
     "src": [
      1,
      5
@@ -1647,7 +1797,7 @@
     "id": 34,
     "topic": "Valuation",
     "claim": "EV ~$1.40T at $91.88 / ~$1.25T at $83",
-    "filing": "Fully diluted cap minus ~$232-244B pro-forma cash: ~$1.44T / ~$1.28T",
+    "filing": "Fully diluted value less ~$244.6B cash: about $1.44T at $91.88 and $1.27T at $83",
     "status": "close",
     "note": "",
     "src": [
@@ -1721,6 +1871,26 @@
     "src": [
      1
     ]
+   },
+   {
+    "id": 42,
+    "topic": "Commitments",
+    "claim": "SpaceXAI is the largest part of the cancellable-or-contingent bucket",
+    "filing": "Only $4.2B of that bucket falls due in the next 12 months; SpaceXAI alone runs ~$3.1B a month",
+    "status": "misread",
+    "note": "Our inference: the bucket covers deals not yet started, and SpaceXAI has started. Contracts cancellable within a year are counted only at minimum payments ($17.4B)",
+    "src": [
+     1
+    ]
+   },
+   {
+    "id": 43,
+    "topic": "Margins",
+    "claim": "Anthropic's long-term target for partner fees is 7-10% of revenue",
+    "filing": "",
+    "status": "not_in_filing",
+    "note": "Not found in the prospectus, the original S-1 or the roadshow deck filed Nov 10; other roadshow material was not checked",
+    "src": []
    }
   ]
  },
@@ -1759,6 +1929,20 @@
    "u": "https://www.tradingview.com/symbols/NASDAQ-ANT/",
    "d": "2026-11-27",
    "kind": "data"
+  },
+  {
+   "id": 6,
+   "t": "Anthropic, PBC Form S-1 (original)",
+   "u": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm",
+   "d": "2026-10-26",
+   "kind": "filing"
+  },
+  {
+   "id": 7,
+   "t": "Anthropic, PBC free writing prospectus (IPO website, roadshow deck)",
+   "u": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072949/anthropicpbc-fwpipowebsi.htm",
+   "d": "2026-11-10",
+   "kind": "filing"
   }
  ],
  "peers": {
@@ -1851,31 +2035,31 @@
     "k": "Gross margin",
     "unit": "%",
     "a": {
-     "v": null,
+     "v": 85.5,
      "d": "9M-2026",
-     "tag": "R",
-     "note": "not reported; compute (training + serving) = 57% of revenue"
+     "tag": "E",
+     "note": "revenue less cost of revenue (Note 8); compute for free users is booked in sales and marketing"
     },
     "b": {
      "v": 39,
      "unit": "%",
      "d": "2026-Q1",
      "tag": "P",
-     "note": "The Information via The Decoder",
+     "note": "press; its definition may count free users differently",
      "src": [
       "https://the-decoder.com/openai-tripled-revenue-to-5-7-billion-in-q1-but-burned-through-3-7-billion-to-get-there/"
      ]
     },
-    "hi": null
+    "hi": "a"
    },
    {
     "k": "Operating margin",
     "unit": "%",
     "a": {
-     "v": 12,
-     "d": "9M-2026",
+     "v": 15,
+     "d": "Q3-2026",
      "tag": "R",
-     "note": "adjusted; GAAP -4%"
+     "note": "adjusted (12% for 9M-2026); GAAP -3% in Q3"
     },
     "b": {
      "v": -163,
@@ -1909,9 +2093,10 @@
     "k": "Cash",
     "unit": "$bn",
     "a": {
-     "v": 232.4,
-     "d": "pro forma Sep-2026",
-     "tag": "R"
+     "v": 244.6,
+     "d": "pro forma, with the greenshoe",
+     "tag": "E",
+     "note": "$232.4B pro forma as adjusted + $12.2B greenshoe"
     },
     "b": {
      "v": 73,
@@ -1948,7 +2133,7 @@
     "a": {
      "v": null,
      "tag": "E",
-     "note": "not disclosed; our base case: +$233B over 2027-30"
+     "note": "not disclosed; our base case: +211B over 2027-30"
     },
     "b": {
      "v": -278,
@@ -1962,7 +2147,7 @@
     "k": "Valuation",
     "unit": "$bn",
     "a": {
-     "v": 1667,
+     "v": 1680,
      "d": "2026-11-27",
      "tag": "E",
      "note": "fully diluted at the close; legal shares: $1.23T"

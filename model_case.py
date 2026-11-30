@@ -16,27 +16,27 @@ r1 = lambda x, n=1: None if x is None else round(x, n)
 REF_PRICE, REF_DATE = 91.88, '2026-11-27'
 price = {
     'ref_price': REF_PRICE, 'ref_date': REF_DATE, 'ipo_price': 83.0,
-    'shares_legal': SH['total_post'] / 1e9, 'shares_legal_shoe': SH['total_post_shoe'] / 1e9,
+    'shares_legal': SH['total_post_shoe'] / 1e9, 'shares_legal_shoe': SH['total_post_shoe'] / 1e9,
     'fd_parts': [   # build: options use the treasury method at the live price
-        {'k': 'Shares outstanding after the IPO and placement', 'v': SH['total_post'] / 1e9, 'tag': 'R'},
+        {'k': 'Shares outstanding after the IPO, greenshoe and placement', 'v': SH['total_post_shoe'] / 1e9, 'tag': 'R'},
         {'k': 'Stock options', 'v': SH['options'] / 1e9, 'strike': SH['options_waep'], 'tsm': True, 'tag': 'R',
          'note': 'treasury method at the live price (average strike $2.91)'},
         {'k': 'Unvested RSUs (incl. grants after Sep 30)', 'v': (SH['rsus_unvested'] + SH['rsus_post_sep30']) / 1e9, 'tag': 'R'},
         {'k': 'Amazon notes not yet converted (12% ownership cap)', 'v': SH['amazon_notes_shares_unconverted'] / 1e9, 'tag': 'R'},
         {'k': 'Donation-matching obligation + November issuance', 'v': (SH['vested_matching_obligation_class_n'] + SH['matching_issuance_post_sep30']) / 1e9, 'tag': 'R'},
     ],
-    'shoe_shares': 0.147, 'shoe_cash': 12.2,
-    'net_cash': bn(BS['cash_sti'][2]), 'net_cash_note': 'Pro forma as adjusted cash + short-term investments (IPO + placement, after $4.3B RSU tax); '
+    'shoe_shares': None, 'shoe_cash': None,      # exercised in full (8-K item 8.01): already in the share count and cash
+    'net_cash': round(bn(BS['cash_sti'][2]) + 12.2, 2), 'net_cash_note': 'Pro forma as adjusted cash + short-term investments ($232.4B: IPO + placement, after $4.3B RSU tax) plus $12.2B from the greenshoe, exercised in full; '
         'no drawn debt; Amazon notes counted as shares; finance leases ($1.95B) ignored',
     'note': 'Public Benefit Fund shares (0.85B Class N) are legally outstanding but held by a subsidiary; counted here because the plan is to give them away.',
 }
 
 
-def fd_shares(p, shoe=False):
+def fd_shares(p):
     s = 0.0
     for x in price['fd_parts']:
         s += x['v'] * (1 - x['strike'] / p) if x.get('tsm') else x['v']
-    return s + (price['shoe_shares'] if shoe else 0.0)
+    return s
 
 
 # ---------------------------------------------------------------- unit economics (R)
@@ -51,20 +51,33 @@ per_dollar = {
         {'k': 'Donation matching in shares (non-cash)', 'v': A['noncash_charity'][4] / rev9, 'kind': 'noncash'},
     ],
     'gaap_op_margin': A['op_income'][4] / rev9, 'adj_op_margin': A['adj_op_income'][4] / rev9,
-    'note': 'Anthropic reports costs by type, with no cost-of-revenue line: compute covers training AND serving.',
+    'note': 'By type of cost. Compute here covers serving customers, free users, training and internal use. By function (Note 8), cost of revenue is only $0.14 of each $1: an 85.5% gross margin.',
 }
 qcols = Q['cols']
 qser = {k: [bn(v) for v in Q[k]] for k in ('revenue', 'compute_infra', 'personnel', 'sales_mkt_partners', 'other_opadmin', 'op_income', 'net_income', 'sbc', 'fv_change_notes', 'other_income')}
 qser['rev_per_compute'] = [r1(a / b, 2) for a, b in zip(Q['revenue'], Q['compute_infra'])]
 qser['compute_pct'] = Q['compute_pct_rev']
 qser['smp_pct'] = Q['smp_pct_rev']
-qser['op_margin_pct'] = Q['op_margin_pct']
+qser['op_margin_pct'] = Q['op_margin_pct']; qser['adj_op_margin_pct'] = Q['adj_op_margin_pct']
 qser['qoq_pct'] = [None] + [r1((b / a - 1) * 100, 0) for a, b in zip(Q['revenue'], Q['revenue'][1:])]
+FN = S1['functional']; H1 = FN['h1_26']; QREV = Q['revenue']
+gm = lambda rev, cor: r1((1 - cor / rev) * 100, 1)
+q3 = {k: FN[k][4] - H1[k] for k in ('cost_of_revenue', 'rnd', 'sales_marketing', 'ga')}
+assert sum(q3.values()) == Q['total_opex'][6], 'Q3 by function must equal reported Q3 operating costs'
+functional = {'cols': ['2023', '2024', '2025', '9M-2026'], 'rows': [
+        {'k': 'Cost of revenue', 'v': [bn(FN['cost_of_revenue'][i]) for i in (0, 1, 2, 4)]}, {'k': 'R&D', 'v': [bn(FN['rnd'][i]) for i in (0, 1, 2, 4)]},
+        {'k': 'Sales and marketing', 'v': [bn(FN['sales_marketing'][i]) for i in (0, 1, 2, 4)]}, {'k': 'General and administrative', 'v': [bn(FN['ga'][i]) for i in (0, 1, 2, 4)]}],
+    'gross_margin_pct': [gm(A['revenue'][i], FN['cost_of_revenue'][i]) for i in (0, 1, 2, 4)],
+    'gm_recent': [{'p': 'H1-2026', 'v': gm(QREV[4] + QREV[5], H1['cost_of_revenue'])}, {'p': 'Q3-2026', 'v': gm(QREV[6], q3['cost_of_revenue'])}],
+    'per_dollar_9m26': [{'k': k2, 'v': round(FN[k1][4] / rev9, 4)} for k1, k2 in (('cost_of_revenue', 'Cost of revenue'), ('rnd', 'R&D'), ('sales_marketing', 'Sales and marketing'), ('ga', 'General and administrative'))],
+    'q3_26': {k: bn(v) for k, v in q3.items()}, 'tag': 'R', 'note': FN['note'], 'src': [1, 6]}
 kpis = [
+    {'k': 'Gross margin', 'v': gm(rev9, FN['cost_of_revenue'][4]), 'unit': '%', 'd': '9M-2026', 'tag': 'E', 'note': '1 - cost of revenue $4.8B / revenue $33.2B (Note 8). 39.5% in 2025, 85.7% in Q3-2026. Compute for free users is booked in sales and marketing, so serving every user costs more', 'src': [1, 6]},
+    {'k': 'R&D as a share of revenue', 'v': r1(FN['rnd'][4] / rev9 * 100, 0), 'unit': '%', 'd': '9M-2026', 'tag': 'E', 'note': '$19.2B, mostly compute for training, research and internal use; $9.5B in Q3 alone', 'src': [1, 6]},
     {'k': 'Run-rate revenue', 'v': 81, 'unit': '$bn', 'd': '2026-10-31', 'tag': 'R', 'note': 'Up $10B in October. Trailing-28-day usage x13 + monthly subscriptions x12; not GAAP', 'src': [1]},
     {'k': '9M-2026 revenue', 'v': 33.242, 'unit': '$bn', 'd': '2026-09-30', 'tag': 'R', 'note': '+1,206% vs 9M-2025 ($2.545B)', 'src': [1]},
     {'k': 'Revenue per $1 of compute', 'v': r1(Q['revenue'][-1] / Q['compute_infra'][-1], 2), 'unit': 'x', 'd': 'Q3-2026', 'tag': 'E', 'note': 'Revenue / compute and infrastructure; was 0.40x in Q1-2025, 2.08x in Q2-2026', 'src': [1]},
-    {'k': 'Adjusted operating margin', 'v': 12, 'unit': '%', 'd': '9M-2026', 'tag': 'R', 'note': 'GAAP operating margin -4% (excludes stock comp, donation matching, Bartz)', 'src': [1]},
+    {'k': 'Adjusted operating margin', 'v': 15, 'unit': '%', 'd': 'Q3-2026', 'tag': 'R', 'note': '19% in Q2, -13% in Q1; 12% for 9M-2026 (GAAP: -4%). Excludes stock comp, donation matching and Bartz', 'src': [1]},
     {'k': 'Operating cash flow', 'v': 6.569, 'unit': '$bn', 'd': '9M-2026', 'tag': 'R', 'note': 'First positive period; -$2.6B in 2025', 'src': [1]},
     {'k': 'Net revenue retention', 'v': 900, 'unit': '%', 'd': '2026-09-30', 'tag': 'R', 'note': 'Existing customers spend 9x what they spent a year earlier', 'src': [1]},
     {'k': 'Customers paying $100k+ a year', 'v': 11900, 'unit': '', 'd': '2026-09-30', 'tag': 'R', 'note': '950 a year earlier; 1,900 at $1M+; ~250 at $10M+', 'src': [1]},
@@ -90,27 +103,33 @@ unfixed = {'lo': 150, 'hi': 175, 'tag': 'R', 'note': 'Arrangements with no fixed
 YRS = [2027, 2028, 2029, 2030]
 oblig_rows = [
     {'k': 'Fixed schedule (filing table)', 'tag': 'R', 'v': [29.2, 44.4, 47.8, 45.1]},
-    {'k': 'SpaceXAI GPUs at $3.1B/month to the $120.5B cap', 'tag': 'E', 'v': [37.2, 37.2, 33.0, 0.0], 'exit': True,
-     'note': 'cancellable by either side on 90 days\' notice after Jan/Mar 2027'},
-    {'k': 'Broadcom TPU finance leases ($161.2B over 5 years)', 'tag': 'E', 'v': [8.0, 32.0, 32.0, 32.0], 'note': 'ramp as racks go live 2026-2028'},
-    {'k': 'Other signed leases not yet started (~$290B)', 'tag': 'E', 'v': [4.0, 18.0, 23.0, 23.0], 'note': '~12-13 years average term'},
-    {'k': 'Signed after Sep 30 ($105.7B)', 'tag': 'E', 'v': [3.0, 10.0, 11.0, 11.0], 'note': '~10 years'},
-    {'k': 'Short-term contracts', 'tag': 'E', 'v': [12.0, 0.0, 0.0, 0.0]},
-    {'k': 'No-fixed-dollar capacity (Google TPUs, AMD racks)', 'tag': 'E', 'v': [3.0, 11.0, 26.0, 33.0], 'note': 'mid-point of $150-175B, delivered 2027-2031'},
+    {'k': 'Short-term contracts, incl. SpaceXAI minimums', 'tag': 'E', 'v': [12.0, 0.0, 0.0, 0.0], 'note': 'half of the $24.0B short-term line; the other half falls in Q4-2026'},
+    {'k': 'Broadcom TPU finance leases ($161.2B over 5 years)', 'tag': 'E', 'v': [12.0, 28.0, 32.2, 32.2], 'note': 'ramp as racks go live 2026-2028'},
+    {'k': 'Other signed leases not yet started (~$290B)', 'tag': 'E', 'v': [12.5, 20.0, 25.0, 27.8], 'note': 'start 2026-2028, long terms'},
+    {'k': 'Signed after Sep 30 ($105.7B)', 'tag': 'E', 'v': [12.3, 15.6, 18.0, 20.0], 'note': 'data-centre leases and hosting'},
+    {'k': 'Optional: SpaceXAI beyond its minimums ($3.1B/month)', 'tag': 'E', 'v': [25.2, 37.2, 33.0, 0.0], 'exit': True, 'outside': True,
+     'note': 'Cancellable by either side on 90 days\' notice after Jan/Mar 2027. Our reading: outside the $900.9B, which counts contracts cancellable within a year only at minimum payments. The filing does not say so outright.'},
+    {'k': 'No fixed price: Google TPUs, AMD racks', 'tag': 'E', 'v': [3.0, 11.0, 26.0, 33.0], 'outside': True, 'note': 'part of the $150-175B the filing leaves out of the $900.9B; pace is ours'},
 ]
+LOCKED_Q4_26, LOCKED_2027_Q = 17.5, [17.6, 17.7, 17.9, 24.8]
+locked = [round(sum(r['v'][i] for r in oblig_rows if not r.get('outside')), 1) for i in range(4)]
+assert abs(sum(LOCKED_2027_Q) - locked[0]) < 0.05, 'the 2027 quarters must add up to the 2027 locked total'
+assert abs(LOCKED_Q4_26 + sum(locked) - bn(CM['before_2031_usd_m'])) < 0.06, 'locked book must equal the filing total due before 2031'
+assert abs(LOCKED_Q4_26 + sum(LOCKED_2027_Q[:3]) - bn(CM['next_12m_usd_m'])) < 0.06, 'locked book must equal the filing total due in 12 months'
 oblig_total = [round(sum(r['v'][i] for r in oblig_rows), 1) for i in range(4)]
 oblig_exitable = [r['v'] for r in oblig_rows if r.get('exit')][0]
 commit = {
     'total': bn(CM['aggregate_usd_m']), 'total_first_amend': bn(CM['aggregate_s1a1_usd_m']), 'buckets': buckets, 'bucket_sum': round(agg_check, 1),
-    'unfixed': unfixed, 'terminable': bn(CM['terminable_or_contingent_usd_m']), 'next12': bn(CM['next_12m_usd_m']), 'next12_contingent': bn(CM['next_12m_contingent_usd_m']),
+    'unfixed': unfixed, 'before_2031': bn(CM['before_2031_usd_m']), 'terminable': bn(CM['terminable_or_contingent_usd_m']), 'next12': bn(CM['next_12m_usd_m']), 'next12_contingent': bn(CM['next_12m_contingent_usd_m']),
     'table': {'cols': T['cols'], 'rows': [{'k': 'Purchase commitments', 'v': [bn(x) for x in T['purchase_commitments']]},
                                            {'k': 'Operating leases', 'v': [bn(x) for x in T['operating_leases']]},
                                            {'k': 'Finance leases', 'v': [bn(x) for x in T['finance_leases']]}],
               'total': [bn(x) for x in T['total']], 'tag': 'R'},
     'ledger': named,
-    'annual': {'years': YRS, 'rows': oblig_rows, 'total': oblig_total, 'exitable': oblig_exitable,
-               'method': 'Filing table for fixed items; our spread for buckets the filing does not schedule (stated per row). '
-                         'Cross-check: the filing says $70.7B falls due in the 12 months after Sep 30, 2026.'},
+    'annual': {'years': YRS, 'rows': oblig_rows, 'total': oblig_total, 'exitable': oblig_exitable, 'locked': locked, 'locked_q4_2026': LOCKED_Q4_26,
+               'method': 'The locked rows are tied to two totals in the filing: $70.7B due in the 12 months after Sep 30, 2026 and $451.6B due before 2031 '
+                         '(Q4-2026 to 2030: 17.5 + 78.0 + 108.0 + 123.0 + 125.1). How they split between rows is our estimate. SpaceXAI beyond its minimums '
+                         'and capacity with no fixed price sit outside the $900.9B.'},
     'exits': [
         {'d': '2027-01', 'k': 'SpaceXAI first agreement leaves its non-cancellable period', 'v': None},
         {'d': '2027-03', 'k': 'All SpaceXAI agreements cancellable on 90 days\' notice (~$37B a year)', 'v': 37.2},
@@ -169,7 +188,7 @@ for sid, c in SCEN.items():
         if c['cut_spacex']:
             cut_from = ym(c['cut_spacex'])
             frac = max(0.0, min(1.0, (y + 1) - cut_from))       # share of year y after the exit
-            oblig -= oblig_exitable[i] * frac
+            oblig -= min(oblig_exitable[i], 37.2 * frac)      # $3.1B a month after the exit, capped at the optional layer
         lv = c.get('levers') or {}
         if lv:                                                   # managed bear: end Lambda's terminable deal, defer part of the unfixed capacity
             oblig -= lv['lambda_cut'][i]
@@ -193,11 +212,11 @@ cap_implied = [{'y': y, 'oblig': oblig_total[i], 'rev_at_45pct': r1(oblig_total[
 
 
 # ---------------------------------------------------------------- what the price implies (reference; build + browser recompute live)
-def implied(p, r=0.10, exit_mult=25.0, fcf_margin=0.30, shoe=False, t_years=None):
-    ev = fd_shares(p, shoe) * p - (price['net_cash'] + (price['shoe_cash'] if shoe else 0))
+def implied(p, r=0.10, exit_mult=25.0, fcf_margin=0.30, t_years=None):
+    ev = fd_shares(p) * p - price['net_cash']
     t = t_years if t_years is not None else (2031.0 - ym('2026-11') - 27 / 365.0)   # to 2030-12-31
     fcf30 = ev * (1 + r) ** t / exit_mult
-    return {'ev': r1(ev), 'fd_shares': r1(fd_shares(p, shoe), 3), 'fcf2030': r1(fcf30), 'rev2030': r1(fcf30 / fcf_margin), 't': r1(t, 2)}
+    return {'ev': r1(ev), 'fd_shares': r1(fd_shares(p), 3), 'fcf2030': r1(fcf30), 'rev2030': r1(fcf30 / fcf_margin), 't': r1(t, 2)}
 
 
 imp = implied(REF_PRICE)
@@ -226,8 +245,8 @@ must = [
     {'k': 'The frontier lead holds', 'v': 'open-weight models trail; distillation curbed since Aug-Sep 2026', 'watch': 'AA Intelligence Index gap; price of rival frontier tokens'},
 ]
 kill = [
-    {'k': 'Run-rate below ~$100B by end-2027', 'why': 'minimum compute ~$96B in 2027 and ~$153B in 2028 would exceed 100% of revenue without exits'},
-    {'k': 'Compute above 60% of revenue for two quarters', 'why': 'the 2027-2029 compute book is sized for 2-3x today\'s revenue'},
+    {'k': 'Run-rate below ~$100B by end-2027', 'why': f'locked compute alone is ~${locked[0]:.0f}B in 2027 and ~${locked[1]:.0f}B in 2028, before SpaceXAI and unpriced capacity'},
+    {'k': 'Compute above 60% of revenue for two quarters', 'why': 'the 2027-2029 compute book is sized for roughly 2-4x today\'s run-rate'},
     {'k': 'Another worldwide export restriction on a flagship model', 'why': 'June 2026: Fable 5 and Mythos 5 were switched off for every customer until lifted'},
     {'k': 'A top-5 customer leaves', 'why': 'top five = 25% of 9M revenue; many on short contracts and funded by venture capital'},
 ]
@@ -241,9 +260,10 @@ watch = [
 
 # ---------------------------------------------------------------- statement and balance-sheet gaps (validity x severity 1-3)
 gaps = [
-    {'id': 'amazon-notes', 'cat': 'Balance sheet', 'sev': 3, 'val': 3, 't': 'Amazon\'s notes: a ~$126B liability that settles in shares',
-     'v': '1.55B shares', 'body': 'Only 0.29B of 1.84B note shares converted at the IPO because of Amazon\'s 12% cap. The rest sit at fair value; each $1 move in ANT '
-     'swings reported profit by ~$1.5B until they convert (quarterly, as the cap allows). Full conversion lifts Amazon from 14.6% to 23.6%.', 'src': [1]},
+    {'id': 'amazon-notes', 'cat': 'Balance sheet', 'sev': 3, 'val': 3, 't': 'Amazon\'s notes: about $110B still to settle in shares',
+     'v': '1.55B shares', 'body': 'Carried at $130.5B on Sep 30 for 1.84B shares (about $70.91 each). 0.29B converted at the IPO because of Amazon\'s 12% cap, which leaves '
+     'about $109.7B (our arithmetic from the pro forma balance sheet). They are marked to market: each $1 on ANT moves reported profit by about $1.5B, so if ANT ends 2026 at '
+     '$91.88, Q4 would take a non-cash loss of roughly $36B (estimate). Full conversion lifts Amazon from 14.6% to 23.6%.', 'src': [1]},
     {'id': 'gaap-gap', 'cat': 'Income statement', 'sev': 2, 'val': 3, 't': 'GAAP loss -$104B vs adjusted profit +$5.6B (9M-2026)',
      'v': '-$110B gap', 'body': 'Fair-value markups on convertible notes (-$94.3B), partner-financing marks (-$10.3B), stock comp (-$3.3B) and '
      'donation matching in shares (-$2.1B). Non-cash, but EPS and P/E on data sites are meaningless until the notes convert.', 'src': [1]},
@@ -251,11 +271,11 @@ gaps = [
      'v': '$14.7B + $24.1B', 'body': '$14.7B for RSUs modified at the $83 IPO price, $7.5B performance-condition catch-up, then $24.1B unrecognized over ~2 years '
      'plus $1.8B on options. Cash cost: $4.3B of RSU withholding tax paid from IPO cash.', 'src': [1]},
     {'id': 'dilution', 'cat': 'Share count', 'sev': 2, 'val': 3, 't': 'Fully diluted count is ~37% above the legal count',
-     'v': '13.2B -> ~18.1B', 'body': 'Options 1.77B (strike $2.91), RSUs 1.07B, Amazon-note shares 1.55B, donation-matching 0.58B. Reserves add 1.92B (up to +3.40B) for the '
+     'v': '13.4B -> ~18.3B', 'body': 'Options 1.77B (strike $2.91), RSUs 1.07B, Amazon-note shares 1.55B, donation-matching 0.58B. Reserves add 1.92B (up to +3.40B) for the '
      '2026 plan and 0.93B for donation matching; the board can add share-price-linked gifts to the Public Benefit Fund (0.85B shares today).', 'src': [1]},
-    {'id': 'commit-vs-cash', 'cat': 'Commitments', 'sev': 3, 'val': 3, 't': '$900.9B of commitments against ~$232B of cash',
-     'v': '3.9x cash', 'body': 'Plus $150-175B with no fixed dollar amount. $70.7B falls due in the next 12 months (87% of the $81B run-rate). '
-     'Only $186.2B (21%) carries termination rights or conditions.', 'src': [1]},
+    {'id': 'commit-vs-cash', 'cat': 'Commitments', 'sev': 3, 'val': 3, 't': '$900.9B of commitments against ~$245B of cash',
+     'v': '3.7x cash', 'body': '$451.6B falls due before 2031 and $70.7B in the next 12 months (87% of the $81B run-rate). Another $150-175B has no fixed dollar amount. '
+     '$186.2B (21%) carries termination rights or conditions that apply before a deal starts.', 'src': [1]},
     {'id': 'off-bs', 'cat': 'Balance sheet', 'sev': 2, 'val': 3, 't': '$451B of signed leases are not on the balance sheet yet',
      'v': '$451.2B', 'body': 'They start 2026-2028 and will arrive as lease liabilities; the Broadcom TPU leases ($161.2B) are finance leases (debt-like), held in two '
      'subsidiaries, guaranteed by the parent, with cross-default clauses and cash deposits for Broadcom.', 'src': [1]},
@@ -275,8 +295,12 @@ gaps = [
      'v': 'Fable 5, Mythos 5', 'body': 'US Commerce imposed worldwide export restrictions; Anthropic disabled both for every customer until safeguards were updated and the rule lifted.', 'src': [1]},
     {'id': 'governance', 'cat': 'Governance', 'sev': 1, 'val': 3, 't': 'Founders hold 50.1% of votes through one share',
      'v': 'Class F', 'body': 'Public benefit corporation; the Long-Term Benefit Trust (Class T) elects its own directors; Nasdaq "controlled company"; Amazon and Google hold non-voting Class N.', 'src': [1]},
-    {'id': 'vendor-gm', 'cat': 'Data', 'sev': 1, 'val': 3, 't': 'Data sites show a gross margin the company never reports',
-     'v': '48.6% (TV)', 'body': 'TradingView\'s gross margin and quarterly gross profit for ANT are vendor constructions: the filing has no cost-of-revenue line.', 'src': [1, 5]},
+    {'id': 'gm-scope', 'cat': 'Costs', 'sev': 2, 'val': 3, 't': 'The 85.5% gross margin covers about a quarter of the compute bill',
+     'v': '$4.8B of $18.8B', 'body': 'Cost of revenue ($4.8B) is mostly compute for paying customers. Compute for free users sits in sales and marketing; training, research and '
+     'internal use sit in R&D ($19.2B, 58% of revenue). The gross margin shows what a paying customer earns, not what staying at the frontier costs.', 'src': [1]},
+    {'id': 'vendor-gm', 'cat': 'Data', 'sev': 1, 'val': 3, 't': 'TradingView\'s gross margin mixes two definitions',
+     'v': '48.6% vs 85.5%', 'body': 'Through Q2-2026 its gross profit is revenue less compute and personnel (Q2: 11,555 - 5,558 - 1,857 = 4,140, in $M). For Q3 it uses the filing\'s cost of '
+     'revenue (2,432). The filing\'s 9M-2026 margin is 85.5%; other tabs on this site still show TradingView\'s 48.6%.', 'src': [1, 5, 6]},
     {'id': 'lockup', 'cat': 'Supply', 'sev': 2, 'val': 3, 't': 'Lock-ups end May and Nov 2027; placement shares are free now',
      'v': '3.7B early', 'body': '180 days for most holders (to 2027-05-17), 365 for founders and >0.5% holders; 3.7B shares may be released early; the 313M placement '
      'shares carry no lock-up.', 'src': [1]},
@@ -287,7 +311,7 @@ claims = CL
 case = {
     'schema': 'case-v1', 's': 'ANT', 'name': 'Anthropic, PBC', 'as_of': '2026-11-30', 'cur': 'USD', 'units': '$bn unless stated',
     'basis': {'filing': 'Final prospectus (424B4) dated 2026-11-18', 'period': 'through 2026-09-30, run-rate to 2026-10-31', 'next_report': '2027-02-24'},
-    'price': price, 'unit_econ': {'per_dollar': per_dollar, 'quarters': {'cols': qcols, **qser}, 'kpis': kpis, 'mix': mix, 'ladder': ladder,
+    'price': price, 'unit_econ': {'per_dollar': per_dollar, 'functional': functional, 'quarters': {'cols': qcols, **qser}, 'kpis': kpis, 'mix': mix, 'ladder': ladder,
                                   'annual': {'cols': A['cols'], 'revenue': [bn(x) for x in A['revenue']], 'compute': [bn(x) for x in A['compute_infra']],
                                              'op_income': [bn(x) for x in A['op_income']], 'adj_op_income': [bn(x) for x in A['adj_op_income']],
                                              'net_income': [bn(x) for x in A['net_income']], 'ocf': [bn(x) for x in A['ocf']]}},
@@ -334,15 +358,15 @@ def build_peers():
         {'k': '2025 revenue', 'unit': '$bn', 'a': {'v': 4.585, 'd': 'FY2025', 'tag': 'R'}, 'b': cell(pick('revenue', 'FY2025')), 'hi': 'b'},
         {'k': 'Enterprise / API share of revenue', 'unit': '%', 'a': {'v': 79, 'd': '9M-2026', 'tag': 'R', 'note': 'consumption-based (API and clouds); subscriptions 21%'},
          'b': cell(pick('enterprise_share_pct', '2026-08')), 'hi': 'a'},
-        {'k': 'Gross margin', 'unit': '%', 'a': {'v': None, 'd': '9M-2026', 'tag': 'R', 'note': 'not reported; compute (training + serving) = 57% of revenue'},
-         'b': cell(pick('gross_margin', '2026-Q1')), 'hi': None},
-        {'k': 'Operating margin', 'unit': '%', 'a': {'v': 12, 'd': '9M-2026', 'tag': 'R', 'note': 'adjusted; GAAP -4%'},
+        {'k': 'Gross margin', 'unit': '%', 'a': {'v': functional['gross_margin_pct'][3], 'd': '9M-2026', 'tag': 'E', 'note': 'revenue less cost of revenue (Note 8); compute for free users is booked in sales and marketing'},
+         'b': {**cell(pick('gross_margin', '2026-Q1')), 'note': 'press; its definition may count free users differently'}, 'hi': 'a'},
+        {'k': 'Operating margin', 'unit': '%', 'a': {'v': 15, 'd': 'Q3-2026', 'tag': 'R', 'note': 'adjusted (12% for 9M-2026); GAAP -3% in Q3'},
          'b': {'v': round(-9.3 / 5.7 * 100), 'd': '2026-Q1', 'tag': 'E', 'note': 'operating loss $9.3B on $5.7B revenue (press)'}, 'hi': 'a'},
         {'k': 'Operating cash flow / burn', 'unit': '$bn', 'a': {'v': 6.569, 'd': '9M-2026', 'tag': 'R'}, 'b': {**cell(pick('cash_burn', '2026-Q1')), 'v': -3.7}, 'hi': 'a'},
-        {'k': 'Cash', 'unit': '$bn', 'a': {'v': 232.4, 'd': 'pro forma Sep-2026', 'tag': 'R'}, 'b': cell(pick('cash', '2026-03-31')), 'hi': 'a'},
+        {'k': 'Cash', 'unit': '$bn', 'a': {'v': round(price['net_cash'], 1), 'd': 'pro forma, with the greenshoe', 'tag': 'E', 'note': '$232.4B pro forma as adjusted + $12.2B greenshoe'}, 'b': cell(pick('cash', '2026-03-31')), 'hi': 'a'},
         {'k': 'Compute commitments', 'unit': '$bn', 'a': {'v': 900.9, 'd': '2026-11-18', 'tag': 'R', 'note': '+$150-175B with no fixed amount'},
          'b': {'v': 856, 'd': '2026-09 plan', 'tag': 'P', 'note': 'compute + infrastructure 2026-2030 (investor deck via FT); was ~$1.4T in Nov-2025'}, 'hi': None},
-        {'k': 'Planned free cash flow 2026-30', 'unit': '$bn', 'a': {'v': None, 'tag': 'E', 'note': 'not disclosed; our base case: +$233B over 2027-30'},
+        {'k': 'Planned free cash flow 2026-30', 'unit': '$bn', 'a': {'v': None, 'tag': 'E', 'note': 'not disclosed; our base case: ' + '{:+.0f}'.format([x for x in scen_out if x['id'] == 'base'][0]['cum_fcf_27_30']) + 'B over 2027-30'},
          'b': {'v': -278, 'd': '2026-09', 'tag': 'P', 'note': 'investor deck reviewed by the FT'}, 'hi': 'a'},
         {'k': 'Valuation', 'unit': '$bn', 'a': {'v': round(fd_shares(REF_PRICE) * REF_PRICE), 'd': REF_DATE, 'tag': 'E', 'note': 'fully diluted at the close; legal shares: $1.23T'},
          'b': {'v': 1250, 'd': '2026-11-06', 'tag': 'P', 'note': '$11B first tranche; pre/post-money basis not stated'}, 'hi': None},

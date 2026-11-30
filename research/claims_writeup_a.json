@@ -7,7 +7,7 @@
   "superseded": "from an older amendment; final filing differs",
   "overstated": "direction right, size too high",
   "misread": "number right, meaning wrong",
-  "not_in_filing": "not found in any filing",
+  "not_in_filing": "not found in the documents searched, or an outside estimate",
   "lane": "checked by a research lane"
  },
  "claims": [
@@ -49,9 +49,9 @@
    "id": 4,
    "topic": "Cash",
    "claim": "Greenshoe up to $12.2B (147M shares)",
-   "filing": "147,000,000 x $83 = $12.2B gross",
-   "status": "close",
-   "note": "Exercise not confirmed in any filing to Nov 25",
+   "filing": "Exercised in full: 147,000,000 shares (8-K, Item 8.01). IPO of 1,127M shares; $119.5B gross with the placement",
+   "status": "verified",
+   "note": "",
    "src": [
     1,
     4
@@ -83,9 +83,9 @@
    "id": 7,
    "topic": "Cash",
    "claim": "~$250B+ cash after the IPO",
-   "filing": "Pro forma as adjusted cash + STI $232.4B; about $244B if the greenshoe is exercised",
-   "status": "overstated",
-   "note": "Adds undrawn credit lines and 9M cash flow already inside the $131.8B",
+   "filing": "About $244.6B pro forma: $232.4B as adjusted + $12.2B greenshoe",
+   "status": "close",
+   "note": "About 2% above the pro-forma figure; undrawn credit lines are not cash",
    "src": [
     1
    ]
@@ -129,7 +129,7 @@
    "claim": "Gave up 5-7% of 9M revenue (~$1.7-2.3B) by cutting off rule-breaking customers",
    "filing": "Revenue FROM customers later found breaking usage terms was ~5-7% of 9M revenue, booked before access was cut",
    "status": "misread",
-   "note": "It is inside reported revenue and expected to fall after the Aug-Sep 2026 enforcement: a quality-of-revenue item, not revenue forgone",
+   "note": "The size is right. It is inside reported revenue (and the run-rate), so it is a headwind still to come after the Aug-Sep 2026 enforcement, not revenue already given up",
    "src": [
     1
    ]
@@ -171,9 +171,9 @@
    "id": 15,
    "topic": "Revenue",
    "claim": ">50% of enterprise customers use API + a product (30% in Q4-2025)",
-   "filing": "Not found in the 424B4",
-   "status": "not_in_filing",
-   "note": "Possibly roadshow material",
+   "filing": "Over 50% of $100k+ customers used Claude Platform and at least one app in Q3-2026, up from ~30% in Q4-2025",
+   "status": "verified",
+   "note": "The filing's measure is customers paying $100k+ a year",
    "src": [
     1
    ]
@@ -193,35 +193,35 @@
    "id": 17,
    "topic": "Costs",
    "claim": "R&D $2.3B (2024) -> $6.3B (2025) -> $19.2B 9M-2026 ($9.5B Q3)",
-   "filing": "No R&D line: Anthropic reports costs by type (compute, personnel, sales/partners, other)",
-   "status": "not_in_filing",
-   "note": "Likely a data vendor's re-classification",
+   "filing": "R&D (Note 8): $2,275M (2024), $6,338M (2025), $19,240M (9M-2026); Q3-2026 $9,499M = $19,240M less $9,741M in the first half",
+   "status": "verified",
+   "note": "R&D includes the compute for training, research and internal use",
    "src": [
-    1
+    1,
+    6
    ]
   },
   {
    "id": 18,
    "topic": "Margins",
    "claim": "Inference gross margin 85% across 9M-2026",
-   "filing": "No gross or inference margin in S-1/A1, A2, A3 or the 424B4",
-   "status": "not_in_filing",
-   "note": "Compute and infrastructure (training + inference) = 57% of 9M revenue; Q3 58%",
+   "filing": "85.5%: cost of revenue $4,812M on revenue $33,242M (Note 8)",
+   "status": "verified",
+   "note": "The filing gives both numbers, not the percentage. Compute for free users sits in sales and marketing, so serving everyone costs more than this margin shows",
    "src": [
-    1,
-    2,
-    3
+    1
    ]
   },
   {
    "id": 19,
    "topic": "Margins",
    "claim": "Q3-2026 adjusted operating margin 15%",
-   "filing": "9M-2026 adjusted operating margin 12% (disclosed); Q3 not tabulated",
-   "status": "close",
-   "note": "Derived Q3 ~13-15% (op. loss -$567M + SBC $1.1B + donation-matching charge)",
+   "filing": "15% in Q3-2026 (19% in Q2, -13% in Q1), from the quarterly reconciliation",
+   "status": "verified",
+   "note": "",
    "src": [
-    1
+    1,
+    7
    ]
   },
   {
@@ -264,7 +264,7 @@
    "claim": "$213.8B (24%) cancellable or contingent",
    "filing": "Final filing: $186.2B (21%) subject to termination rights or contingent conditions",
    "status": "superseded",
-   "note": "",
+   "note": "Found in the Nov 2 amendment. It covers rights or conditions that apply before a deal starts",
    "src": [
     1
    ]
@@ -331,7 +331,7 @@
    "claim": "Microsoft Azure at least ~$44.9B (Nov 2026 - Jun 2033)",
    "filing": "At least $47.2B, up to $49.2B (amended through Nov 2026)",
    "status": "superseded",
-   "note": "",
+   "note": "$44.9B is in the original S-1 and the Nov 2 amendment",
    "src": [
     1
    ]
@@ -351,12 +351,13 @@
    "id": 31,
    "topic": "Commitments",
    "claim": "$447.5B due before end-2030; $69.8B in the next 12 months",
-   "filing": "Both in S-1/A1; the final filing says $70.7B in the next 12 months",
+   "filing": "Final filing: $451.6B before end-2030 and $70.7B in the next 12 months",
    "status": "superseded",
-   "note": "",
+   "note": "The write-up used the Nov 2 amendment",
    "src": [
     1,
-    2
+    2,
+    7
    ]
   },
   {
@@ -374,9 +375,9 @@
    "id": 33,
    "topic": "Valuation",
    "claim": "Market cap ~$1.50T at $83, ~$1.65T at $91.88 (fully diluted)",
-   "filing": "Legal shares 13.22B (13.37B with greenshoe): $1.10T at $83, $1.23T at $91.88; fully diluted ~18.3B: $1.52T / $1.68T",
+   "filing": "Legal shares 13.37B after the greenshoe: $1.11T at $83, $1.23T at $91.88; fully diluted ~18.3B: $1.52T / $1.68T",
    "status": "close",
-   "note": "Write-up uses fully diluted shares (options, RSUs, Amazon-note shares, donation-matching obligation)",
+   "note": "The write-up labels its figure fully diluted",
    "src": [
     1,
     5
@@ -386,7 +387,7 @@
    "id": 34,
    "topic": "Valuation",
    "claim": "EV ~$1.40T at $91.88 / ~$1.25T at $83",
-   "filing": "Fully diluted cap minus ~$232-244B pro-forma cash: ~$1.44T / ~$1.28T",
+   "filing": "Fully diluted value less ~$244.6B cash: about $1.44T at $91.88 and $1.27T at $83",
    "status": "close",
    "note": "",
    "src": [
@@ -460,6 +461,26 @@
    "src": [
     1
    ]
+  },
+  {
+   "id": 42,
+   "topic": "Commitments",
+   "claim": "SpaceXAI is the largest part of the cancellable-or-contingent bucket",
+   "filing": "Only $4.2B of that bucket falls due in the next 12 months; SpaceXAI alone runs ~$3.1B a month",
+   "status": "misread",
+   "note": "Our inference: the bucket covers deals not yet started, and SpaceXAI has started. Contracts cancellable within a year are counted only at minimum payments ($17.4B)",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": 43,
+   "topic": "Margins",
+   "claim": "Anthropic's long-term target for partner fees is 7-10% of revenue",
+   "filing": "",
+   "status": "not_in_filing",
+   "note": "Not found in the prospectus, the original S-1 or the roadshow deck filed Nov 10; other roadshow material was not checked",
+   "src": []
   }
  ]
 }

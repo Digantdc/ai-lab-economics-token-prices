@@ -327,8 +327,8 @@
    305,
    574,
    924,
-   1300,
-   1100
+   1261,
+   1070
   ],
   "compute_pct_rev": [
    251,
@@ -356,6 +356,33 @@
    -35,
    8,
    -3
+  ],
+  "noncash_charity": [
+   0,
+   0,
+   0,
+   541,
+   126,
+   0,
+   1960
+  ],
+  "adj_op_income": [
+   -830,
+   -1019,
+   -1284,
+   -1721,
+   -617,
+   2235,
+   2463
+  ],
+  "adj_op_margin_pct": [
+   -221,
+   -129,
+   -93,
+   -84,
+   -13,
+   19,
+   15
   ]
  },
  "bs": {
@@ -409,7 +436,15 @@
   "sti": 36300,
   "restricted_cash": 2600,
   "accum_deficit_from_fv": 135100,
-  "note": "Pro forma as adjusted = IPO primary (956,351,354 sh @ $83, net of fees) + $26.0B private placement - $4.3B RSU-settlement tax withholding; excludes the 147M-share greenshoe."
+  "note": "Pro forma as adjusted = IPO primary (956,351,354 sh @ $83, net of fees) + $26.0B private placement - $4.3B RSU-settlement tax withholding; excludes the 147M-share greenshoe.",
+  "convertible_notes_carrying": 130502,
+  "accounts_payable_accrued": 9426,
+  "op_lease_current": 274,
+  "op_lease_noncurrent": 2536,
+  "deferred_revenue": 1971,
+  "other_noncurrent_liab": 1974,
+  "notes_left_pfaa_derived": 109732,
+  "notes_per_share_sep30": 70.91
  },
  "kpis": {
   "run_rate_def": "Trailing-28-day consumption fees x13 + monthly subscription fees x12 at the measurement date (non-GAAP operating metric)",
@@ -499,7 +534,18 @@
   ],
   "short_term_compute_q3_26": 5000,
   "opus55_cost_per_task_vs_opus5_pct": -40,
-  "export_restriction": "June 2026: US Commerce imposed worldwide export restrictions on Fable 5 and Mythos 5; models disabled for all customers until lifted after safeguard updates"
+  "export_restriction": "June 2026: US Commerce imposed worldwide export restrictions on Fable 5 and Mythos 5; models disabled for all customers until lifted after safeguard updates",
+  "pct_100k_customers_using_platform_and_app": [
+   {
+    "p": "Q4'25",
+    "v": 30
+   },
+   {
+    "p": "Q3'26",
+    "v": 50,
+    "note": "over 50%"
+   }
+  ]
  },
  "shares": {
   "class_a_post": 7583103996,
@@ -537,7 +583,7 @@
   "primary_shares": 956351354,
   "secondary_shares": 23648646,
   "greenshoe_shares": 147000000,
-  "greenshoe_exercised": null,
+  "greenshoe_exercised": true,
   "primary_gross_usd_m": 79377,
   "net_proceeds_ipo_pp_usd_m": 104800,
   "net_proceeds_with_shoe_usd_m": 117000,
@@ -547,7 +593,11 @@
   "listing_open": 111.5,
   "day1_close": 97.17,
   "last": 91.88,
-  "last_date": "2026-11-27"
+  "last_date": "2026-11-27",
+  "company_shares_sold": 1103351354,
+  "total_shares_sold": 1127000000,
+  "gross_ipo_plus_pp_usd_m": 119500,
+  "greenshoe_source": "8-K filed 2026-11-25, Item 8.01"
  },
  "private_placement": {
   "closed": "2026-11-20",
@@ -796,7 +846,10 @@
     "start": "2027",
     "cancel": "no (AMD breach)"
    }
-  ]
+  ],
+  "before_2031_usd_m": 451600,
+  "cost_reimbursement_max_usd_m": 4200,
+  "power_guaranty_usd_m": 500
  },
  "sources": [
   {
@@ -833,6 +886,85 @@
    "u": "https://www.tradingview.com/symbols/NASDAQ-ANT/",
    "d": "2026-11-27",
    "kind": "data"
+  },
+  {
+   "id": 6,
+   "t": "Anthropic, PBC Form S-1 (original)",
+   "u": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm",
+   "d": "2026-10-26",
+   "kind": "filing"
+  },
+  {
+   "id": 7,
+   "t": "Anthropic, PBC free writing prospectus (IPO website, roadshow deck)",
+   "u": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072949/anthropicpbc-fwpipowebsi.htm",
+   "d": "2026-11-10",
+   "kind": "filing"
   }
- ]
+ ],
+ "functional": {
+  "note": "Note 8 (F-40), operating expenses by function. Substantially all of cost of revenue is compute for customer-serving workloads; free-user compute sits in sales and marketing; training, research and internal use in R&D.",
+  "cols": [
+   "2023",
+   "2024",
+   "2025",
+   "9M25",
+   "9M26"
+  ],
+  "cost_of_revenue": [
+   26,
+   752,
+   2773,
+   1796,
+   4812
+  ],
+  "rnd": [
+   422,
+   2275,
+   6338,
+   3594,
+   19240
+  ],
+  "sales_marketing": [
+   76,
+   163,
+   911,
+   530,
+   6619
+  ],
+  "bartz": [
+   0,
+   0,
+   1500,
+   1500,
+   0
+  ],
+  "ga": [
+   68,
+   176,
+   1123,
+   349,
+   3831
+  ],
+  "total": [
+   592,
+   3366,
+   12645,
+   7769,
+   34502
+  ],
+  "h1_26": {
+   "cost_of_revenue": 2380,
+   "rnd": 9741,
+   "sales_marketing": 3808,
+   "ga": 1050,
+   "total": 16979,
+   "src": [
+    6
+   ]
+  },
+  "src": [
+   1
+  ]
+ }
 }

@@ -237,6 +237,38 @@ def vs_ago(series):
     return out
 
 
+# Plan value ranges, from the formulas in research/plans.json (agent-hours or tokens a week x 4.33 weeks x unit price).
+PRO_RANGE = (50 * 4.33 * 0.98, 100 * 4.33 * 0.98)            # Claude Pro: 50-100 agent-hours a week at Sonnet 5.5 API prices
+PLUS_RANGE = (3.67 * 44, 3.89 * 44)                          # ChatGPT Plus: $3.67-3.89 a 5-hour window x 44 windows a month
+PLAN_MULT = {('anthropic', 'Pro'): (PRO_RANGE, 1), ('anthropic', 'Max (formerly Max 5x)'): (PRO_RANGE, 5), ('anthropic', 'Ultra'): (PRO_RANGE, 10),
+             ('anthropic', 'Team Standard seat'): (PRO_RANGE, 1.25), ('anthropic', 'Team Premium seat'): (PRO_RANGE, 6.25),
+             ('openai', 'ChatGPT Plus'): (PLUS_RANGE, 1), ('openai', 'ChatGPT Business (formerly Team)'): (PLUS_RANGE, 1), ('openai', 'ChatGPT Pro 100'): (PLUS_RANGE, 10),
+             ('openai', 'ChatGPT Pro 200 (Pro)'): (PLUS_RANGE, 20), ('openai', 'ChatGPT Pro 500'): (PLUS_RANGE, 50)}
+
+
+def plan_value(p):
+    """(lo, hi, included API credits, note). Included credits and 'reference only' rows are NOT usage estimates; 2025-price rows give way to current ones."""
+    rows = [a for a in (p.get('api_equiv') or []) if num(a.get('usd_mo'))]
+    basis = lambda a: str(a.get('basis') or '')
+    credit = [a for a in rows if re.search(r'included monthly|pooled credits', basis(a), re.I)]
+    use = [a for a in rows if a not in credit and not re.search(r'reference only', basis(a), re.I)]
+    use = [a for a in use if not re.search(r'Sonnet 4\b', basis(a))] or use
+    credits = sum(num(a['usd_mo']) for a in credit) or None
+    if not use:
+        return None, None, credits, ''
+    mid = num(use[0]['usd_mo']); note = str(use[0].get('note') or use[0].get('basis') or '')
+    key = (lab_id(p.get('lab')), p.get('plan'))
+    m = re.match(r'\s*([\d.]+)\s*\.\.\s*([\d.]+)\s*(?:h|M)?\s*x\s*4\.33\s*x\s*\$([\d.]+)', note)
+    if key in PLAN_MULT:
+        (lo, hi), k = PLAN_MULT[key]; lo, hi = lo * k, hi * k
+    elif m:
+        a_, b_, c_ = (float(x) for x in m.groups()); lo, hi = a_ * 4.33 * c_, b_ * 4.33 * c_
+    else:
+        lo = hi = mid
+    assert abs((lo + hi) / 2 / mid - 1) < 0.02, (key, lo, hi, mid, 'range does not centre on the researched figure')
+    return round(lo), round(hi), credits, note
+
+
 def build_full():
     docs = {'L2a': load('prices_us_a.json'), 'L2b': load('prices_us_b.json'), 'L3': load('prices_china.json')}
     models, srcs = [], {}
@@ -296,17 +328,15 @@ def build_full():
     pl = load('plans.json') or {}
     plans = []
     for p in pl.get('plans', []):
-        ae = [a for a in (p.get('api_equiv') or []) if num(a.get('usd_mo'))]
-        vals = [num(a['usd_mo']) for a in ae]
-        lo, hi = (min(vals), max(vals)) if vals else (None, None)
+        lo, hi, credits, vnote = plan_value(p)
         usd = num(p.get('usd_mo'))
         mo = p.get('multiple_of') or {}
         plans.append({'lab': lab_id(p.get('lab')), 'lab_name': p.get('lab'), 'plan': p.get('plan'), 'usd_mo': usd, 'usd_mo_annual': num(p.get('usd_mo_annual')),
                       'mult': num(mo.get('x')), 'base_plan': mo.get('plan'), 'api_lo': lo, 'api_hi': hi,
                       'value_lo': round(lo / usd, 1) if lo and usd else None, 'value_hi': round(hi / usd, 1) if hi and usd else None,
                       'limits': p.get('limits') or [], 'history': p.get('history') or [], 'launched': p.get('launched'), 'retired': p.get('retired'),
-                      'models': p.get('models') or [], 'note': p.get('note') or '', 'api_note': '; '.join(str(a.get('note') or a.get('basis') or '') for a in ae)[:400],
-                      'tag': (ae[0].get('tag') if ae else None), 'src': [f"L4:{x}" for x in (p.get('src') or [])]})
+                      'models': p.get('models') or [], 'note': p.get('note') or '', 'api_note': (vnote + (f' Also includes ${credits:.0f} a month of API credits, not counted in this value.' if credits else ''))[:400], 'credits_usd_mo': credits,
+                      'tag': ('E' if lo else None), 'src': [f"L4:{x}" for x in (p.get('src') or [])]})
     for s in pl.get('sources', []):
         srcs[f"L4:{s.get('id')}"] = s
     # ---- lab economics (L5 + L3 context + filing)
@@ -314,8 +344,8 @@ def build_full():
     for s in fin.get('sources', []):
         srcs[f"L5:{s.get('id')}"] = s
     fin_rows = [
-        {'lab': 'anthropic', 'run_rate': [81, '2026-10-31', 'R'], 'q_rev': [16.956, 'Q3-2026', 'R'], 'growth': ['+1,206% (9M y/y)', 'R'], 'margin': ['12% adj. op. (9M-26); GAAP -4%', 'R'],
-         'cash_flow': ['+$6.6B op. cash flow (9M-26)', 'R'], 'cash': [232.4, 'pro forma', 'R'], 'commit': ['$900.9B (+$150-175B unfixed)', 'R'],
+        {'lab': 'anthropic', 'run_rate': [81, '2026-10-31', 'R'], 'q_rev': [16.956, 'Q3-2026', 'R'], 'growth': ['+1,206% (9M y/y)', 'R'], 'margin': ['85.5% gross, 12% adj. op. (9M-26); GAAP -4%', 'R'],
+         'cash_flow': ['+$6.6B op. cash flow (9M-26)', 'R'], 'cash': [244.6, 'pro forma, with the greenshoe', 'E'], 'commit': ['$900.9B (+$150-175B unfixed)', 'R'],
          'value': ['market (live)', 'R'], 'users': ['11,900 customers at $100k+', 'R'], 'share': [55, 'Menlo 2026', 'P'], 'note': '424B4 2026-11-18'},
         {'lab': 'openai', 'run_rate': [50, '2026-09', 'P'], 'q_rev': [6.7, 'Q2-2026', 'P'], 'growth': ['~3x y/y (Q1-26)', 'P'], 'margin': ['39% gross (Q1-26); op. loss $9.3B on $5.7B', 'P'],
          'cash_flow': ['-$3.7B burn (Q1-26); -$278B planned 2026-30', 'P'], 'cash': [73, '2026-03-31', 'P'], 'commit': ['~$856B compute + infra 2026-30 (was $1.4T)', 'P'],

@@ -17,14 +17,14 @@ src/ = downloaded filings (git-ignored); _local/ = owner material with names (gi
 - [ ] verify in browser (dev=1), flip *_LIVE, deploy, commit + push (sp500-dashboard by path; ai-lab-economics new private repo?)
 ## Notes
 - www.sec.gov/Archives 403s a generic client; data.sec.gov works; no financial XBRL in companyfacts (S-1 untagged).
-- Key filing facts: rev 9M26 $33.242B; run-rate $81B (Oct 31); adj op margin 12% (9M); OCF +$6.6B; net loss -$104.0B
-  (FV of convertible notes -$94.3B); cash+STI $131.8B -> PFAA $232.4B; shares legal 13.22B (13.37B w/ shoe), FD ~18.1B;
-  commitments $900.9B (+$150-175B unfixed), $186.2B terminable/contingent, $70.7B next 12m; SpaceXAI $3.1B/mo full (Dec-26).
-- Write-up A errors: '85% inference GM' not in any filing; 'R&D' line not in filing; 5-7% violating revenue misread as
-  forgone; $250B cash overstated ($232B PFAA); commitment figures from S-1/A1 (superseded); Microsoft $44.9B -> $47.2-49.2B.
+- Key filing facts (corrected 2026-11-30): rev 9M26 $33.242B; gross margin 85.5% (cost of revenue $4,812M, Note 8); R&D $19.24B; run-rate
+  $81B (Oct 31); adj. op. margin 15% in Q3, 12% for 9M; OCF +$6.6B; net loss -$104.0B; cash $244.6B pro forma incl. the greenshoe (exercised
+  in full); legal shares 13.37B, fully diluted ~18.3B; Amazon notes ~$110B left; commitments $900.9B ($451.6B before 2031, $70.7B in 12m).
+- Write-up A (43 claims): 26 verified, 8 close, 4 superseded, 3 misread, 2 not found. CORRECTED 2026-11-30: its 85% gross margin, R&D
+  figures, >50% customer metric and 15% Q3 margin are all right; the first version of our check wrongly said otherwise (see README).
 - Cross-tab follow-up: compute ledger (state/compute/ledger.json) has Anthropic->SpaceX at $1.25B/mo; 424B4 says ~$3.1B/mo once
   fully delivered (Dec 2026) -> SPCX AI-compute read needs a refresh (neocloud engagement).
-- Model reads @ $91.88: price needs 2030 FCF ~$85B (~$283B rev @30%); base $128B (-34% Undemanding); managed bear burns $164B.
+- Model reads @ $91.88: price needs 2030 free cash ~$85B; base $128B (-34% Undemanding); managed bear burns $200B, leaving ~$44B.
 
 ## 2026-11-30 ~00:45 SGT — stopped at the owner's usage limit. RESUME HERE (fresh agents, never transcript replays)
 Done: research L2a (prices_us_a.json: 84 Anthropic/OpenAI models), L4 (plans.json: 55 plans), L5 (labs_fin.json), L6 (cost_curve.json);
@@ -46,7 +46,7 @@ Gemini 4 Neon 62, Opus 5.5 59; open-weight gap 18; Epoch: fixed capability ~13x 
 - L2b (prices_us_b.json, 61 models) and L3 (prices_china.json, 59 models) had written their JSON before the cut-off (LANE md
   reports missing; not needed). model_labs.py now builds data/labs.json (labs-v1: 168 models, 113 live, 55 plans, 40 AA v5.0.2
   rows, 9 fin rows, verdicts) -> copied to sp500-dashboard/state/labs/labs.json.
-- Claims final: 41 (21 verified, 9 close, 4 superseded, 4 not in filing, 2 misread, 1 overstated).
+- Claims at the time: 41 (later corrected: see the 43-claim line under Notes).
 - run_close_refresh.sh: build_case.py + build_labs.py lines added after build_compute_econ (snapshot state/snapshots/ai-labs-run-*).
 - Builders running: Case UI (fresh; brief case-tab.md STATUS block; + end-2027 case-date alignment message) and AI models
   (brief ai-models-tab.md STATUS block). Both keep *_LIVE=false.
@@ -68,3 +68,10 @@ Gemini 4 Neon 62, Opus 5.5 59; open-weight gap 18; Epoch: fixed capability ~13x 
 - Refresh: after ANT's Q4-26 print (2027-02-24) re-extract the 10-K/10-Q, update research/ant_s1.json, re-run model_case.py,
   copy to sp500-dashboard/state/case/ANT.json; prices/plans: re-run lanes L2a-L6 from briefs (fresh agents), model_labs.py,
   copy labs.json; nightly build_case/build_labs keep the live price read current.
+
+## 2026-11-30 - CORRECTION PASS
+- Trigger: before pushing to GitHub, rechecked claims published as "not in any filing". Four were in the filings. Rule from now on: never
+  publish a negative about a document until its notes and tables have been searched, and always list what was searched.
+- Fixed: research/ant_s1.json (Note 8 costs by function, quarterly adjusted margins, balance sheet, greenshoe, $451.6B), the claims file,
+  model_case.py (compute book tied to the filing in code), model_labs.py (plan-value ranges, credits kept separate).
+- GitHub: private repository ai-lab-economics-token-prices.
