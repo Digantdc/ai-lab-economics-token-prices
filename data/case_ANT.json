@@ -142,6 +142,12 @@
     39.5,
     85.5
    ],
+   "rnd_share_pct": [
+    1029.0,
+    589.0,
+    138.0,
+    58.0
+   ],
    "gm_recent": [
     {
      "p": "H1-2026",
@@ -1077,7 +1083,7 @@
     "cash_end_2030": 721.2
    }
   ],
-  "method": "Monthly run-rate growth starts at g0 in Nov-2026 and fades by a fixed share each month; compute = the larger of the minimum compute book and a target ratio of revenue; cash opex excludes stock comp and donation matching."
+  "method": "Monthly run-rate growth starts at g0 in Nov-2026 and fades by a fixed share each month; compute = the larger of the compute book (signed deals, plus SpaceXAI while it is kept and capacity with no fixed price) and a target share of revenue; cash opex excludes stock comp and donation matching."
  },
  "implied": {
   "defaults": {

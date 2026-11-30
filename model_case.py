@@ -68,6 +68,7 @@ functional = {'cols': ['2023', '2024', '2025', '9M-2026'], 'rows': [
         {'k': 'Cost of revenue', 'v': [bn(FN['cost_of_revenue'][i]) for i in (0, 1, 2, 4)]}, {'k': 'R&D', 'v': [bn(FN['rnd'][i]) for i in (0, 1, 2, 4)]},
         {'k': 'Sales and marketing', 'v': [bn(FN['sales_marketing'][i]) for i in (0, 1, 2, 4)]}, {'k': 'General and administrative', 'v': [bn(FN['ga'][i]) for i in (0, 1, 2, 4)]}],
     'gross_margin_pct': [gm(A['revenue'][i], FN['cost_of_revenue'][i]) for i in (0, 1, 2, 4)],
+    'rnd_share_pct': [r1(FN['rnd'][i] / A['revenue'][i] * 100, 0) for i in (0, 1, 2, 4)],
     'gm_recent': [{'p': 'H1-2026', 'v': gm(QREV[4] + QREV[5], H1['cost_of_revenue'])}, {'p': 'Q3-2026', 'v': gm(QREV[6], q3['cost_of_revenue'])}],
     'per_dollar_9m26': [{'k': k2, 'v': round(FN[k1][4] / rev9, 4)} for k1, k2 in (('cost_of_revenue', 'Cost of revenue'), ('rnd', 'R&D'), ('sales_marketing', 'Sales and marketing'), ('ga', 'General and administrative'))],
     'q3_26': {k: bn(v) for k, v in q3.items()}, 'tag': 'R', 'note': FN['note'], 'src': [1, 6]}
@@ -317,8 +318,9 @@ case = {
                                              'net_income': [bn(x) for x in A['net_income']], 'ocf': [bn(x) for x in A['ocf']]}},
     'commitments': commit, 'capacity_implied': cap_implied,
     'scenarios': {'years': YRS, 'rr0': RR0, 'rr0_date': '2026-10-31', 'cases': scen_out,
-                  'method': 'Monthly run-rate growth starts at g0 in Nov-2026 and fades by a fixed share each month; compute = the larger of the minimum '
-                            'compute book and a target ratio of revenue; cash opex excludes stock comp and donation matching.'},
+                  'method': 'Monthly run-rate growth starts at g0 in Nov-2026 and fades by a fixed share each month; compute = the larger of the compute book '
+                            '(signed deals, plus SpaceXAI while it is kept and capacity with no fixed price) and a target share of revenue; '
+                            'cash opex excludes stock comp and donation matching.'},
     'implied': implied_block, 'must': must, 'kill': kill, 'watch': watch, 'gaps': gaps, 'claims': claims,
     'sources': S1['sources'],
 }
